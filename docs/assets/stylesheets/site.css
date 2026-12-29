@@ -1,0 +1,164 @@
+/* The hosted site (MkDocs + Material) laid out as the approved offline preview (tools/build_docs_preview.py, its CSS):
+   the same type sizes, the same three columns (nav 16rem | content | "On this page" 15rem, at most 92rem wide), the
+   whole nav in the left sidebar (mkdocs.yml custom_dir: docs/overrides), the same header.
+   Only the hosted site loads this file (mkdocs.yml extra_css, after extra.css); the offline preview does not, so the
+   preview's look does not change. Colours: the --cleo-* palette of extra.css and the preview's line colours. */
+
+/* Material sizes everything in rem on a 20-24 px root; the preview (and extra.css) uses a 16 px root */
+html { font-size: 100%; }
+[data-md-color-scheme="default"] { --cleo-line: #E6DFCF; --cleo-muted: #4A4A4F; --cleo-hover: #F7F3EA; }
+[data-md-color-scheme="slate"] { --cleo-line: #2C2C30; --cleo-muted: #CFC9BC; --cleo-hover: #26262A; }
+
+/* ---------- header: logo, colour-scheme pill, (space), PDF, search, GitHub ---------- */
+.md-header { height: 3.5rem; box-shadow: 0 1px 0 rgba(20, 20, 22, .08); }
+.md-header__inner { max-width: none; height: 3.5rem; padding: 0 1.25rem; gap: 1rem; }
+.md-header__button.md-logo { order: 1; margin: 0; padding: 0; }
+.md-header__button.md-logo img { height: 1.8rem; }
+.md-header__button[for="__drawer"] { order: 0; margin: 0; padding: .3rem; }
+.md-header__option { order: 2; }
+.md-header__title { order: 3; flex-grow: 1; margin: 0; visibility: hidden; }
+.md-header .cleo-pdf { order: 4; margin: 0 0 0 auto; }
+.md-header__button[for="__search"] { order: 5; }
+.md-header .md-search { order: 6; }
+.md-header__source { order: 7; margin-left: .4rem; width: auto; max-width: 12rem; }
+.md-source { font-size: .8rem; }
+.md-source__icon svg { width: 1.2rem; height: 1.2rem; }
+
+/* the colour-scheme toggle as the preview's pill: an icon and the current setting (the visible label is the one
+   that switches to the next setting: auto -> light -> dark -> auto) */
+.md-header__option > label.md-header__button { display: inline-flex; align-items: center; gap: .3rem; margin: 0;
+  padding: .15rem .7rem; font-size: .8rem; line-height: 1.6; border: 1px solid var(--cleo-line); border-radius: 1rem; }
+.md-header__option > label.md-header__button[hidden] { display: none; }
+.md-header__option > label.md-header__button:hover { border-color: var(--cleo-yellow); opacity: 1; }
+.md-header__option > label.md-header__button svg { width: .95rem; height: .95rem; }
+.md-header__option > label[for="__palette_1"]::after { content: "System"; }
+.md-header__option > label[for="__palette_2"]::after { content: "Light"; }
+.md-header__option > label[for="__palette_0"]::after { content: "Dark"; }
+
+/* search: a light box, as the preview */
+@media screen and (min-width: 60em) {
+  .md-search__inner { width: min(28rem, 45vw); }
+  .md-search__form { height: 2.3rem; border-radius: 4px; background-color: #FFFFFF; }
+  .md-search__form:hover { background-color: #FFFFFF; }
+  .md-search__input { font-size: .95rem; color: var(--cleo-ink); }
+  .md-search__input::placeholder { color: #6B6B70; }
+  .md-search__input + .md-search__icon, .md-search__options > .md-icon { color: #4A4A4F; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: min(36rem, 60vw); }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: 4px 4px 0 0; }
+  .md-search__output { top: 2.3rem; }
+}
+
+/* ---------- the three columns ---------- */
+.md-grid { max-width: 92rem; }
+.md-header__inner.md-grid { max-width: none; }           /* the header spans the window, as the preview top bar */
+.md-main__inner { margin-top: 0; }
+.md-content__inner { margin: 0 1rem 3rem; padding-top: 1.5rem; }
+.md-content__inner::before { height: 0; }
+@media screen and (min-width: 76.25em) {
+  .md-content__inner,
+  [dir=ltr] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
+  [dir=ltr] .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner { margin-left: 2.25rem; margin-right: 2.25rem; }
+  .md-sidebar { top: 3.5rem; padding: 1.25rem 0; }
+  .md-sidebar--primary { width: 16rem; }
+  .md-sidebar--secondary { width: 15rem; }
+  .md-sidebar__scrollwrap { margin: 0; padding: 0 1rem; }
+}
+@media screen and (min-width: 60em) {
+  .md-sidebar--secondary { width: 15rem; top: 3.5rem; padding: 1.25rem 0; }
+  .md-sidebar--secondary .md-sidebar__scrollwrap { margin: 0; padding: 0; }
+  [dir] .md-sidebar--secondary .md-sidebar__inner { padding: 0 1rem; border-left: 1px solid var(--cleo-line); }
+}
+
+/* ---------- left sidebar: the whole nav, as the preview ---------- */
+@media screen and (min-width: 76.25em) {
+  [dir] .md-sidebar__inner { padding-right: 0; }
+  [dir] .md-nav--primary { margin: 0; }
+  [dir] .md-nav--primary, [dir] .md-nav--primary .md-nav__item, [dir] .md-nav--primary .md-nav__title { font-size: .9rem; line-height: 1.6; }
+  [dir] .md-nav--primary > .md-nav__title { display: none; }
+  [dir] .md-nav--primary .md-nav__list { padding: 0; }
+  [dir] .md-nav--primary .md-nav__item { padding: 0; margin: .15rem 0; }
+  [dir] .md-nav--primary .md-nav__item--section { margin: 0; }
+  [dir] .md-nav--primary .md-nav__item--section > .md-nav { margin-left: 0 !important; margin-right: 0 !important; }
+  [dir] .md-nav--primary .md-nav .md-nav__list { padding-left: .9rem; }
+  [dir] .md-nav--primary .md-nav__link { margin: 0 !important; padding: .1rem .4rem; border-radius: 4px; color: var(--md-default-fg-color); }
+  [dir] .md-nav--primary .md-nav__link:hover { color: var(--md-accent-fg-color); }
+  [dir] .md-nav--primary .md-nav__link--active, [dir] .md-nav--primary .md-nav__item--active > .md-nav__link.md-nav__link--active {
+    color: var(--md-accent-fg-color) !important; font-weight: 600; background: var(--cleo-hover); }
+  /* top level (GET STARTED, MANUAL, REFERENCE, DOWNLOADS) */
+  [dir] .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+    display: block; margin-top: .8rem !important; padding: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--cleo-muted); }
+  /* the numbered Manual chapters: a bold title, the pages under a thin rule */
+  [dir] .md-nav--primary .md-nav__item--section .md-nav__item--section { margin: .15rem 0; }
+  [dir] .md-nav--primary .md-nav__item--section .md-nav__item--section > .md-nav__link {
+    display: block; margin-top: .55rem !important; padding: 0; font-size: .86rem; font-weight: 700; letter-spacing: 0;
+    text-transform: none; color: var(--md-default-fg-color); }
+  [dir] .md-nav--primary .md-nav__item--section .md-nav__item--section > .md-nav > .md-nav__list {
+    margin-left: .15rem; padding-left: .6rem; border-left: 1px solid var(--cleo-line); }
+  [dir] .md-nav--primary .md-ellipsis { overflow: visible; white-space: normal; }
+}
+
+/* ---------- right sidebar: "On this page" ---------- */
+[dir] .md-nav--secondary, [dir] .md-nav--secondary .md-nav { font-size: .9rem; line-height: 1.6; }
+[dir] .md-nav--secondary > .md-nav__title { padding: 0; margin-bottom: .4rem; font-size: .78rem; font-weight: 700;
+  text-transform: uppercase; color: var(--cleo-muted); background: transparent; box-shadow: none; }
+[dir] .md-nav--secondary .md-nav__list { padding-left: .9rem; }
+[dir] .md-nav--secondary .md-nav__item { padding: 0; }
+[dir] .md-nav--secondary .md-nav__link { margin: 0; padding: .08rem 0; color: var(--cleo-muted); }
+[dir] .md-nav--secondary .md-nav__link:hover, [dir] .md-nav--secondary .md-nav__link--active { color: var(--md-accent-fg-color); }
+
+/* ---------- page text: the preview's sizes (16 px body) ---------- */
+.md-content .md-typeset { font-size: 1rem; line-height: 1.6; }
+.md-content .md-typeset h1 { margin: .2rem 0 .67em; line-height: 1.6; }
+.md-content .md-typeset h2 { font-size: 1.5em; line-height: 1.6; margin: 2.2rem 0 .83em; padding-bottom: .25rem; }
+.md-content .md-typeset h3 { font-size: 1.17em; font-weight: 700; line-height: 1.6; margin: 1.6rem 0 1em; }
+.md-content .md-typeset h4 { font-size: 1em; font-weight: 700; margin: 1.33em 0 1em; }
+.md-content .md-typeset table:not([class]) { font-size: .9rem; border: 0; border-radius: 0; display: block; overflow: auto; }
+.md-content .md-typeset table:not([class]) th, .md-content .md-typeset table:not([class]) td {
+  padding: .35rem .6rem; border: 1px solid var(--cleo-line); vertical-align: top; }
+.md-content .md-typeset table:not([class]) tbody tr:hover { background: transparent; box-shadow: none; }
+.md-content .md-typeset pre > code { padding: .8rem 1rem; line-height: 1.45; }
+.md-content .md-typeset .highlight pre, .md-content .md-typeset pre { border: 1px solid var(--cleo-line); border-radius: 6px; }
+.md-content .md-typeset .admonition, .md-content .md-typeset details {
+  font-size: 1rem; border: 0; border-left: 4px solid var(--cleo-yellow); border-radius: 4px; box-shadow: none;
+  padding: .2rem 1rem; }
+.md-content .md-typeset .admonition-title, .md-content .md-typeset summary {
+  margin: .5rem 0 .2rem; padding: 0; font-weight: 700; background: transparent; border: 0; }
+.md-content .md-typeset .admonition-title::before, .md-content .md-typeset summary::before { display: none; }
+.md-content .md-typeset summary { padding-right: 1.6rem; }
+[data-md-color-scheme="default"] .md-content .md-typeset .admonition.tip { background: #EEF8F6; }
+[data-md-color-scheme="default"] .md-content .md-typeset .admonition.warning { background: #FFF7E6; border-color: #E69500; }
+.md-content .md-typeset .footnote { font-size: .9rem; }
+
+/* ---------- page footer: Previous / Next as the preview's two boxes under a thin rule ---------- */
+.md-footer { background-color: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.md-footer-meta { background-color: var(--md-footer-bg-color); color: var(--md-footer-fg-color, var(--cleo-ivory)); }
+.md-footer__inner { padding: 0 1rem; background: linear-gradient(var(--cleo-line), var(--cleo-line)) top / 100% 1px no-repeat;
+  background-origin: content-box; gap: 1rem; }
+@media screen and (min-width: 76.25em) {
+  .md-footer__inner { padding: 0 calc(15rem + 2.25rem) 0 calc(16rem + 2.25rem); }
+}
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-footer__inner { padding: 0 calc(15rem + 1rem) 0 1rem; }
+}
+.md-footer__link { margin: 1rem 0 2rem; padding: .6rem .9rem; border: 1px solid var(--cleo-line); border-radius: 6px;
+  max-width: 48%; color: var(--md-accent-fg-color); outline-offset: 0; }
+.md-footer__link:hover { border-color: var(--cleo-yellow); opacity: 1; }
+.md-footer__link--next { margin-left: auto; }
+.md-footer__button { display: none; }
+.md-footer__title { padding: 0; margin: 0; font-size: 1rem; line-height: 1.4; }
+.md-footer__direction { position: static; display: block; font-size: .75rem; color: var(--cleo-muted); opacity: 1; padding: 0; }
+.md-footer__link--prev .md-footer__title { display: block; }
+.md-footer__title .md-ellipsis { overflow: visible; white-space: normal; text-overflow: clip; }
+.md-footer__link { flex: 0 1 auto; }
+
+/* ---------- small screens: the drawer keeps the nav; the header keeps the logo ---------- */
+@media screen and (max-width: 76.234375em) {
+  .md-header__inner { padding: 0 .6rem; gap: .5rem; }
+  .md-header__button.md-logo { display: block; }
+  .md-header__source { display: none; }
+  .md-nav--primary .md-nav__title[for="__drawer"] { background-color: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+}
+@media screen and (max-width: 47.9375em) {
+  .md-header__option > label.md-header__button { padding: .15rem .55rem; }
+}

@@ -22,6 +22,7 @@ exclude_docs: |
   make_config_md.py
   make_errors_md.py
   requirements-docs.txt
+  overrides/*
 
 validation:
   nav:
@@ -36,15 +37,14 @@ validation:
 
 theme:
   name: material
+  custom_dir: docs/overrides                        # partials/nav-item.html: the whole nav in the sidebar (as the preview)
   logo: assets/brand/cleo_docs_header_light.svg       # dark mode: the dark header logo (assets/stylesheets/extra.css)
   favicon: assets/brand/favicon.ico
   font: false                                       # no Google Fonts: Inter and Tenor Sans are self-hosted (extra.css)
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.top
     - navigation.footer
-    - navigation.indexes
     - toc.follow
     - search.highlight
     - search.suggest
@@ -52,8 +52,10 @@ theme:
   palette:                                          # the Cleo palette (docs/assets/stylesheets/extra.css); the header
                                                     # toggle cycles system -> light -> dark (remembered by the browser)
     - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-auto
+        icon: material/circle-half-full
         name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -72,6 +74,7 @@ theme:
 
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/stylesheets/site.css                     # the hosted site only: the layout and sizes of the offline preview
 
 markdown_extensions:
   - tables
@@ -82,6 +85,7 @@ markdown_extensions:
   - footnotes
   - toc:
       permalink: true
+      title: On this page
       toc_depth: 3
   - pymdownx.details
   - pymdownx.highlight:
