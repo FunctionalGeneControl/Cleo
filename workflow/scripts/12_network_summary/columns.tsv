@@ -1,0 +1,473 @@
+table	column	description
+tf_annotation	gene	TF gene symbol: every feature of type TF in module 05's selected features
+tf_annotation	in_cleo_features	TRUE if the TF is a feature of module 05's networks
+tf_annotation	variant_sets	other network sets whose features hold the TF (comma-separated); always empty in v0.1.0 (module 05's networks are the only set)
+tf_annotation	is_tf_lambert	Lambert et al. 2018 (Cell 172:650) 'Is TF?' (Yes / No); not_in_Lambert2018 = gene not in the Lambert table; not_in_table = gene not in Cleo's TF annotation table (CLEO-W551; every other column then NA)
+tf_annotation	dbd_family_lambert	DNA-binding-domain family (Lambert 2018 DBD) = the TF family used by Cleo
+tf_annotation	tf_assessment_lambert	Lambert 2018 TF assessment (e.g. Known motif, Inferred motif, Likely to be sequence specific TF)
+tf_annotation	binding_mode_lambert	Lambert 2018 binding mode (e.g. Monomer or homomultimer)
+tf_annotation	ensembl_id	Ensembl gene id (Lambert 2018)
+tf_annotation	uniprot_accession	reviewed human UniProtKB accession(s) with this exact primary gene symbol (' | ' between several)
+tf_annotation	protein_name	UniProt protein name (first entry)
+tf_annotation	uniprot_family	UniProt sequence-similarity family text
+tf_annotation	function	UniProt function comment
+tf_annotation	go_biological_process	UniProt GO biological process terms
+tf_annotation	go_molecular_function	UniProt GO molecular function terms
+tf_annotation	disease	UniProt involvement in disease
+tf_annotation	dna_binding_feature	UniProt DNA-binding feature annotation
+tf_annotation	n_uniprot_entries	number of reviewed UniProt entries matched (0 = none)
+feature_summary_sample	sample	Sample_ID
+feature_summary_sample	Condition	the sample's Condition (metadata)
+feature_summary_sample	Timepoint	the sample's Timepoint (metadata)
+feature_summary_sample	Donor	the sample's Donor (metadata)
+feature_summary_sample	Batch	the sample's Batch (metadata)
+feature_summary_sample	feature	network feature: gene / TF symbol or enhancer (peak) name
+feature_summary_sample	type	TF | HVG (target gene) | Enhancer, as in the selected-features tables
+feature_summary_sample	modality	rna (genes, TFs: expression) | atac (enhancers: accessibility) of the module 02 metacell MuData
+feature_summary_sample	in_cleo_features	TRUE if the feature is in module 05's selected features (its networks)
+feature_summary_sample	variant_sets	other network sets whose features hold it (comma-separated); always empty in v0.1.0 (module 05's networks are the only set)
+feature_summary_sample	n_metacells	metacells of the sample in that modality
+feature_summary_sample	mean_x	mean over the sample's metacells of X = log1p(CP10k) (module 02 contract): expression (rna) or accessibility (atac)
+feature_summary_sample	var_x	variance of X over the metacells (n - 1); NA with one metacell
+feature_summary_sample	sd_x	standard deviation of X over the metacells (n - 1); NA with one metacell
+feature_summary_sample	median_x	median of X over the metacells
+feature_summary_sample	frac_detected	fraction of the metacells with X > 0 (dot size of a dot plot)
+feature_summary_sample	mean_counts	mean raw summed count per metacell (layers['counts']); NA if the object has no counts layer
+feature_summary_by_sample	sample	Sample_ID
+feature_summary_by_sample	Condition	the sample's Condition (metadata)
+feature_summary_by_sample	Timepoint	the sample's Timepoint (metadata)
+feature_summary_by_sample	Donor	the sample's Donor (metadata)
+feature_summary_by_sample	Batch	the sample's Batch (metadata)
+feature_summary_by_sample	feature	network feature: gene / TF symbol or enhancer (peak) name
+feature_summary_by_sample	type	TF | HVG (target gene) | Enhancer, as in the selected-features tables
+feature_summary_by_sample	modality	rna (genes, TFs: expression) | atac (enhancers: accessibility) of the module 02 metacell MuData
+feature_summary_by_sample	in_cleo_features	TRUE if the feature is in module 05's selected features (its networks)
+feature_summary_by_sample	variant_sets	other network sets whose features hold it (comma-separated); always empty in v0.1.0 (module 05's networks are the only set)
+feature_summary_by_sample	n_metacells	metacells of the sample in that modality
+feature_summary_by_sample	mean_x	mean over the sample's metacells of X = log1p(CP10k) (module 02 contract): expression (rna) or accessibility (atac)
+feature_summary_by_sample	var_x	variance of X over the metacells (n - 1); NA with one metacell
+feature_summary_by_sample	sd_x	standard deviation of X over the metacells (n - 1); NA with one metacell
+feature_summary_by_sample	median_x	median of X over the metacells
+feature_summary_by_sample	frac_detected	fraction of the metacells with X > 0 (dot size of a dot plot)
+feature_summary_by_sample	mean_counts	mean raw summed count per metacell (layers['counts']); NA if the object has no counts layer
+feature_summary_by_group	level	grouping level (cleo.group_by; one-column form: the column name)
+feature_summary_by_group	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+feature_summary_by_group	n_samples	samples in the group
+feature_summary_by_group	samples	the group's samples (comma-separated)
+feature_summary_by_group	Condition	Condition of the group's samples: the shared value, or 'mixed: a,b'
+feature_summary_by_group	Timepoint	Timepoint of the group's samples: the shared value, or 'mixed: a,b'
+feature_summary_by_group	Donor	Donor of the group's samples: the shared value, or 'mixed: a,b'
+feature_summary_by_group	Batch	Batch of the group's samples: the shared value, or 'mixed: a,b'
+feature_summary_by_group	feature	network feature: gene / TF symbol or enhancer (peak) name
+feature_summary_by_group	type	TF | HVG | Enhancer
+feature_summary_by_group	modality	rna (expression) | atac (accessibility)
+feature_summary_by_group	in_cleo_features	TRUE if the feature is in module 05's selected features
+feature_summary_by_group	variant_sets	other network sets whose features hold it (comma-separated); always empty in v0.1.0
+feature_summary_by_group	n_metacells	metacells of all the group's samples (sum)
+feature_summary_by_group	mean_of_sample_means	mean over the group's samples of each sample's mean X (each donor weighs the same)
+feature_summary_by_group	sd_of_sample_means	SD over the samples of the sample means (n - 1); NA for a 1-sample group
+feature_summary_by_group	min_sample_mean	smallest sample mean X
+feature_summary_by_group	max_sample_mean	largest sample mean X
+feature_summary_by_group	mean_of_sample_frac_detected	mean over the samples of the fraction of metacells with X > 0
+feature_summary_by_group	pooled_mean_x	mean X over all the group's metacells pooled (metacell-weighted: a sample with more metacells weighs more)
+feature_summary_by_group	pooled_frac_detected	fraction of all the group's metacells with X > 0 (pooled)
+feature_summary_by_group	pooled_mean_counts	mean raw count per metacell over the pooled metacells; NA if a sample has no counts layer
+value_of_prior_summary	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+value_of_prior_summary	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+value_of_prior_summary	n_samples_group	samples in the group
+value_of_prior_summary	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+value_of_prior_summary	mode	calling mode of the call: global_fdr | local_p (summary.tsv of module 05's call)
+value_of_prior_summary	threshold	threshold of the call: the network FDR (global_fdr) or the P(non-null) cut (local_p)
+value_of_prior_summary	network	the called network (module 05 cleo_call_network): fused_<sample> = the sample's network from the fused group fit; average = the group average of the fused per-sample networks; consensus = called with the same sign in >= k samples' own calls; single_<sample> = the sample's single-sample ridge network (no fusion); ridge_<sample> = a 1-sample group's only network (ridge only)
+value_of_prior_summary	fit	fused | average | consensus | single | ridge_only (the network family of `network`)
+value_of_prior_summary	sample	the sample of a per-sample network (fused_<s>, single_<s>, ridge_<s>); empty for average / consensus
+value_of_prior_summary	edge_set	full = every edge of the called network; strict = its STRICT network (enhancer <-> TF / gene; global_fdr: the strict network's own call, column strict_called of called_edges.tsv.gz, realised strict FDR <= network_fdr; local_p: the strict filter)
+value_of_prior_summary	n_universe_pairs	feature pairs the edge set can hold: every pair of the features (full) or every strict-TYPE pair (enhancer x TF, enhancer x gene; strict)
+value_of_prior_summary	n_universe_prior_pairs	REAL prior pairs (prior_edges.tsv of the real arm) in that universe
+value_of_prior_summary	edges_real	edges of the network in the real arm (prior-informed: the user's prior, calibrated a)
+value_of_prior_summary	edges_identity	edges of the same network in the identity arm (data-only: target I, a = 0)
+value_of_prior_summary	shared	pairs called in both arms
+value_of_prior_summary	shared_same_sign	shared with the same pcor sign
+value_of_prior_summary	shared_sign_flip	shared with opposite signs
+value_of_prior_summary	real_only	called only with the prior (gained with the prior)
+value_of_prior_summary	identity_only	called only without the prior (lost with the prior)
+value_of_prior_summary	jaccard_any_sign	shared / pairs called in either arm = the plain set Jaccard |A n B| / |A u B| (a pair called in both arms with OPPOSITE signs counts as shared; formerly named jaccard). NOT module 05's jaccard, which is same-sign shared / union (= jaccard_same_sign here)
+value_of_prior_summary	jaccard_same_sign	shared_same_sign / pairs called in either arm (= module 05's jaccard: a sign-flipped shared pair counts in the union only)
+value_of_prior_summary	real_prior_edges	real-arm edges that are real prior pairs
+value_of_prior_summary	identity_prior_edges	identity-arm edges that are real prior pairs
+value_of_prior_summary	share_prior_real	real_prior_edges / edges_real (share of the called edges that are prior pairs); NA for an empty network
+value_of_prior_summary	share_prior_identity	identity_prior_edges / edges_identity; NA for an empty network
+value_of_prior_summary	shared_prior	shared edges that are prior pairs
+value_of_prior_summary	real_only_prior	real-only edges that are prior pairs
+value_of_prior_summary	identity_only_prior	identity-only edges that are prior pairs
+value_of_prior_summary	called_rate_prior_real	real arm: P(called | prior pair) = real_prior_edges / n_universe_prior_pairs
+value_of_prior_summary	called_rate_nonprior_real	real arm: P(called | non-prior pair)
+value_of_prior_summary	enrichment_real	called_rate_prior_real / called_rate_nonprior_real (= module 05 compare_arms real_prior_enrichment)
+value_of_prior_summary	fisher_or_real	real arm, Fisher exact test of prior pair x called in the universe: conditional MLE odds ratio; NA if the universe has no prior or no non-prior pair
+value_of_prior_summary	fisher_p_real	two-sided Fisher p of the real arm (prior pairs called more OR less often than non-prior pairs); expected small, the fit used the prior
+value_of_prior_summary	fisher_p_greater_real	one-sided (greater) Fisher p of the real arm
+value_of_prior_summary	called_rate_prior_identity	identity arm: P(called | prior pair) - the arm never saw the prior, so this is the unbiased check of the prior
+value_of_prior_summary	called_rate_nonprior_identity	identity arm: P(called | non-prior pair)
+value_of_prior_summary	enrichment_identity	called_rate_prior_identity / called_rate_nonprior_identity
+value_of_prior_summary	fisher_or_identity	identity arm Fisher odds ratio (prior pair x called)
+value_of_prior_summary	fisher_p_identity	identity arm two-sided Fisher p: do the data alone call prior pairs more often?
+value_of_prior_summary	fisher_p_greater_identity	identity arm one-sided (greater) Fisher p
+value_of_prior_summary	gained_rate_prior	among pairs the identity arm did NOT call: share of prior pairs called with the prior (real-only)
+value_of_prior_summary	gained_rate_nonprior	among pairs the identity arm did not call: share of non-prior pairs called with the prior
+value_of_prior_summary	fisher_or_gained	Fisher odds ratio of gained (real-only) x prior pair among the pairs the identity arm did not call
+value_of_prior_summary	fisher_p_gained	two-sided Fisher p for the gained edges
+value_of_prior_summary	fisher_p_greater_gained	one-sided (greater) Fisher p: the prior adds prior pairs more than other pairs
+value_of_prior_summary	lost_rate_prior	among pairs the identity arm called: share of prior pairs NOT called with the prior (identity-only)
+value_of_prior_summary	lost_rate_nonprior	among pairs the identity arm called: share of non-prior pairs not called with the prior
+value_of_prior_summary	fisher_or_lost	Fisher odds ratio of lost (identity-only) x prior pair among the pairs the identity arm called
+value_of_prior_summary	fisher_p_lost	two-sided Fisher p for the lost edges
+value_of_prior_summary	real_only_same_sign_in_identity	real-only edges whose identity-arm pcor (saved all-pairs table) has the same sign: weak but direction-consistent without the prior
+value_of_prior_summary	real_only_median_abs_pcor_real	median |pcor| of the real-only edges in the real arm
+value_of_prior_summary	real_only_median_abs_pcor_identity	median |pcor| of the real-only edges in the identity arm (not called there)
+value_of_prior_summary	identity_only_same_sign_in_real	identity-only edges whose real-arm pcor has the same sign
+value_of_prior_summary	identity_only_median_abs_pcor_identity	median |pcor| of the identity-only edges in the identity arm
+value_of_prior_summary	identity_only_median_abs_pcor_real	median |pcor| of the identity-only edges in the real arm
+value_of_prior_summary	shared_median_delta_pcor	median (pcor real - pcor identity) over the shared edges
+value_of_prior_summary	realised_fdr_real	realised (estimated) network FDR of the real-arm network for this edge set: mean local FDR of its called edges (realised_fdr / realised_fdr_strict of module 05's summary.tsv; consensus: the highest member value; NA for an empty network or local_p)
+value_of_prior_summary	realised_fdr_identity	the same for the identity arm
+value_of_prior_summary	eta0_real	[global_fdr / local_p only] fdrtool's estimated null proportion of the real-arm network fit (NA for consensus / local_p)
+value_of_prior_summary	eta0_identity	[global_fdr / local_p only] the same for the identity arm
+value_of_prior_summary	n_floored_real	real arm: called edges removed by the prior floor (average / consensus, global_fdr; CLEO-W511)
+value_of_prior_summary	n_floored_identity	identity arm: the same (0: no prior target)
+value_of_prior_summary	member_realised_fdr_real	consensus only: every member's realised FDR in the real arm ('S1:0.149;S2:0.142'; a member with 0 edges: <member>:0_edges_called_excluded); NA otherwise
+value_of_prior_summary	member_realised_fdr_identity	consensus only: the same for the identity arm
+value_of_prior_summary	k_consensus	consensus only: the k of cleo.consensus_min_samples (same sign in >= k samples); NA otherwise
+value_of_prior_summary	a_real	prior strength a chosen for the group in the real arm (module 05 calibration, prior_strength.yaml)
+value_of_prior_summary	a_cv_real	the a with the best held-out loss ignoring the safety rule (prior_strength.yaml a_cv)
+value_of_prior_summary	heldout_paired_delta_nll	HELD-OUT gain of the chosen a over a = 0: mean paired per-fold difference of the held-out negative log-likelihood (< 0 = the prior predicts held-out metacells better); module 05 calibration, shown not recomputed; NA if absent
+value_of_prior_summary	heldout_paired_se	its standard error
+value_of_prior_summary	heldout_paired_p	its two-sided normal p
+value_of_prior_summary	heldout_mean_delta_nll_vs_noprior	mean held-out NLL difference vs no prior at the chosen a (prior_strength.yaml mean_delta_nll_vs_noprior)
+value_of_prior_summary	builtin_prior_pcor_real	the largest |pcor| the real prior target alone implies on a prior pair (module 05 summary.tsv builtin_prior_pcor; the floor)
+value_of_prior_summary	note	e.g. 'the real arm chose a = 0: its networks equal the data-only arm's'; empty otherwise
+value_of_prior_summary	enrichment_note	why enrichment_real / enrichment_identity is not a finite number: Inf = the arm calls prior pairs but no non-prior pair (rate 0 in the denominator); NaN = 0 / 0, the arm calls no pair of this edge set; NA = the universe has no prior or no non-prior pair; empty when both are finite
+value_of_prior_summary	network_status	built = both arms' networks exist and are compared; otherwise which arm's network was NOT BUILT (not_built_prior_floor, CLEO-W561: the prior floor failed in module 05; any network kind: single_<s>, fused_<s>, ridge_<s> of a 1-sample group, or an average / consensus without built members): that row has every count NA, the reason in note, and the network is EXCLUDED (no breakdown or edge rows). Never "0 edges called"
+value_of_prior_breakdown	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+value_of_prior_breakdown	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+value_of_prior_breakdown	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+value_of_prior_breakdown	network	the called network (module 05 cleo_call_network): fused_<sample> = the sample's network from the fused group fit; average = the group average of the fused per-sample networks; consensus = called with the same sign in >= k samples' own calls; single_<sample> = the sample's single-sample ridge network (no fusion); ridge_<sample> = a 1-sample group's only network (ridge only)
+value_of_prior_breakdown	fit	fused | average | consensus | single | ridge_only (the network family of `network`)
+value_of_prior_breakdown	sample	the sample of a per-sample network (fused_<s>, single_<s>, ridge_<s>); empty for average / consensus
+value_of_prior_breakdown	edge_set	full = every edge of the called network; strict = its STRICT network (enhancer <-> TF / gene; global_fdr: the strict network's own call, column strict_called of called_edges.tsv.gz, realised strict FDR <= network_fdr; local_p: the strict filter)
+value_of_prior_breakdown	stratum_kind	edge_type | edge_class | prior | prior_source
+value_of_prior_breakdown	stratum	edge_type: enh-gene, enh-TF, enh-enh, TF-gene, gene-gene, TF-TF (strict edge set: enh-gene, enh-TF); edge_class: direct_regulatory, indirect_regulatory, conditional_coaccessibility (strict: direct_regulatory); prior: prior_pair, non_prior_pair; prior_source: one method of the real prior (prior_edges.tsv `sources`, e.g. JASPAR2024_CORE, ChIP-Atlas, PCHi-C, TSS); a pair with several sources counts in each
+value_of_prior_breakdown	n_universe_pairs	pairs of the stratum in the edge set's universe (prior_source: prior pairs with that source)
+value_of_prior_breakdown	edges_real	real-arm edges in the stratum
+value_of_prior_breakdown	edges_identity	identity-arm edges in the stratum
+value_of_prior_breakdown	shared	pairs called in both arms
+value_of_prior_breakdown	shared_same_sign	shared with the same sign
+value_of_prior_breakdown	real_only	called only with the prior
+value_of_prior_breakdown	identity_only	called only without the prior
+value_of_prior_breakdown	called_rate_real	edges_real / n_universe_pairs
+value_of_prior_breakdown	called_rate_identity	edges_identity / n_universe_pairs
+value_of_prior_edges	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+value_of_prior_edges	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+value_of_prior_edges	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+value_of_prior_edges	network	the called network (module 05 cleo_call_network): fused_<sample> = the sample's network from the fused group fit; average = the group average of the fused per-sample networks; consensus = called with the same sign in >= k samples' own calls; single_<sample> = the sample's single-sample ridge network (no fusion); ridge_<sample> = a 1-sample group's only network (ridge only)
+value_of_prior_edges	fit	fused | average | consensus | single | ridge_only (the network family of `network`)
+value_of_prior_edges	sample	the sample of a per-sample network (fused_<s>, single_<s>, ridge_<s>); empty for average / consensus
+value_of_prior_edges	node_1	first node of the pair (the two nodes in R's string order)
+value_of_prior_edges	node_2	second node
+value_of_prior_edges	type_1	TF | HVG | Enhancer
+value_of_prior_edges	type_2	TF | HVG | Enhancer
+value_of_prior_edges	edge_type	enh-gene | enh-TF | enh-enh | TF-gene | gene-gene | TF-TF (older versions: TF-enhancer | enhancer-gene | other)
+value_of_prior_edges	edge_class	direct_regulatory (enh-gene, enh-TF; "direct regulatory (eGRN)") | indirect_regulatory (TF-gene, gene-gene, TF-TF) | conditional_coaccessibility (enh-enh)
+value_of_prior_edges	strict_type	TRUE for the direct regulatory pair types (enh-gene, enh-TF; the old strict eGRN pair types)
+value_of_prior_edges	prior_pair	TRUE if a pair of the real prior
+value_of_prior_edges	prior_sources	the real prior's sources of the pair (comma-separated); NA for a non-prior pair
+value_of_prior_edges	in_real	called in the real arm's network (full)
+value_of_prior_edges	in_identity	called in the identity arm's network (full)
+value_of_prior_edges	strict_called_real	in the real arm's strict network
+value_of_prior_edges	strict_called_identity	in the identity arm's strict network
+value_of_prior_edges	class	shared_same_sign | shared_sign_flip | real_only (gained with the prior) | identity_only (lost with the prior)
+value_of_prior_edges	pcor_real	partial correlation in the real arm (saved all-pairs table; every pair has one)
+value_of_prior_edges	pcor_identity	partial correlation in the identity arm
+value_of_prior_edges	delta_pcor	pcor_real - pcor_identity
+value_of_prior_edges	p_nonnull_real	[global_fdr / local_p only] saved P(non-null) of the real arm's network (average / consensus: incl. the saved prior floor)
+value_of_prior_edges	p_nonnull_identity	[global_fdr / local_p only] saved P(non-null) of the identity arm's network
+value_of_prior_edges	lfdr_real	[global_fdr / local_p only] local FDR of the call in the real arm (NA if not called there)
+value_of_prior_edges	lfdr_identity	[global_fdr / local_p only] local FDR of the call in the identity arm (NA if not called there)
+value_of_prior_edges	q_perm_real	[perm_noprior only] permutation q-value of the pair in the real arm's network (every pair: called/<call>/<network>/pairs_q.tsv.gz; replaces p_nonnull_real / lfdr_real)
+value_of_prior_edges	q_perm_identity	[perm_noprior only] the same in the identity arm's network
+value_of_fusion_summary	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+value_of_fusion_summary	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+value_of_fusion_summary	prior	prior arm: real = prior-informed, identity = data-only
+value_of_fusion_summary	n_samples_group	samples in the group
+value_of_fusion_summary	sample	the donor (sample) compared with itself
+value_of_fusion_summary	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+value_of_fusion_summary	mode	calling mode of the call: global_fdr | local_p (summary.tsv of module 05's call)
+value_of_fusion_summary	threshold	threshold of the call: the network FDR (global_fdr) or the P(non-null) cut (local_p)
+value_of_fusion_summary	edge_set	full = every edge of the called network; strict = its STRICT network (enhancer <-> TF / gene; global_fdr: the strict network's own call, column strict_called of called_edges.tsv.gz, realised strict FDR <= network_fdr; local_p: the strict filter)
+value_of_fusion_summary	applicable	FALSE for a 1-sample group (no fusion); every count is then NA
+value_of_fusion_summary	edges_single	edges of the sample's single-sample network single_<s> (ridge only, no fusion)
+value_of_fusion_summary	edges_fused	edges of its fused per-sample network fused_<s> (the group fit)
+value_of_fusion_summary	shared	pairs in both
+value_of_fusion_summary	shared_same_sign	shared with the same sign
+value_of_fusion_summary	shared_sign_flip	shared with opposite signs
+value_of_fusion_summary	gained_by_fusion	in the fused network only
+value_of_fusion_summary	lost_by_fusion	in the single-sample network only
+value_of_fusion_summary	jaccard_any_sign	shared / pairs in either network = the plain set Jaccard (a pair in both with OPPOSITE signs counts as shared; formerly named jaccard). NOT module 05's jaccard (same-sign shared / union = jaccard_same_sign here)
+value_of_fusion_summary	jaccard_same_sign	shared_same_sign / pairs in either network (= module 05's jaccard: a sign-flipped shared pair counts in the union only)
+value_of_fusion_summary	gained_prior	gained edges that are REAL prior pairs (in every arm)
+value_of_fusion_summary	lost_prior	lost edges that are real prior pairs
+value_of_fusion_summary	gained_nonprior	gained edges that are not prior pairs
+value_of_fusion_summary	lost_nonprior	lost edges that are not prior pairs
+value_of_fusion_summary	gained_in_other_single	gained edges called with the same sign in >= 1 OTHER donor's single-sample network (same call / edge set): information borrowed through fusion
+value_of_fusion_summary	gained_in_no_other_single	gained edges called in no other donor's single-sample network with that sign
+value_of_fusion_summary	gained_other_singles_median	median number of other donors' single-sample networks calling a gained edge with the same sign
+value_of_fusion_summary	lost_in_other_single	lost edges called with the same sign in >= 1 other donor's single-sample network
+value_of_fusion_summary	gained_same_sign_in_single_pcor	gained edges whose single-sample pcor (saved table, not called) already had the fused sign
+value_of_fusion_summary	gained_median_abs_pcor_single	median |pcor| of the gained edges in the single-sample fit
+value_of_fusion_summary	gained_median_abs_pcor_fused	median |pcor| of the gained edges in the fused fit
+value_of_fusion_summary	lost_median_abs_pcor_single	median |pcor| of the lost edges in the single-sample fit
+value_of_fusion_summary	lost_median_abs_pcor_fused	median |pcor| of the lost edges in the fused fit
+value_of_fusion_summary	realised_fdr_single	realised (estimated) network FDR of the single-sample network for this edge set (module 05 summary.tsv)
+value_of_fusion_summary	realised_fdr_fused	realised network FDR of the fused per-sample network
+value_of_fusion_summary	eta0_single	[global_fdr / local_p only] fdrtool null proportion of the single-sample network
+value_of_fusion_summary	eta0_fused	[global_fdr / local_p only] fdrtool null proportion of the fused per-sample network
+value_of_fusion_summary	pcor_r	Pearson r of the fused and single-sample pcor over EVERY pair (cut-free; = module 05 fusion_effect)
+value_of_fusion_summary	pcor_rel_frobenius	||pcor_fused - pcor_single|| / ||pcor_single|| over every pair (cut-free)
+value_of_fusion_summary	pcor_rms_diff	root mean square of pcor_fused - pcor_single over every pair
+value_of_fusion_summary	pcor_max_abs_diff	largest |pcor_fused - pcor_single|
+value_of_fusion_summary	lambda_ridge_raw	the sample's ridge lambda (lambda_min of its CV; fusion_cv.tsv; 1-sample group: ridge.tsv)
+value_of_fusion_summary	lambda_ridge_scaled	the same x the sample's metacell number (ridgeP.fused scale)
+value_of_fusion_summary	lambda_fusion	the group's fusion penalty chosen by CV (fusion_cv.tsv)
+value_of_fusion_summary	fusion_cv_loss	the fusion CV loss at the chosen penalty: held-out NLL SUMMED over all donors and folds (fusion_cv.tsv); a group number, not per donor
+value_of_fusion_summary	fusion_n_evaluations	fusion CV evaluations
+value_of_fusion_summary	fusion_n_failed_evaluations	fusion CV evaluations with a failed fit
+value_of_fusion_summary	ridge_lambda_1se	the sample's ridge lambda_1se (reported, not used)
+value_of_fusion_summary	ridge_cv_min_mean_nll	the sample's single-sample ridge held-out NLL at lambda_min (ridge.tsv min_mean_nll; not comparable to fusion_cv_loss, which is a sum over donors)
+value_of_fusion_summary	heldout_n_metacells	the donor's held-out metacells over all CV folds of the fusion fit (each metacell is held out once; = its metacell number)
+value_of_fusion_summary	heldout_loss_fused	the donor's held-out loss at the CHOSEN fusion penalty, summed over the folds (n_test x held-out negative log-likelihood per fold; module 05 fusion_cv_per_sample.tsv; summed over the group's donors = fusion_cv_loss)
+value_of_fusion_summary	heldout_loss_no_fusion	the same at lambda_fusion = 0: the same folds, targets and ridge lambdas, no fusion term (= a separate ridge fit per donor, its training fold fitted at lambda_min x n / n_train, the scaling of the fused CV)
+value_of_fusion_summary	heldout_fusion_gain	per-donor HELD-OUT fusion gain, the gain within the fusion CV (scaled penalty; not vs the donor's own single-sample fit at its lambda_min) = heldout_loss_no_fusion - heldout_loss_fused: > 0 = fusion predicts this donor's held-out metacells better than its own separate fit; NA (see note) when the run has no fusion_cv_per_sample.tsv (made by an older version) or for a 1-sample group
+value_of_fusion_summary	heldout_fusion_gain_per_metacell	heldout_fusion_gain / heldout_n_metacells (comparable between donors with different metacell numbers)
+value_of_fusion_summary	note	why a value is not available
+value_of_fusion_summary	network_status	built = the donor's single-sample AND fused networks exist; not_built_prior_floor = one of them was NOT BUILT (CLEO-W561, prior floor in module 05; note says which: "single-sample network NOT BUILT" and / or "fused network NOT BUILT", the latter also excluded from the group's average and consensus; a 1-sample group: "ridge network NOT BUILT"): every count of the row is NA, the reason is in note, the donor is EXCLUDED from recurrence (and, single-sample, from the other donors' "borrowed" counts). Never "0 edges called"
+value_of_fusion_recurrence	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+value_of_fusion_recurrence	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+value_of_fusion_recurrence	prior	prior arm
+value_of_fusion_recurrence	n_samples_group	samples in the group
+value_of_fusion_recurrence	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+value_of_fusion_recurrence	edge_set	full = every edge of the called network; strict = its STRICT network (enhancer <-> TF / gene; global_fdr: the strict network's own call, column strict_called of called_edges.tsv.gz, realised strict FDR <= network_fdr; local_p: the strict filter)
+value_of_fusion_recurrence	k	number of donors (1..n)
+value_of_fusion_recurrence	edges_single_ge_k	pairs called with the same sign in >= k donors' single-sample networks
+value_of_fusion_recurrence	edges_fused_ge_k	pairs called with the same sign in >= k donors' fused per-sample networks
+value_of_fusion_recurrence	shared_ge_k	pairs in both counts
+value_of_fusion_recurrence	gained_ge_k	>= k donors after fusion but not before (recurrence gained by fusion)
+value_of_fusion_recurrence	lost_ge_k	>= k donors before fusion but not after
+value_of_fusion_recurrence	edges_average	edges of the group's average network (same call / edge set), for scale; NA when the average is NOT BUILT (CLEO-W561: every donor's fused network not built)
+value_of_fusion_recurrence	edges_consensus	edges of the group's consensus network (same call / edge set), for scale; NA when the consensus is NOT BUILT (CLEO-W561)
+value_of_fusion_recurrence	donors_not_built	donors EXCLUDED from both counts because their single-sample or fused network was NOT BUILT (CLEO-W561, prior floor); k runs to the number of donors with both built; empty when every donor was built
+value_of_fusion_edges	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+value_of_fusion_edges	group	fusion group (cleo.group_by; every grouping level's groups, a group shared by two levels once)
+value_of_fusion_edges	prior	prior arm
+value_of_fusion_edges	sample	the donor
+value_of_fusion_edges	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+value_of_fusion_edges	node_1	first node of the pair
+value_of_fusion_edges	node_2	second node
+value_of_fusion_edges	type_1	TF | HVG | Enhancer
+value_of_fusion_edges	type_2	TF | HVG | Enhancer
+value_of_fusion_edges	edge_type	enh-gene | enh-TF | enh-enh | TF-gene | gene-gene | TF-TF (older versions: TF-enhancer | enhancer-gene | other)
+value_of_fusion_edges	edge_class	direct_regulatory (enh-gene, enh-TF; "direct regulatory (eGRN)") | indirect_regulatory (TF-gene, gene-gene, TF-TF) | conditional_coaccessibility (enh-enh)
+value_of_fusion_edges	strict_type	TRUE for the direct regulatory pair types (enh-gene, enh-TF; the old strict eGRN pair types)
+value_of_fusion_edges	prior_pair	TRUE if a pair of the REAL prior
+value_of_fusion_edges	in_single	called in the donor's single-sample network (full)
+value_of_fusion_edges	in_fused	called in its fused per-sample network (full)
+value_of_fusion_edges	strict_called_single	in the single-sample strict network
+value_of_fusion_edges	strict_called_fused	in the fused strict network
+value_of_fusion_edges	class	shared_same_sign | shared_sign_flip | gained (fused only) | lost (single only)
+value_of_fusion_edges	pcor_single	single-sample pcor (saved all-pairs table)
+value_of_fusion_edges	pcor_fused	fused per-sample pcor (saved group table)
+value_of_fusion_edges	delta_pcor	pcor_fused - pcor_single
+value_of_fusion_edges	p_nonnull_single	[global_fdr / local_p only] saved P(non-null) of the single-sample network
+value_of_fusion_edges	p_nonnull_fused	[global_fdr / local_p only] saved P(non-null) of the fused per-sample network
+value_of_fusion_edges	lfdr_single	[global_fdr / local_p only] local FDR of the single-sample call (NA if not called)
+value_of_fusion_edges	lfdr_fused	[global_fdr / local_p only] local FDR of the fused call (NA if not called)
+value_of_fusion_edges	q_perm_single	[perm_noprior only] permutation q-value of the pair in the single-sample network (every pair; replaces p_nonnull_single / lfdr_single)
+value_of_fusion_edges	q_perm_fused	[perm_noprior only] the same in the fused per-sample network
+value_of_fusion_edges	n_other_single_same_sign	other donors' single-sample networks calling the pair with the same sign as here (fused sign if called fused)
+prior_effect_sample_edges	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+prior_effect_sample_edges	group	fusion group (cleo.group_by); the sample's prior strength / target and lambdas are this group's (a sample in two grouping levels has one table per group)
+prior_effect_sample_edges	sample	the sample (donor) whose single-sample networks are compared
+prior_effect_sample_edges	call	the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks); the bootstrap columns are the same in every call, only called_* / strict_called_* change
+prior_effect_sample_edges	node_1	first node of the pair (module 05's pair order: the upper triangle of the selected features, as in module 05's edges.tsv.gz)
+prior_effect_sample_edges	node_2	second node
+prior_effect_sample_edges	type_1	TF | HVG | Enhancer
+prior_effect_sample_edges	type_2	TF | HVG | Enhancer
+prior_effect_sample_edges	edge_type	enh-gene | enh-TF | enh-enh | TF-gene | gene-gene | TF-TF (older versions: TF-enhancer | enhancer-gene | other)
+prior_effect_sample_edges	edge_class	direct_regulatory (enh-gene, enh-TF; "direct regulatory (eGRN)") | indirect_regulatory (TF-gene, gene-gene, TF-TF) | conditional_coaccessibility (enh-enh)
+prior_effect_sample_edges	strict_type	TRUE for the direct regulatory pair types (enh-gene, enh-TF; the old strict eGRN pair types)
+prior_effect_sample_edges	prior_pair	TRUE if a pair of the real prior
+prior_effect_sample_edges	pcor_real	partial correlation of the real (prior-informed) arm's single-sample fit on all the sample's metacells (= module 05's single-sample network; checked, max_abs_dz_module05_real)
+prior_effect_sample_edges	pcor_identity	the same for the identity (data-only) arm
+prior_effect_sample_edges	delta_pcor	pcor_real - pcor_identity: what the prior changes in this sample's network
+prior_effect_sample_edges	se_delta_z	bootstrap standard deviation of z_real - z_identity (z = atanh(pcor), Fisher scale) over the paired metacell resamples
+prior_effect_sample_edges	ci_lo	2.5 % percentile of the bootstrap delta pcor (tanh(z_real) - tanh(z_identity) on the same resample)
+prior_effect_sample_edges	ci_hi	97.5 % percentile of the bootstrap delta pcor
+prior_effect_sample_edges	ci_excludes_0	TRUE if the 95 % percentile CI excludes 0 (ci_lo > 0 or ci_hi < 0): the prior's change of this pair is larger than the metacell resampling noise of THIS sample (one sample; not a test over donors, not multiplicity-corrected)
+prior_effect_sample_edges	p_boot	ROUGH two-sided bootstrap p of delta pcor = 2 x min(share of the resamples with delta <= 0, share with delta >= 0), bounded below by 1 / (n_boot_ok + 1) and above by 1. ROUGH: metacells are not independent (they share neighbourhoods) and the percentile bootstrap is crude, so treat it as a ranking, not a test
+prior_effect_sample_edges	q_boot	ROUGH Benjamini-Hochberg q of p_boot over every pair of this sample (the same in every call). ROUGH: metacells are not independent (they share neighbourhoods) and the percentile bootstrap is crude, so treat it as a ranking, not a test
+prior_effect_sample_edges	v_real	bootstrap variance of z_real (equal to a single-arm bootstrap of the real arm with the same seed: the resamples are shared)
+prior_effect_sample_edges	v_identity	bootstrap variance of z_identity
+prior_effect_sample_edges	n_boot_ok	bootstrap resamples whose refits worked in both arms (n_boot - failed)
+prior_effect_sample_edges	called_real	TRUE if the pair is called in the real arm's module 05 CALLED single-sample network of this call (single_<sample>; ridge_<sample> in a 1-sample group)
+prior_effect_sample_edges	strict_called_real	TRUE if it is in the real arm's strict network (global_fdr: column strict_called; local_p: the strict filter)
+prior_effect_sample_edges	called_identity	TRUE if called in the identity arm's called single-sample network
+prior_effect_sample_edges	strict_called_identity	TRUE if in the identity arm's strict network
+prior_effect_sample_summary	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+prior_effect_sample_summary	group	fusion group (cleo.group_by)
+prior_effect_sample_summary	sample	the sample (donor)
+prior_effect_sample_summary	n_samples_group	samples in the group
+prior_effect_sample_summary	status	ok | not_built_prior_floor (the single-sample network of an arm was NOT BUILT in module 05: CLEO-W561 stub, the prior floor failed; reason in note; every count NA, edges.tsv.gz empty with the reason; never "0 edges called")
+prior_effect_sample_summary	pair_set	all_pairs = every feature pair; called_either_arm = the pairs called in the real or the identity arm's single-sample network of `call`
+prior_effect_sample_summary	call	the call of pair_set called_either_arm (NA for all_pairs); the network calling (cleo.calling): fdr<network_fdr> = estimated network FDR (mean local FDR of the called edges) <= network_fdr (global_fdr, default fdr0.15); p<cut> = saved P(non-null) > cut (local_p, the old networks)
+prior_effect_sample_summary	prior_pair	all | prior (real prior pairs) | non_prior
+prior_effect_sample_summary	edge_type	all | strict (the direct regulatory pairs, enh-gene + enh-TF) | one of the 6 pair types (enh-gene, enh-TF, enh-enh, TF-gene, gene-gene, TF-TF) | one of the 3 edge classes (direct_regulatory, indirect_regulatory, conditional_coaccessibility)
+prior_effect_sample_summary	pairs	pairs in this row's subset
+prior_effect_sample_summary	ci_excludes_0	pairs whose 95 % bootstrap CI of delta pcor excludes 0
+prior_effect_sample_summary	ci_excludes_0_up	of them, CI above 0: the prior raises the pcor
+prior_effect_sample_summary	ci_excludes_0_down	of them, CI below 0: the prior lowers the pcor
+prior_effect_sample_summary	share_ci_excludes_0	ci_excludes_0 / pairs (with no prior effect at all about 5 % would exclude 0 by chance; pairs are not independent)
+prior_effect_sample_summary	median_abs_delta	median |delta pcor| (full data) over the subset
+prior_effect_sample_summary	max_abs_delta	largest |delta pcor| over the subset
+prior_effect_sample_summary	n_p_boot_le_0.05	pairs with p_boot <= 0.05 (ROUGH, uncorrected; see the edges table)
+prior_effect_sample_summary	n_q_boot_le_0.05	pairs with q_boot <= 0.05 (ROUGH: BH over every pair of the sample; metacells are not independent and the percentile bootstrap is crude)
+prior_effect_sample_summary	n_q_boot_le_0.1	pairs with q_boot <= 0.1 (ROUGH, as n_q_boot_le_0.05)
+prior_effect_sample_summary	n_boot	metacell bootstrap resamples (network_summary.prior_effect_sample.n_boot)
+prior_effect_sample_summary	n_boot_failed	resamples whose refit failed in either arm (a constant feature in the resample or a failed ridge fit); > 10 % stops the run (CLEO-E559)
+prior_effect_sample_summary	seed	bootstrap seed = global seed + the sample's index in the sorted sample list (the same in both arms and in every group)
+prior_effect_sample_summary	n_metacells	metacells of the sample
+prior_effect_sample_summary	n_features	features (selected_features.tsv)
+prior_effect_sample_summary	lambda_real	the real arm's ridge lambda (lambda_min of cleo_tune_ridge for this group and sample)
+prior_effect_sample_summary	lambda_identity	the identity arm's ridge lambda
+prior_effect_sample_summary	a_real	the group's prior strength a of the real arm (prior_strength.yaml)
+prior_effect_sample_summary	max_abs_dz_module05_real	max |atanh(pcor_real) - atanh(module 05's saved pcor)| over every pair (the refit IS module 05's network: <= 1e-8, else CLEO-E560)
+prior_effect_sample_summary	max_abs_dz_module05_identity	the same for the identity arm
+prior_effect_sample_summary	m05_network	module 05's called network the called_* columns come from: single_<sample>, or ridge_<sample> in a 1-sample group
+prior_effect_sample_summary	note	why the row is not computed (status not_built_prior_floor); NA otherwise
+communities_membership	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+communities_membership	group	the group (cleo.group_by) whose network this is
+communities_membership	prior	prior arm of the network: real (prior-informed) or identity (data-only)
+communities_membership	call	the call (calling mode + threshold) of the network, e.g. perm0.15 (main) or block0.15 (block-null direct call, when cleo.calling.block_null.downstream)
+communities_membership	network	the called network: fused_<s>, average, consensus, single_<s>, or ridge_<s> (1-sample group)
+communities_membership	node	a node of the called network (every node with at least one called edge; a feature without called edges is not listed)
+communities_membership	node_type	TF, HVG (gene) or Enhancer (module 05 feature type)
+communities_membership	component	number of the connected piece the node is in (1 = largest; ties: first node name)
+communities_membership	module	module id M1, M2, ... numbered by size over the whole network (M1 = largest; ties: first node name); none = the node is in a connected piece smaller than min_module_size nodes, which gets no module
+communities_membership	module_name	the module's display name = its top-PageRank TF or gene (module 05 pagerank.tsv) whose node_stability >= network_summary.communities.name_min_stability (0.7); if no member reaches it, the top-PageRank TF / gene itself (name_reaches_min_stability FALSE). An enhancer-only module: the same rule over its enhancers. Naming never changes which nodes are in the module; none = no module
+communities_membership	pagerank	the node's PageRank in this network (module 05 pagerank.tsv: undirected, weights |pcor|, every feature ranked)
+communities_membership	degree	number of called edges of the node in this network
+communities_membership	node_stability	how firmly the node sits in its module (0-1): over the stability re-runs (n_seeds seeds x resolutions), the share of runs in which the node lands in the same module as each other member of its reference module, averaged over those members (mean co-assignment with its module mates). 1 = always together; NA = no module
+communities_modules	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+communities_modules	group	the group (cleo.group_by) whose network this is
+communities_modules	prior	prior arm of the network: real (prior-informed) or identity (data-only)
+communities_modules	call	the call (calling mode + threshold) of the network, e.g. perm0.15 (main) or block0.15 (block-null direct call, when cleo.calling.block_null.downstream)
+communities_modules	network	the called network: fused_<s>, average, consensus, single_<s>, or ridge_<s> (1-sample group)
+communities_modules	module	module id M1, M2, ... (by size; = communities_membership)
+communities_modules	module_name	the module's display name = its top-PageRank TF or gene (module 05 pagerank.tsv) whose node_stability >= network_summary.communities.name_min_stability (0.7); if no member reaches it, the top-PageRank TF / gene itself (name_reaches_min_stability FALSE). An enhancer-only module: the same rule over its enhancers. Naming never changes which nodes are in the module
+communities_modules	module_name_type	node type of module_name: TF, HVG or Enhancer
+communities_modules	module_name_stability	node_stability of the module_name node
+communities_modules	top_pagerank_node	the module's top-PageRank TF or gene (enhancer-only module: top enhancer), ALWAYS listed, whatever the display name (e.g. CSF1 stays visible); = the name the netfig drawing prototype used
+communities_modules	top_pagerank_node_stability	node_stability of top_pagerank_node
+communities_modules	name_is_top_pagerank	TRUE if module_name = top_pagerank_node; FALSE = the top-PageRank node was less stable than name_min_stability and a more stable TF / gene names the module
+communities_modules	name_reaches_min_stability	TRUE if module_name has node_stability >= name_min_stability; FALSE = no TF / gene of the module reaches it, so the module keeps its top-PageRank name (FLAG: read the name with care)
+communities_modules	size	number of nodes in the module
+communities_modules	n_TF	TFs in the module
+communities_modules	n_gene	genes (HVG, non-TF) in the module
+communities_modules	n_enhancer	enhancers in the module
+communities_modules	n_edges_inside	called edges with both ends in the module
+communities_modules	n_edges_out	called edges with one end in the module and the other in another module
+communities_modules	share_inside_direct_regulatory	share of the inside edges that are direct regulatory (enhancer-TF / enhancer-gene); NA = no inside edge
+communities_modules	share_inside_indirect_regulatory	share of the inside edges that are indirect regulatory (TF-gene, gene-gene, TF-TF); NA = no inside edge
+communities_modules	share_inside_conditional_coaccessibility	share of the inside edges that are conditional co-accessibility (enhancer-enhancer); NA = no inside edge
+communities_modules	n_prior_inside	inside edges that are pairs of the REAL prior (module 05 global/prior/real/prior_edges.tsv; the same pairs in both arms, so the identity arm shows how many prior pairs the data alone finds)
+communities_modules	prior_share_inside	n_prior_inside / n_edges_inside; NA = no inside edge
+communities_modules	top5_pagerank	the module's 5 nodes with the highest PageRank (any type), highest first, comma-separated
+communities_modules	pagerank_share	MODULE IMPORTANCE (primary): the sum of the members' PageRank divided by the total PageRank of the network's CALLED nodes (nodes with >= 1 edge in this network; uncalled features in pagerank.tsv are left out); the share of the called network's 'random-walk attention' that sits in this module. The shares of a network do not add up to 1: called nodes in pieces smaller than min_module_size have no module
+communities_modules	importance_rank	rank of pagerank_share in the network (1 = most important module; ties: lower module id first)
+communities_modules	module_graph_pagerank	MODULE IMPORTANCE (robustness check): PageRank of the module in the COLLAPSED module graph (one vertex per module; edge weight between two modules = the sum of |pcor| of the called edges between them; damping cleo.calling.pagerank_damping): how central the module is among the modules, not counting its own size
+communities_modules	module_graph_rank	rank of module_graph_pagerank in the network (1 = highest; ties: lower module id first)
+communities_modules	module_stability	how reproducible the module is (0-1): over the stability re-runs, the mean co-assignment of every pair of its members (share of runs in which the two are in the same module) = the mean node_stability of its members. A module of a 6-11-node piece is always 1 (never split)
+communities_module_enhancers	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+communities_module_enhancers	group	the group (cleo.group_by) whose network this is
+communities_module_enhancers	prior	prior arm of the network: real (prior-informed) or identity (data-only)
+communities_module_enhancers	call	the call (calling mode + threshold) of the network, e.g. perm0.15 (main) or block0.15 (block-null direct call, when cleo.calling.block_null.downstream)
+communities_module_enhancers	network	the called network: fused_<s>, average, consensus, single_<s>, or ridge_<s> (1-sample group)
+communities_module_enhancers	module	module id (= communities_modules)
+communities_module_enhancers	module_name	the module's display name (= communities_modules module_name)
+communities_module_enhancers	enhancer	the enhancer (peak) id, as in module 05's features
+communities_module_enhancers	chr	chromosome, parsed from the id (chr_start0_end)
+communities_module_enhancers	start0	0-based start of the peak (BED half-open [start0, end)), parsed from the id
+communities_module_enhancers	end	end of the peak, parsed from the id
+communities_module_enhancers	degree_in_module	called edges of the enhancer to nodes of the same module
+communities_module_enhancers	degree	all called edges of the enhancer in the network
+communities_module_enhancers	pagerank	the enhancer's PageRank in this network (module 05 pagerank.tsv)
+communities_module_enhancers	has_direct_edge	TRUE if the enhancer has at least one direct regulatory edge (to a TF or a gene) in the network
+communities_module_enhancers	n_partners_TF	TF partners (called edges to TFs)
+communities_module_enhancers	n_partners_gene	gene partners (called edges to genes)
+communities_module_enhancers	n_partners_enhancer	enhancer partners (called co-accessibility edges)
+communities_module_enhancers	partners_TF	TF partners, strongest |pcor| first, as NAME(sign[,prior][,out]): sign + / - of the edge (consensus: consensus sign); prior = a pair of the REAL prior; out = the partner is in another module (or none)
+communities_module_enhancers	partners_gene	gene partners, same format as partners_TF
+communities_module_enhancers	partners_enhancer	enhancer partners, same format as partners_TF
+communities_module_enhancers	nearest_tss_gene	gene of the nearest knownGene transcript TSS to the enhancer midpoint (resource tss_annotation_hg38, the table module 05's feature selection uses; any gene, not only network genes; ties: alphabetically first; never GeneHancer)
+communities_module_enhancers	nearest_tss_distance_bp	distance in bp from the enhancer midpoint (module 05 convention: GRanges(start0 + 1, end) resized to width 1 at the centre) to that TSS
+communities_summary	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+communities_summary	group	the group (cleo.group_by) whose network this is
+communities_summary	prior	prior arm of the network: real (prior-informed) or identity (data-only)
+communities_summary	call	the call (calling mode + threshold) of the network, e.g. perm0.15 (main) or block0.15 (block-null direct call, when cleo.calling.block_null.downstream)
+communities_summary	network	the called network: fused_<s>, average, consensus, single_<s>, or ridge_<s> (1-sample group)
+communities_summary	status	ok = modules found; no_module = called edges but every connected piece is smaller than min_module_size; empty = 0 called edges; not_built_prior_floor = a W561 stub (global_fdr / local_p only)
+communities_summary	n_nodes	nodes with at least one called edge
+communities_summary	n_edges	called edges
+communities_summary	n_components	connected pieces
+communities_summary	n_modules	modules (reference partition)
+communities_summary	n_assigned_nodes	nodes in a module
+communities_summary	n_unassigned_nodes	nodes in pieces smaller than min_module_size (module none)
+communities_summary	resolution	Leiden resolution of the reference partition (network_summary.communities.resolution)
+communities_summary	min_module_size	network_summary.communities.min_module_size: pieces below it get no module, smaller communities are merged
+communities_summary	seed	seed of the reference partition (config seed)
+communities_summary	n_stability_runs	re-runs of the stability check (n_seeds x resolutions)
+communities_summary	stability_seeds	seeds of the re-runs (seed + 1 .. seed + n_seeds; the reference seed itself is not a re-run)
+communities_summary	stability_resolutions	resolutions of the re-runs, comma-separated
+communities_summary	median_ari	median adjusted Rand index between each re-run and the reference partition (nodes in a module; 1 = identical modules, 0 = chance agreement)
+communities_summary	min_ari	lowest ARI of a re-run vs the reference
+communities_summary	median_ari_by_resolution	median ARI per re-run resolution, as resolution:ARI;...
+communities_summary	median_n_modules_in_runs	median number of modules over the re-runs
+communities_summary	importance_spearman	Spearman correlation between pagerank_share and module_graph_pagerank over the network's modules (do the two importance rankings agree?); NA with < 3 modules or a constant ranking
+communities_summary	importance_top_agree	TRUE if both importance measures put the same module first
+communities_stability_runs	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+communities_stability_runs	group	the group (cleo.group_by) whose network this is
+communities_stability_runs	prior	prior arm of the network: real (prior-informed) or identity (data-only)
+communities_stability_runs	call	the call (calling mode + threshold) of the network, e.g. perm0.15 (main) or block0.15 (block-null direct call, when cleo.calling.block_null.downstream)
+communities_stability_runs	network	the called network: fused_<s>, average, consensus, single_<s>, or ridge_<s> (1-sample group)
+communities_stability_runs	seed	seed of the re-run
+communities_stability_runs	resolution	resolution of the re-run
+communities_stability_runs	ari_vs_reference	adjusted Rand index of this re-run vs the reference partition (nodes in a module)
+communities_stability_runs	n_modules	modules in this re-run
+communities_matching	network_set	cleo = module 05's networks (the only network set in v0.1.0)
+communities_matching	level	comparison level (module 05 COMPARISON_DESIGN; = cleo_compare_groups)
+communities_matching	group_A	first group of the kept comparison pair (module 05 comparison_pairs.tsv, kept = TRUE)
+communities_matching	group_B	second group of the pair
+communities_matching	prior	prior arm (both groups' networks of the same arm)
+communities_matching	call	the call, e.g. perm0.15
+communities_matching	view	average or consensus: the fused average / consensus network of each group
+communities_matching	network_A	group A's network of that view (a 1-sample group: ridge_<s>)
+communities_matching	network_B	group B's network of that view
+communities_matching	module_A	module of group A (NA: a module of B with no shared node in A)
+communities_matching	module_name_A	its name
+communities_matching	size_A	its size
+communities_matching	module_B	module of group B (NA: a module of A with no shared node in B)
+communities_matching	module_name_B	its name
+communities_matching	size_B	its size
+communities_matching	n_shared_nodes	nodes in both modules
+communities_matching	jaccard	node-set Jaccard = shared / union of the two modules' nodes
+communities_matching	shared_nodes	the shared nodes, sorted, comma-separated
+communities_matching	best_for_A	TRUE if module_B is module_A's best match (highest Jaccard; ties: more shared nodes, then lower module id)
+communities_matching	best_for_B	TRUE if module_A is module_B's best match
+communities_matching	mutual_best	best_for_A and best_for_B: the two modules are each other's best match (the same module in both groups)

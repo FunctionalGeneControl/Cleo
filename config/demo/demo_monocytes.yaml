@@ -1,0 +1,33 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  Cleo demo: monocyte-derived macrophages, GM-CSF (3 samples) and M-CSF (3 samples). QUICK MODE.
+#  Starts at the network fit (entry_point matrices) from the demo data record (see
+#  docs/tutorials/recreate_paper_figures.md): downloaded into demo_data/ on the first run (demo_data below).
+#    snakemake --configfile config/demo/demo_monocytes.yaml --cores 4 --use-conda --conda-frontend conda
+#  Used ON TOP of config/config.yaml (only the keys below change). Quick mode = fewer permutations and resamples
+#  than the paper (cleo.calling.n_perm 50 instead of 500): the networks are CLOSE TO, NOT IDENTICAL TO, the
+#  paper's. For the paper settings use config/demo/paper_monocytes.yaml.
+# ══════════════════════════════════════════════════════════════════════════════
+run_name: "demo_monocytes"
+output_dir: "demo_output/monocytes"
+metadata: "demo_data/monocytes/sample_sheet.csv"
+demo_data: {dataset: monocytes}        # fetched + md5-checked into demo_data/monocytes/ if missing
+entry_point: matrices
+inputs:
+  raw: null
+  matrices:
+    dir: "demo_data/monocytes/matrices"
+    values: zscored                       # the matrices of the paper run (centred + scaled within each sample)
+    features: "demo_data/monocytes/selected_features.tsv"
+    prior_edges: "demo_data/monocytes/prior_edges.tsv"
+
+cleo:
+  group_by: Condition                     # one grouping level: GM-CSF and M-CSF (3 samples each, fused)
+  comparisons: {k_vs_rest: true}
+  calling:
+    n_perm: 50                            # quick mode (paper: 500)
+    block_null: {enabled: false}          # supplementary table, never changes the call; off for speed
+
+network_summary:
+  prior_effect_sample: {n_boot: 200}      # quick mode (paper: 2000)
+  communities:
+    stability: {n_seeds: 10}              # quick mode (paper: 50)

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: modules Pages: 1 -->
+<svg width="1028pt" height="130pt"
+ viewBox="0.00 0.00 1028.00 130.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 125.52)">
+<title>modules</title>
+<!-- IN -->
+<g id="node1" class="node">
+<title>IN</title>
+<path fill="#ffffff" stroke="#a86f0c" stroke-width="1.4" d="M133.41,-66.52C133.41,-66.52 12,-66.52 12,-66.52 6,-66.52 0,-60.52 0,-54.52 0,-54.52 0,-12 0,-12 0,-6 6,0 12,0 12,0 133.41,0 133.41,0 139.41,0 145.41,-6 145.41,-12 145.41,-12 145.41,-54.52 145.41,-54.52 145.41,-60.52 139.41,-66.52 133.41,-66.52"/>
+<text xml:space="preserve" text-anchor="start" x="36.33" y="-46.56" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">Your data</text>
+<text xml:space="preserve" text-anchor="start" x="10.08" y="-33.41" font-family="Arial" font-size="13.00" fill="#141416">ARC .h5 + fragments</text>
+<text xml:space="preserve" text-anchor="start" x="29.96" y="-20.41" font-family="Arial" font-size="13.00" fill="#141416">or QC&#39;d .h5mu</text>
+<text xml:space="preserve" text-anchor="start" x="18.71" y="-7.41" font-family="Arial" font-size="13.00" fill="#141416">or matrices + prior</text>
+</g>
+<!-- M00 -->
+<g id="node2" class="node">
+<title>M00</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M220.57,-60.02C220.57,-60.02 182.41,-60.02 182.41,-60.02 176.41,-60.02 170.41,-54.02 170.41,-48.02 170.41,-48.02 170.41,-18.5 170.41,-18.5 170.41,-12.5 176.41,-6.5 182.41,-6.5 182.41,-6.5 220.57,-6.5 220.57,-6.5 226.57,-6.5 232.57,-12.5 232.57,-18.5 232.57,-18.5 232.57,-48.02 232.57,-48.02 232.57,-54.02 226.57,-60.02 220.57,-60.02"/>
+<text xml:space="preserve" text-anchor="start" x="192.49" y="-40.06" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">00</text>
+<text xml:space="preserve" text-anchor="start" x="186.87" y="-26.91" font-family="Arial" font-size="13.00" fill="#141416">input</text>
+<text xml:space="preserve" text-anchor="start" x="180.49" y="-13.91" font-family="Arial" font-size="13.00" fill="#141416">checks</text>
+</g>
+<!-- IN&#45;&gt;M00 -->
+<g id="edge1" class="edge">
+<title>IN&#45;&gt;M00</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M145.99,-33.26C150.68,-33.26 155.3,-33.26 159.76,-33.26"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="159.67,-36.06 167.67,-33.26 159.67,-30.46 159.67,-36.06"/>
+</g>
+<!-- M01 -->
+<g id="node3" class="node">
+<title>M01</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M316.73,-101.02C316.73,-101.02 269.57,-101.02 269.57,-101.02 263.57,-101.02 257.57,-95.02 257.57,-89.02 257.57,-89.02 257.57,-59.5 257.57,-59.5 257.57,-53.5 263.57,-47.5 269.57,-47.5 269.57,-47.5 316.73,-47.5 316.73,-47.5 322.73,-47.5 328.73,-53.5 328.73,-59.5 328.73,-59.5 328.73,-89.02 328.73,-89.02 328.73,-95.02 322.73,-101.02 316.73,-101.02"/>
+<text xml:space="preserve" text-anchor="start" x="284.15" y="-81.06" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">01</text>
+<text xml:space="preserve" text-anchor="start" x="281.53" y="-67.91" font-family="Arial" font-size="13.00" fill="#141416">QC,</text>
+<text xml:space="preserve" text-anchor="start" x="267.65" y="-54.91" font-family="Arial" font-size="13.00" fill="#141416">doublets</text>
+</g>
+<!-- M00&#45;&gt;M01 -->
+<g id="edge2" class="edge">
+<title>M00&#45;&gt;M01</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M233.1,-47.26C237.91,-49.46 242.98,-51.77 248.03,-54.08"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="246.69,-56.55 255.13,-57.33 249.02,-51.46 246.69,-56.55"/>
+</g>
+<!-- M05 -->
+<g id="node7" class="node">
+<title>M05</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.4" d="M748.46,-89.52C748.46,-89.52 681.8,-89.52 681.8,-89.52 675.8,-89.52 669.8,-83.52 669.8,-77.52 669.8,-77.52 669.8,-35 669.8,-35 669.8,-29 675.8,-23 681.8,-23 681.8,-23 748.46,-23 748.46,-23 754.46,-23 760.46,-29 760.46,-35 760.46,-35 760.46,-77.52 760.46,-77.52 760.46,-83.52 754.46,-89.52 748.46,-89.52"/>
+<text xml:space="preserve" text-anchor="start" x="687.76" y="-69.56" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">05 cleo</text>
+<text xml:space="preserve" text-anchor="start" x="682.51" y="-56.41" font-family="Arial" font-size="13.00" fill="#141416">calibration,</text>
+<text xml:space="preserve" text-anchor="start" x="679.88" y="-43.41" font-family="Arial" font-size="13.00" fill="#141416">fused ridge,</text>
+<text xml:space="preserve" text-anchor="start" x="696.01" y="-30.41" font-family="Arial" font-size="13.00" fill="#141416">calling</text>
+</g>
+<!-- M00&#45;&gt;M05 -->
+<g id="edge8" class="edge">
+<title>M00&#45;&gt;M05</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="5,2" d="M233.08,-27.63C250.36,-24.92 272.39,-22.26 292.15,-22.26 292.15,-22.26 292.15,-22.26 618.8,-22.26 632.52,-22.26 646.73,-25.42 659.86,-29.81"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="658.75,-32.39 667.22,-32.48 660.65,-27.12 658.75,-32.39"/>
+<text xml:space="preserve" text-anchor="start" x="445.89" y="-25.26" font-family="Times,serif" font-size="12.00" fill="#8a5a00">matrices</text>
+</g>
+<!-- M02 -->
+<g id="node4" class="node">
+<title>M02</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M421.89,-101.02C421.89,-101.02 365.73,-101.02 365.73,-101.02 359.73,-101.02 353.73,-95.02 353.73,-89.02 353.73,-89.02 353.73,-59.5 353.73,-59.5 353.73,-53.5 359.73,-47.5 365.73,-47.5 365.73,-47.5 421.89,-47.5 421.89,-47.5 427.89,-47.5 433.89,-53.5 433.89,-59.5 433.89,-59.5 433.89,-89.02 433.89,-89.02 433.89,-95.02 427.89,-101.02 421.89,-101.02"/>
+<text xml:space="preserve" text-anchor="start" x="384.81" y="-81.06" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">02</text>
+<text xml:space="preserve" text-anchor="start" x="363.81" y="-67.91" font-family="Arial" font-size="13.00" fill="#141416">metacells,</text>
+<text xml:space="preserve" text-anchor="start" x="375.81" y="-54.91" font-family="Arial" font-size="13.00" fill="#141416">peaks</text>
+</g>
+<!-- M01&#45;&gt;M02 -->
+<g id="edge3" class="edge">
+<title>M01&#45;&gt;M02</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M329.21,-74.26C333.82,-74.26 338.6,-74.26 343.39,-74.26"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="343.04,-77.06 351.04,-74.26 343.04,-71.46 343.04,-77.06"/>
+</g>
+<!-- M03 -->
+<g id="node5" class="node">
+<title>M03</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M553.8,-94.52C553.8,-94.52 508.89,-94.52 508.89,-94.52 502.89,-94.52 496.89,-88.52 496.89,-82.52 496.89,-82.52 496.89,-66 496.89,-66 496.89,-60 502.89,-54 508.89,-54 508.89,-54 553.8,-54 553.8,-54 559.8,-54 565.8,-60 565.8,-66 565.8,-66 565.8,-82.52 565.8,-82.52 565.8,-88.52 559.8,-94.52 553.8,-94.52"/>
+<text xml:space="preserve" text-anchor="start" x="522.35" y="-74.56" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">03</text>
+<text xml:space="preserve" text-anchor="start" x="506.97" y="-61.41" font-family="Arial" font-size="13.00" fill="#141416">features</text>
+</g>
+<!-- M02&#45;&gt;M03 -->
+<g id="edge4" class="edge">
+<title>M02&#45;&gt;M03</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M434.38,-74.26C450.68,-74.26 469.64,-74.26 486.38,-74.26"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="486.35,-77.06 494.35,-74.26 486.35,-71.46 486.35,-77.06"/>
+</g>
+<!-- M04 -->
+<g id="node6" class="node">
+<title>M04</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M632.8,-121.52C632.8,-121.52 602.8,-121.52 602.8,-121.52 596.8,-121.52 590.8,-115.52 590.8,-109.52 590.8,-109.52 590.8,-93 590.8,-93 590.8,-87 596.8,-81 602.8,-81 602.8,-81 632.8,-81 632.8,-81 638.8,-81 644.8,-87 644.8,-93 644.8,-93 644.8,-109.52 644.8,-109.52 644.8,-115.52 638.8,-121.52 632.8,-121.52"/>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-101.56" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">04</text>
+<text xml:space="preserve" text-anchor="start" x="604.3" y="-88.41" font-family="Arial" font-size="13.00" fill="#141416">prior</text>
+</g>
+<!-- M03&#45;&gt;M04 -->
+<g id="edge5" class="edge">
+<title>M03&#45;&gt;M04</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M566.21,-85.09C570.95,-86.6 575.84,-88.16 580.62,-89.69"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="579.72,-92.34 588.19,-92.11 581.42,-87.01 579.72,-92.34"/>
+</g>
+<!-- M03&#45;&gt;M05 -->
+<g id="edge7" class="edge">
+<title>M03&#45;&gt;M05</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M566.11,-70.92C592.22,-68.33 628.9,-64.7 659.21,-61.7"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="659.43,-64.49 667.12,-60.92 658.88,-58.92 659.43,-64.49"/>
+</g>
+<!-- M04&#45;&gt;M05 -->
+<g id="edge6" class="edge">
+<title>M04&#45;&gt;M05</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M645.35,-88.72C650.15,-86.46 655.31,-84.02 660.57,-81.54"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="661.5,-84.2 667.54,-78.25 659.11,-79.14 661.5,-84.2"/>
+</g>
+<!-- M12 -->
+<g id="node8" class="node">
+<title>M12</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M921.12,-101.26C921.12,-101.26 797.46,-101.26 797.46,-101.26 791.46,-101.26 785.46,-95.26 785.46,-89.26 785.46,-89.26 785.46,-77.26 785.46,-77.26 785.46,-71.26 791.46,-65.26 797.46,-65.26 797.46,-65.26 921.12,-65.26 921.12,-65.26 927.12,-65.26 933.12,-71.26 933.12,-77.26 933.12,-77.26 933.12,-89.26 933.12,-89.26 933.12,-95.26 927.12,-101.26 921.12,-101.26"/>
+<text xml:space="preserve" text-anchor="start" x="795.54" y="-78.43" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">12</text>
+<text xml:space="preserve" text-anchor="start" x="813.54" y="-78.43" font-family="Arial" font-size="16.00" fill="#141416"> </text>
+<text xml:space="preserve" text-anchor="start" x="818.04" y="-78.43" font-family="Arial" font-size="13.00" fill="#141416">network summary</text>
+</g>
+<!-- M05&#45;&gt;M12 -->
+<g id="edge9" class="edge">
+<title>M05&#45;&gt;M12</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M761.11,-64.8C765.6,-65.66 770.26,-66.54 774.98,-67.44"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="774.3,-70.16 782.68,-68.9 775.34,-64.66 774.3,-70.16"/>
+</g>
+<!-- M13 -->
+<g id="node9" class="node">
+<title>M13</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M917.75,-49.26C917.75,-49.26 800.84,-49.26 800.84,-49.26 794.84,-49.26 788.84,-43.26 788.84,-37.26 788.84,-37.26 788.84,-25.26 788.84,-25.26 788.84,-19.26 794.84,-13.26 800.84,-13.26 800.84,-13.26 917.75,-13.26 917.75,-13.26 923.75,-13.26 929.75,-19.26 929.75,-25.26 929.75,-25.26 929.75,-37.26 929.75,-37.26 929.75,-43.26 923.75,-49.26 917.75,-49.26"/>
+<text xml:space="preserve" text-anchor="start" x="798.92" y="-26.43" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">13</text>
+<text xml:space="preserve" text-anchor="start" x="816.92" y="-26.43" font-family="Arial" font-size="16.00" fill="#141416"> </text>
+<text xml:space="preserve" text-anchor="start" x="821.42" y="-26.43" font-family="Arial" font-size="13.00" fill="#141416">summary figures</text>
+</g>
+<!-- M05&#45;&gt;M13 -->
+<g id="edge11" class="edge">
+<title>M05&#45;&gt;M13</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M761.11,-48.35C766.63,-47.38 772.4,-46.36 778.25,-45.34"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="778.67,-48.11 786.06,-43.96 777.7,-42.59 778.67,-48.11"/>
+</g>
+<!-- M10 -->
+<g id="node10" class="node">
+<title>M10</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.4" d="M1008.28,-76.52C1008.28,-76.52 970.12,-76.52 970.12,-76.52 964.12,-76.52 958.12,-70.52 958.12,-64.52 958.12,-64.52 958.12,-48 958.12,-48 958.12,-42 964.12,-36 970.12,-36 970.12,-36 1008.28,-36 1008.28,-36 1014.28,-36 1020.28,-42 1020.28,-48 1020.28,-48 1020.28,-64.52 1020.28,-64.52 1020.28,-70.52 1014.28,-76.52 1008.28,-76.52"/>
+<text xml:space="preserve" text-anchor="start" x="980.2" y="-56.56" font-family="Arial" font-weight="bold" font-size="16.00" fill="#141416">10</text>
+<text xml:space="preserve" text-anchor="start" x="968.2" y="-43.41" font-family="Arial" font-size="13.00" fill="#141416">reports</text>
+</g>
+<!-- M12&#45;&gt;M10 -->
+<g id="edge10" class="edge">
+<title>M12&#45;&gt;M10</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M933.58,-67.79C938.42,-66.77 943.19,-65.76 947.77,-64.79"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="948.13,-67.58 955.38,-63.19 946.98,-62.1 948.13,-67.58"/>
+</g>
+<!-- M13&#45;&gt;M10 -->
+<g id="edge12" class="edge">
+<title>M13&#45;&gt;M10</title>
+<path fill="none" stroke="#8a8a8a" stroke-width="1.4" d="M930.23,-44.93C936.21,-46.1 942.12,-47.25 947.74,-48.35"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.4" points="947.05,-51.07 955.44,-49.86 948.13,-45.57 947.05,-51.07"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+// The job graph of the default target, by module (User guide, Pipeline overview). Render: python tools/build_diagrams.py
+digraph jobs {
+  graph [rankdir=TB, bgcolor="transparent", nodesep=0.25, ranksep=0.32, fontname="Arial", newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, penwidth=1.1, color="#A86F0C",
+        fillcolor="#F7F3EA", fontcolor="#141416", margin="0.12,0.05"];
+  edge [color="#8A8A8A", penwidth=1.0, arrowsize=0.6];
+  { rank=same;
+    RAW [style="rounded,dashed,filled", label="raw: per sample\nRNA .h5 + ATAC fragments (+ .tbi)", fillcolor="#FFFFFF"];
+    QC [style="rounded,dashed,filled", label="h5mu_qc: one multi-sample\n.h5mu of QC'd cells", fillcolor="#FFFFFF"];
+    MX [style="rounded,dashed,filled", label="matrices: feature matrices,\nfeature table, prior edges", fillcolor="#FFFFFF"];
+  }
+  CHK [label="00 input_check_raw_sample"];
+  CHKQ [label="00 input_check_h5mu_qc"];
+  CHKM [label="00 input_check_matrices\n→ cleo_import_*"];
+  AMB [label="01 prep_remove_ambient_rna\n(CellBender, optional)"];
+  RQC [label="01 prep_rna_qc1_cells → prep_remove_rna_doublets (SOLO)\n→ prep_rna_qc2_genes"];
+  EMB [label="01 prep_embed_rna"];
+  ARR [label="01 prep_build_atac_arrow (ArchR)\n→ prep_combine_doublet_calls"];
+  SPL [label="01 prep_split_h5mu_qc"];
+  SEA [label="02 mc_assign_metacells (SEACells)\n→ mc_aggregate_rna"];
+  PK [label="02 mc_call_peaks (ArchR / MACS2)\n→ mc_count_peaks"];
+  AGA [label="02 mc_aggregate_atac"];
+  MU [label="02 mc_build_multiome\none metacell .h5mu per sample"];
+  F3 [label="03 feat_rank_genes / feat_rank_peaks\n→ feat_combine_genes / feat_combine_peaks"];
+  P4 [label="04 prior_scan_motifs, prior_tss_links,\nprior_build_network, prior_identify_tfs,\nprior_restrict_to_data"];
+  SEL [label="05 cleo_select_features\n→ cleo_build_feature_matrix"];
+  CAL [label="05 cleo_calibrate_prior → cleo_choose_prior_strength", fillcolor="#FFAD29", color="#8A5A00"];
+  RID [label="05 cleo_tune_ridge", fillcolor="#FFAD29", color="#8A5A00"];
+  FUS [label="05 cleo_fit_fusion", fillcolor="#FFAD29", color="#8A5A00"];
+  NET [label="05 cleo_build_network /\ncleo_build_sample_network", fillcolor="#FFAD29", color="#8A5A00"];
+  NUL [label="05 cleo_perm_null_group /\ncleo_perm_null_sample", fillcolor="#FFAD29", color="#8A5A00"];
+  CALL [label="05 cleo_call_network\n(+ PageRank, paths)", fillcolor="#FFAD29", color="#8A5A00"];
+  CMP [label="05 comparisons:\nreplication, fusion effect, arms, groups"];
+  NS [label="12 ns_* network summary"];
+  FIG [label="13 sfig_* summary figures\n(on by default)"];
+  REP [label="10 report_* HTML reports"];
+  RAW -> CHK -> AMB -> RQC; RQC -> EMB; RQC -> ARR;
+  QC -> CHKQ -> SPL -> EMB;
+  EMB -> SEA; ARR -> PK; SEA -> AGA; PK -> AGA; AGA -> MU; MU -> F3;
+  F3 -> P4; F3 -> SEL; P4 -> SEL;
+  SEL -> CAL; MX -> CHKM -> CAL;
+  CAL -> RID -> FUS -> NET -> NUL -> CALL;
+  CALL -> CMP; CALL -> NS; CALL -> FIG; NS -> REP; FIG -> REP; CMP -> REP;
+}

@@ -1,0 +1,8 @@
+summary:
+  feature_panel:
+    atac_h5ad: "{tests}/out/synthetic/metacells/{sample}.metacell_atac.h5ad"
+    rna_h5ad: "{tests}/out/synthetic/metacells/{sample}.metacell_rna.h5ad"
+    features:
+      - {feature: chr1_1000_1500, name: peak1, title: "Peak chr1_1000_1500 accessibility"}
+      - {feature: TF1, name: TF1, title: "TF1 expression"}
+      - {feature: OTHER3, assay: rna, name: other3, title: "OTHER3 expression (not a network feature)"}

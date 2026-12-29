@@ -1,0 +1,3 @@
+summary:
+  feature_panel:
+    atac_h5ad: "{tests}/out/synthetic/metacells_other_run/{sample}.metacell_atac.h5ad"

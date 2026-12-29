@@ -1,0 +1,45 @@
+# Module 04 (prior): motifmatchr + TFBSTools + BSgenome hg38 + GenomicRanges + rtracklayer + arrow (CPU), for the rules
+# prior_build_peak_catalogue, prior_scan_motifs, prior_tss_links, prior_build_network, prior_identify_tfs,
+# prior_restrict_to_data and the two builders in workflow/scripts/04_prior/builders/.
+# Small on purpose: no Seurat / Signac (Skin's prior envs pulled them only to read the merged Seurat object), no valr
+# (the region -> peak overlap uses GenomicRanges with BED semantics; tests/prior shows it equals valr::bed_intersect),
+# no runtime installs (Skin's install_bsgenome_hg38 rule is dropped: the genome comes from conda).
+# PINS: the R / Bioconductor 3.18 versions of the env that ran the Skin ATAC steps (archr.yaml = 1:1 lock of
+# the Skin ArchR env 5b1359397af15a8859bac166b0764df0_, Rpackages.txt), as seurat.yaml, so Cleo's R steps share one stack:
+#   r-base 4.3.3, motifmatchr 1.24.0, TFBSTools 1.40.0, BSgenome.Hsapiens.UCSC.hg38 1.4.5, Biostrings 2.70.1,
+#   GenomicRanges 1.54.1, IRanges 2.36.0, S4Vectors 0.40.2, GenomeInfoDb 1.38.1, BiocGenerics 0.48.1,
+#   rtracklayer 1.62.0, rhdf5 2.46.1 (+ rhdf5filters 1.14.1, rhdf5lib 1.24.0), Matrix 1.6-5, data.table 1.17.8,
+#   yaml 2.3.10, RSQLite 2.4.3.
+# r-arrow is not in that env: pinned to 21.0.0 = what the first linux-64 solve chose. python 3.12 pinned as in
+# seurat.yaml (otherwise a dependency pulls python 3.15.0; Cleo's R code never calls Python).
+# Dry solve (linux-64, CONDA_SUBDIR=linux-64 CONDA_OVERRIDE_GLIBC=2.28, conda 24.11.3, never mamba): strict and flexible
+# priority give the same package list, conda-forge + bioconda only.
+# Skin's own prior envs (envs/prior_construction/*.yaml) pinned only r-base 4.3, so the motifmatchr / TFBSTools versions
+# of the 245 run are UNVERIFIED; the laptop reproduction used motifmatchr 1.28.0 / TFBSTools 1.44.0 (R 4.4.2) and
+# reproduces Skin row for row. The reproduction must be rerun once in THIS env (cluster, Linux).
+# Always build with conda, never mamba.
+name: prior
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - r-base=4.3.3
+  - bioconductor-motifmatchr=1.24.0
+  - bioconductor-tfbstools=1.40.0
+  - bioconductor-bsgenome.hsapiens.ucsc.hg38=1.4.5
+  - bioconductor-biostrings=2.70.1
+  - bioconductor-genomicranges=1.54.1
+  - bioconductor-iranges=2.36.0
+  - bioconductor-s4vectors=0.40.2
+  - bioconductor-genomeinfodb=1.38.1
+  - bioconductor-biocgenerics=0.48.1
+  - bioconductor-rtracklayer=1.62.0
+  - bioconductor-rhdf5=2.46.1            # read_h5mu.R: metacell ATAC counts for the cap's accessibility tie-break
+  - bioconductor-rhdf5filters=1.14.1
+  - bioconductor-rhdf5lib=1.24.0
+  - r-matrix=1.6_5
+  - r-data.table=1.17.8
+  - r-yaml=2.3.10
+  - r-rsqlite=2.4.3
+  - r-arrow=21.0.0

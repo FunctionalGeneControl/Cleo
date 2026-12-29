@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: jobs Pages: 1 -->
+<svg width="706pt" height="1118pt"
+ viewBox="0.00 0.00 706.00 1118.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1113.7)">
+<title>jobs</title>
+<!-- RAW -->
+<g id="node1" class="node">
+<title>RAW</title>
+<path fill="#ffffff" stroke="#a86f0c" stroke-width="1.1" stroke-dasharray="5,2" d="M238.15,-1109.7C238.15,-1109.7 77.62,-1109.7 77.62,-1109.7 71.62,-1109.7 65.62,-1103.7 65.62,-1097.7 65.62,-1097.7 65.62,-1085.7 65.62,-1085.7 65.62,-1079.7 71.62,-1073.7 77.62,-1073.7 77.62,-1073.7 238.15,-1073.7 238.15,-1073.7 244.15,-1073.7 250.15,-1079.7 250.15,-1085.7 250.15,-1085.7 250.15,-1097.7 250.15,-1097.7 250.15,-1103.7 244.15,-1109.7 238.15,-1109.7"/>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-1094.75" font-family="Arial" font-size="11.00" fill="#141416">raw: per sample</text>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-1081.25" font-family="Arial" font-size="11.00" fill="#141416">RNA .h5 + ATAC fragments (+ .tbi)</text>
+</g>
+<!-- CHK -->
+<g id="node4" class="node">
+<title>CHK</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M222.78,-1050.7C222.78,-1050.7 93,-1050.7 93,-1050.7 87,-1050.7 81,-1044.7 81,-1038.7 81,-1038.7 81,-1026.7 81,-1026.7 81,-1020.7 87,-1014.7 93,-1014.7 93,-1014.7 222.78,-1014.7 222.78,-1014.7 228.78,-1014.7 234.78,-1020.7 234.78,-1026.7 234.78,-1026.7 234.78,-1038.7 234.78,-1038.7 234.78,-1044.7 228.78,-1050.7 222.78,-1050.7"/>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-1029" font-family="Arial" font-size="11.00" fill="#141416">00 input_check_raw_sample</text>
+</g>
+<!-- RAW&#45;&gt;CHK -->
+<g id="edge1" class="edge">
+<title>RAW&#45;&gt;CHK</title>
+<path fill="none" stroke="#8a8a8a" d="M157.89,-1073.29C157.89,-1068.54 157.89,-1063.3 157.89,-1058.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="159.99,-1058.52 157.89,-1052.52 155.79,-1058.52 159.99,-1058.52"/>
+</g>
+<!-- QC -->
+<g id="node2" class="node">
+<title>QC</title>
+<path fill="#ffffff" stroke="#a86f0c" stroke-width="1.1" stroke-dasharray="5,2" d="M417.53,-1109.7C417.53,-1109.7 292.25,-1109.7 292.25,-1109.7 286.25,-1109.7 280.25,-1103.7 280.25,-1097.7 280.25,-1097.7 280.25,-1085.7 280.25,-1085.7 280.25,-1079.7 286.25,-1073.7 292.25,-1073.7 292.25,-1073.7 417.53,-1073.7 417.53,-1073.7 423.53,-1073.7 429.53,-1079.7 429.53,-1085.7 429.53,-1085.7 429.53,-1097.7 429.53,-1097.7 429.53,-1103.7 423.53,-1109.7 417.53,-1109.7"/>
+<text xml:space="preserve" text-anchor="middle" x="354.89" y="-1094.75" font-family="Arial" font-size="11.00" fill="#141416">h5mu_qc: one multi&#45;sample</text>
+<text xml:space="preserve" text-anchor="middle" x="354.89" y="-1081.25" font-family="Arial" font-size="11.00" fill="#141416">.h5mu of QC&#39;d cells</text>
+</g>
+<!-- CHKQ -->
+<g id="node5" class="node">
+<title>CHKQ</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M412.65,-1050.7C412.65,-1050.7 297.12,-1050.7 297.12,-1050.7 291.12,-1050.7 285.12,-1044.7 285.12,-1038.7 285.12,-1038.7 285.12,-1026.7 285.12,-1026.7 285.12,-1020.7 291.12,-1014.7 297.12,-1014.7 297.12,-1014.7 412.65,-1014.7 412.65,-1014.7 418.65,-1014.7 424.65,-1020.7 424.65,-1026.7 424.65,-1026.7 424.65,-1038.7 424.65,-1038.7 424.65,-1044.7 418.65,-1050.7 412.65,-1050.7"/>
+<text xml:space="preserve" text-anchor="middle" x="354.89" y="-1029" font-family="Arial" font-size="11.00" fill="#141416">00 input_check_h5mu_qc</text>
+</g>
+<!-- QC&#45;&gt;CHKQ -->
+<g id="edge6" class="edge">
+<title>QC&#45;&gt;CHKQ</title>
+<path fill="none" stroke="#8a8a8a" d="M354.89,-1073.29C354.89,-1068.54 354.89,-1063.3 354.89,-1058.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="356.99,-1058.52 354.89,-1052.52 352.79,-1058.52 356.99,-1058.52"/>
+</g>
+<!-- MX -->
+<g id="node3" class="node">
+<title>MX</title>
+<path fill="#ffffff" stroke="#a86f0c" stroke-width="1.1" stroke-dasharray="5,2" d="M579.9,-1109.7C579.9,-1109.7 459.88,-1109.7 459.88,-1109.7 453.88,-1109.7 447.88,-1103.7 447.88,-1097.7 447.88,-1097.7 447.88,-1085.7 447.88,-1085.7 447.88,-1079.7 453.88,-1073.7 459.88,-1073.7 459.88,-1073.7 579.9,-1073.7 579.9,-1073.7 585.9,-1073.7 591.9,-1079.7 591.9,-1085.7 591.9,-1085.7 591.9,-1097.7 591.9,-1097.7 591.9,-1103.7 585.9,-1109.7 579.9,-1109.7"/>
+<text xml:space="preserve" text-anchor="middle" x="519.89" y="-1094.75" font-family="Arial" font-size="11.00" fill="#141416">matrices: feature matrices,</text>
+<text xml:space="preserve" text-anchor="middle" x="519.89" y="-1081.25" font-family="Arial" font-size="11.00" fill="#141416">feature table, prior edges</text>
+</g>
+<!-- CHKM -->
+<g id="node6" class="node">
+<title>CHKM</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M575.78,-932.7C575.78,-932.7 464,-932.7 464,-932.7 458,-932.7 452,-926.7 452,-920.7 452,-920.7 452,-908.7 452,-908.7 452,-902.7 458,-896.7 464,-896.7 464,-896.7 575.78,-896.7 575.78,-896.7 581.78,-896.7 587.78,-902.7 587.78,-908.7 587.78,-908.7 587.78,-920.7 587.78,-920.7 587.78,-926.7 581.78,-932.7 575.78,-932.7"/>
+<text xml:space="preserve" text-anchor="middle" x="519.89" y="-917.75" font-family="Arial" font-size="11.00" fill="#141416">00 input_check_matrices</text>
+<text xml:space="preserve" text-anchor="middle" x="519.89" y="-904.25" font-family="Arial" font-size="11.00" fill="#141416">→ cleo_import_*</text>
+</g>
+<!-- MX&#45;&gt;CHKM -->
+<g id="edge19" class="edge">
+<title>MX&#45;&gt;CHKM</title>
+<path fill="none" stroke="#8a8a8a" d="M519.89,-1073.28C519.89,-1041.96 519.89,-976.08 519.89,-940.22"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="521.99,-940.56 519.89,-934.56 517.79,-940.56 521.99,-940.56"/>
+</g>
+<!-- AMB -->
+<g id="node7" class="node">
+<title>AMB</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M226.9,-991.7C226.9,-991.7 88.88,-991.7 88.88,-991.7 82.87,-991.7 76.87,-985.7 76.87,-979.7 76.87,-979.7 76.87,-967.7 76.87,-967.7 76.87,-961.7 82.87,-955.7 88.87,-955.7 88.87,-955.7 226.9,-955.7 226.9,-955.7 232.9,-955.7 238.9,-961.7 238.9,-967.7 238.9,-967.7 238.9,-979.7 238.9,-979.7 238.9,-985.7 232.9,-991.7 226.9,-991.7"/>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-976.75" font-family="Arial" font-size="11.00" fill="#141416">01 prep_remove_ambient_rna</text>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-963.25" font-family="Arial" font-size="11.00" fill="#141416">(CellBender, optional)</text>
+</g>
+<!-- CHK&#45;&gt;AMB -->
+<g id="edge2" class="edge">
+<title>CHK&#45;&gt;AMB</title>
+<path fill="none" stroke="#8a8a8a" d="M157.89,-1014.29C157.89,-1009.54 157.89,-1004.3 157.89,-999.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="159.99,-999.52 157.89,-993.52 155.79,-999.52 159.99,-999.52"/>
+</g>
+<!-- SPL -->
+<g id="node11" class="node">
+<title>SPL</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M407.4,-991.7C407.4,-991.7 302.38,-991.7 302.38,-991.7 296.38,-991.7 290.38,-985.7 290.38,-979.7 290.38,-979.7 290.38,-967.7 290.38,-967.7 290.38,-961.7 296.38,-955.7 302.38,-955.7 302.38,-955.7 407.4,-955.7 407.4,-955.7 413.4,-955.7 419.4,-961.7 419.4,-967.7 419.4,-967.7 419.4,-979.7 419.4,-979.7 419.4,-985.7 413.4,-991.7 407.4,-991.7"/>
+<text xml:space="preserve" text-anchor="middle" x="354.89" y="-970" font-family="Arial" font-size="11.00" fill="#141416">01 prep_split_h5mu_qc</text>
+</g>
+<!-- CHKQ&#45;&gt;SPL -->
+<g id="edge7" class="edge">
+<title>CHKQ&#45;&gt;SPL</title>
+<path fill="none" stroke="#8a8a8a" d="M354.89,-1014.29C354.89,-1009.54 354.89,-1004.3 354.89,-999.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="356.99,-999.52 354.89,-993.52 352.79,-999.52 356.99,-999.52"/>
+</g>
+<!-- CAL -->
+<g id="node19" class="node">
+<title>CAL</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.1" d="M592.9,-449C592.9,-449 340.88,-449 340.88,-449 334.88,-449 328.88,-443 328.88,-437 328.88,-437 328.88,-425 328.88,-425 328.88,-419 334.88,-413 340.88,-413 340.88,-413 592.9,-413 592.9,-413 598.9,-413 604.9,-419 604.9,-425 604.9,-425 604.9,-437 604.9,-437 604.9,-443 598.9,-449 592.9,-449"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-427.3" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_calibrate_prior → cleo_choose_prior_strength</text>
+</g>
+<!-- CHKM&#45;&gt;CAL -->
+<g id="edge20" class="edge">
+<title>CHKM&#45;&gt;CAL</title>
+<path fill="none" stroke="#8a8a8a" d="M519.89,-896.41C519.89,-873.74 519.89,-832.74 519.89,-797.7 519.89,-797.7 519.89,-797.7 519.89,-553.85 519.89,-516.5 517.68,-505.36 500.89,-472 497.88,-466.02 493.8,-460.18 489.51,-454.89"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="491.29,-453.74 485.8,-450.54 488.09,-456.47 491.29,-453.74"/>
+</g>
+<!-- RQC -->
+<g id="node8" class="node">
+<title>RQC</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M303.78,-932.7C303.78,-932.7 12,-932.7 12,-932.7 6,-932.7 0,-926.7 0,-920.7 0,-920.7 0,-908.7 0,-908.7 0,-902.7 6,-896.7 12,-896.7 12,-896.7 303.78,-896.7 303.78,-896.7 309.78,-896.7 315.78,-902.7 315.78,-908.7 315.78,-908.7 315.78,-920.7 315.78,-920.7 315.78,-926.7 309.78,-932.7 303.78,-932.7"/>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-917.75" font-family="Arial" font-size="11.00" fill="#141416">01 prep_rna_qc1_cells → prep_remove_rna_doublets (SOLO)</text>
+<text xml:space="preserve" text-anchor="middle" x="157.89" y="-904.25" font-family="Arial" font-size="11.00" fill="#141416">→ prep_rna_qc2_genes</text>
+</g>
+<!-- AMB&#45;&gt;RQC -->
+<g id="edge3" class="edge">
+<title>AMB&#45;&gt;RQC</title>
+<path fill="none" stroke="#8a8a8a" d="M157.89,-955.29C157.89,-950.54 157.89,-945.3 157.89,-940.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="159.99,-940.52 157.89,-934.52 155.79,-940.52 159.99,-940.52"/>
+</g>
+<!-- EMB -->
+<g id="node9" class="node">
+<title>EMB</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M400.28,-873.7C400.28,-873.7 309.5,-873.7 309.5,-873.7 303.5,-873.7 297.5,-867.7 297.5,-861.7 297.5,-861.7 297.5,-849.7 297.5,-849.7 297.5,-843.7 303.5,-837.7 309.5,-837.7 309.5,-837.7 400.28,-837.7 400.28,-837.7 406.28,-837.7 412.28,-843.7 412.28,-849.7 412.28,-849.7 412.28,-861.7 412.28,-861.7 412.28,-867.7 406.28,-873.7 400.28,-873.7"/>
+<text xml:space="preserve" text-anchor="middle" x="354.89" y="-852" font-family="Arial" font-size="11.00" fill="#141416">01 prep_embed_rna</text>
+</g>
+<!-- RQC&#45;&gt;EMB -->
+<g id="edge4" class="edge">
+<title>RQC&#45;&gt;EMB</title>
+<path fill="none" stroke="#8a8a8a" d="M218.34,-896.21C241.09,-889.63 267.05,-882.12 290.18,-875.42"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="290.62,-877.48 295.8,-873.8 289.46,-873.45 290.62,-877.48"/>
+</g>
+<!-- ARR -->
+<g id="node10" class="node">
+<title>ARR</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M231.78,-873.7C231.78,-873.7 72,-873.7 72,-873.7 66,-873.7 60,-867.7 60,-861.7 60,-861.7 60,-849.7 60,-849.7 60,-843.7 66,-837.7 72,-837.7 72,-837.7 231.78,-837.7 231.78,-837.7 237.78,-837.7 243.78,-843.7 243.78,-849.7 243.78,-849.7 243.78,-861.7 243.78,-861.7 243.78,-867.7 237.78,-873.7 231.78,-873.7"/>
+<text xml:space="preserve" text-anchor="middle" x="151.89" y="-858.75" font-family="Arial" font-size="11.00" fill="#141416">01 prep_build_atac_arrow (ArchR)</text>
+<text xml:space="preserve" text-anchor="middle" x="151.89" y="-845.25" font-family="Arial" font-size="11.00" fill="#141416">→ prep_combine_doublet_calls</text>
+</g>
+<!-- RQC&#45;&gt;ARR -->
+<g id="edge5" class="edge">
+<title>RQC&#45;&gt;ARR</title>
+<path fill="none" stroke="#8a8a8a" d="M156.06,-896.29C155.56,-891.54 155.01,-886.3 154.47,-881.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="156.59,-881.26 153.87,-875.51 152.41,-881.7 156.59,-881.26"/>
+</g>
+<!-- SEA -->
+<g id="node12" class="node">
+<title>SEA</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M441.53,-814.7C441.53,-814.7 274.25,-814.7 274.25,-814.7 268.25,-814.7 262.25,-808.7 262.25,-802.7 262.25,-802.7 262.25,-790.7 262.25,-790.7 262.25,-784.7 268.25,-778.7 274.25,-778.7 274.25,-778.7 441.53,-778.7 441.53,-778.7 447.53,-778.7 453.53,-784.7 453.53,-790.7 453.53,-790.7 453.53,-802.7 453.53,-802.7 453.53,-808.7 447.53,-814.7 441.53,-814.7"/>
+<text xml:space="preserve" text-anchor="middle" x="357.89" y="-799.75" font-family="Arial" font-size="11.00" fill="#141416">02 mc_assign_metacells (SEACells)</text>
+<text xml:space="preserve" text-anchor="middle" x="357.89" y="-786.25" font-family="Arial" font-size="11.00" fill="#141416">→ mc_aggregate_rna</text>
+</g>
+<!-- EMB&#45;&gt;SEA -->
+<g id="edge9" class="edge">
+<title>EMB&#45;&gt;SEA</title>
+<path fill="none" stroke="#8a8a8a" d="M355.81,-837.29C356.06,-832.54 356.33,-827.3 356.6,-822.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="358.68,-822.62 356.9,-816.52 354.49,-822.4 358.68,-822.62"/>
+</g>
+<!-- PK -->
+<g id="node13" class="node">
+<title>PK</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M232.53,-814.7C232.53,-814.7 65.25,-814.7 65.25,-814.7 59.25,-814.7 53.25,-808.7 53.25,-802.7 53.25,-802.7 53.25,-790.7 53.25,-790.7 53.25,-784.7 59.25,-778.7 65.25,-778.7 65.25,-778.7 232.53,-778.7 232.53,-778.7 238.53,-778.7 244.53,-784.7 244.53,-790.7 244.53,-790.7 244.53,-802.7 244.53,-802.7 244.53,-808.7 238.53,-814.7 232.53,-814.7"/>
+<text xml:space="preserve" text-anchor="middle" x="148.89" y="-799.75" font-family="Arial" font-size="11.00" fill="#141416">02 mc_call_peaks (ArchR / MACS2)</text>
+<text xml:space="preserve" text-anchor="middle" x="148.89" y="-786.25" font-family="Arial" font-size="11.00" fill="#141416">→ mc_count_peaks</text>
+</g>
+<!-- ARR&#45;&gt;PK -->
+<g id="edge10" class="edge">
+<title>ARR&#45;&gt;PK</title>
+<path fill="none" stroke="#8a8a8a" d="M150.97,-837.29C150.72,-832.54 150.45,-827.3 150.18,-822.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="152.29,-822.4 149.88,-816.52 148.1,-822.62 152.29,-822.4"/>
+</g>
+<!-- SPL&#45;&gt;EMB -->
+<g id="edge8" class="edge">
+<title>SPL&#45;&gt;EMB</title>
+<path fill="none" stroke="#8a8a8a" d="M354.89,-955.33C354.89,-935.77 354.89,-903.82 354.89,-881.6"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="356.99,-881.7 354.89,-875.7 352.79,-881.7 356.99,-881.7"/>
+</g>
+<!-- AGA -->
+<g id="node14" class="node">
+<title>AGA</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M374.65,-755.7C374.65,-755.7 271.12,-755.7 271.12,-755.7 265.12,-755.7 259.12,-749.7 259.12,-743.7 259.12,-743.7 259.12,-731.7 259.12,-731.7 259.12,-725.7 265.12,-719.7 271.12,-719.7 271.12,-719.7 374.65,-719.7 374.65,-719.7 380.65,-719.7 386.65,-725.7 386.65,-731.7 386.65,-731.7 386.65,-743.7 386.65,-743.7 386.65,-749.7 380.65,-755.7 374.65,-755.7"/>
+<text xml:space="preserve" text-anchor="middle" x="322.89" y="-734" font-family="Arial" font-size="11.00" fill="#141416">02 mc_aggregate_atac</text>
+</g>
+<!-- SEA&#45;&gt;AGA -->
+<g id="edge11" class="edge">
+<title>SEA&#45;&gt;AGA</title>
+<path fill="none" stroke="#8a8a8a" d="M347.2,-778.29C344.08,-773.21 340.61,-767.57 337.3,-762.17"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="339.24,-761.31 334.31,-757.29 335.66,-763.51 339.24,-761.31"/>
+</g>
+<!-- PK&#45;&gt;AGA -->
+<g id="edge12" class="edge">
+<title>PK&#45;&gt;AGA</title>
+<path fill="none" stroke="#8a8a8a" d="M202.04,-778.29C221.09,-772.05 242.7,-764.97 262.33,-758.54"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="262.98,-760.54 268.03,-756.67 261.67,-756.54 262.98,-760.54"/>
+</g>
+<!-- MU -->
+<g id="node15" class="node">
+<title>MU</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M394.53,-696.7C394.53,-696.7 251.25,-696.7 251.25,-696.7 245.25,-696.7 239.25,-690.7 239.25,-684.7 239.25,-684.7 239.25,-672.7 239.25,-672.7 239.25,-666.7 245.25,-660.7 251.25,-660.7 251.25,-660.7 394.53,-660.7 394.53,-660.7 400.53,-660.7 406.53,-666.7 406.53,-672.7 406.53,-672.7 406.53,-684.7 406.53,-684.7 406.53,-690.7 400.53,-696.7 394.53,-696.7"/>
+<text xml:space="preserve" text-anchor="middle" x="322.89" y="-681.75" font-family="Arial" font-size="11.00" fill="#141416">02 mc_build_multiome</text>
+<text xml:space="preserve" text-anchor="middle" x="322.89" y="-668.25" font-family="Arial" font-size="11.00" fill="#141416">one metacell .h5mu per sample</text>
+</g>
+<!-- AGA&#45;&gt;MU -->
+<g id="edge13" class="edge">
+<title>AGA&#45;&gt;MU</title>
+<path fill="none" stroke="#8a8a8a" d="M322.89,-719.29C322.89,-714.54 322.89,-709.3 322.89,-704.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="324.99,-704.52 322.89,-698.52 320.79,-704.52 324.99,-704.52"/>
+</g>
+<!-- F3 -->
+<g id="node16" class="node">
+<title>F3</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M430.53,-637.7C430.53,-637.7 215.25,-637.7 215.25,-637.7 209.25,-637.7 203.25,-631.7 203.25,-625.7 203.25,-625.7 203.25,-613.7 203.25,-613.7 203.25,-607.7 209.25,-601.7 215.25,-601.7 215.25,-601.7 430.53,-601.7 430.53,-601.7 436.53,-601.7 442.53,-607.7 442.53,-613.7 442.53,-613.7 442.53,-625.7 442.53,-625.7 442.53,-631.7 436.53,-637.7 430.53,-637.7"/>
+<text xml:space="preserve" text-anchor="middle" x="322.89" y="-622.75" font-family="Arial" font-size="11.00" fill="#141416">03 feat_rank_genes / feat_rank_peaks</text>
+<text xml:space="preserve" text-anchor="middle" x="322.89" y="-609.25" font-family="Arial" font-size="11.00" fill="#141416">→ feat_combine_genes / feat_combine_peaks</text>
+</g>
+<!-- MU&#45;&gt;F3 -->
+<g id="edge14" class="edge">
+<title>MU&#45;&gt;F3</title>
+<path fill="none" stroke="#8a8a8a" d="M322.89,-660.29C322.89,-655.54 322.89,-650.3 322.89,-645.23"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="324.99,-645.52 322.89,-639.52 320.79,-645.52 324.99,-645.52"/>
+</g>
+<!-- P4 -->
+<g id="node17" class="node">
+<title>P4</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M408.65,-578.7C408.65,-578.7 233.12,-578.7 233.12,-578.7 227.12,-578.7 221.12,-572.7 221.12,-566.7 221.12,-566.7 221.12,-543 221.12,-543 221.12,-537 227.12,-531 233.12,-531 233.12,-531 408.65,-531 408.65,-531 414.65,-531 420.65,-537 420.65,-543 420.65,-543 420.65,-566.7 420.65,-566.7 420.65,-572.7 414.65,-578.7 408.65,-578.7"/>
+<text xml:space="preserve" text-anchor="middle" x="320.89" y="-564.65" font-family="Arial" font-size="11.00" fill="#141416">04 prior_scan_motifs, prior_tss_links,</text>
+<text xml:space="preserve" text-anchor="middle" x="320.89" y="-551.15" font-family="Arial" font-size="11.00" fill="#141416">prior_build_network, prior_identify_tfs,</text>
+<text xml:space="preserve" text-anchor="middle" x="320.89" y="-537.65" font-family="Arial" font-size="11.00" fill="#141416">prior_restrict_to_data</text>
+</g>
+<!-- F3&#45;&gt;P4 -->
+<g id="edge15" class="edge">
+<title>F3&#45;&gt;P4</title>
+<path fill="none" stroke="#8a8a8a" d="M322.33,-601.19C322.19,-596.6 322.03,-591.52 321.86,-586.47"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="323.97,-586.58 321.68,-580.65 319.77,-586.72 323.97,-586.58"/>
+</g>
+<!-- SEL -->
+<g id="node18" class="node">
+<title>SEL</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M480.15,-508C480.15,-508 349.62,-508 349.62,-508 343.62,-508 337.62,-502 337.62,-496 337.62,-496 337.62,-484 337.62,-484 337.62,-478 343.62,-472 349.62,-472 349.62,-472 480.15,-472 480.15,-472 486.15,-472 492.15,-478 492.15,-484 492.15,-484 492.15,-496 492.15,-496 492.15,-502 486.15,-508 480.15,-508"/>
+<text xml:space="preserve" text-anchor="middle" x="414.89" y="-493.05" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_select_features</text>
+<text xml:space="preserve" text-anchor="middle" x="414.89" y="-479.55" font-family="Arial" font-size="11.00" fill="#141416">→ cleo_build_feature_matrix</text>
+</g>
+<!-- F3&#45;&gt;SEL -->
+<g id="edge16" class="edge">
+<title>F3&#45;&gt;SEL</title>
+<path fill="none" stroke="#8a8a8a" d="M403.61,-601.17C413.94,-595.62 423.22,-588.31 429.89,-578.7 442.83,-560.05 435.97,-533.91 427.78,-515.03"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="429.79,-514.37 425.37,-509.8 425.97,-516.13 429.79,-514.37"/>
+</g>
+<!-- P4&#45;&gt;SEL -->
+<g id="edge17" class="edge">
+<title>P4&#45;&gt;SEL</title>
+<path fill="none" stroke="#8a8a8a" d="M355.63,-530.63C364.46,-524.72 373.92,-518.39 382.63,-512.57"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="383.74,-514.35 387.56,-509.27 381.41,-510.86 383.74,-514.35"/>
+</g>
+<!-- SEL&#45;&gt;CAL -->
+<g id="edge18" class="edge">
+<title>SEL&#45;&gt;CAL</title>
+<path fill="none" stroke="#8a8a8a" d="M430.77,-471.59C435.61,-466.28 441.01,-460.37 446.12,-454.77"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="447.59,-456.27 450.08,-450.42 444.49,-453.44 447.59,-456.27"/>
+</g>
+<!-- RID -->
+<g id="node20" class="node">
+<title>RID</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.1" d="M509.28,-390C509.28,-390 424.5,-390 424.5,-390 418.5,-390 412.5,-384 412.5,-378 412.5,-378 412.5,-366 412.5,-366 412.5,-360 418.5,-354 424.5,-354 424.5,-354 509.28,-354 509.28,-354 515.28,-354 521.28,-360 521.28,-366 521.28,-366 521.28,-378 521.28,-378 521.28,-384 515.28,-390 509.28,-390"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-368.3" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_tune_ridge</text>
+</g>
+<!-- CAL&#45;&gt;RID -->
+<g id="edge21" class="edge">
+<title>CAL&#45;&gt;RID</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-412.59C466.89,-407.84 466.89,-402.6 466.89,-397.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-397.82 466.89,-391.82 464.79,-397.82 468.99,-397.82"/>
+</g>
+<!-- FUS -->
+<g id="node21" class="node">
+<title>FUS</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.1" d="M505.15,-331C505.15,-331 428.62,-331 428.62,-331 422.62,-331 416.62,-325 416.62,-319 416.62,-319 416.62,-307 416.62,-307 416.62,-301 422.62,-295 428.62,-295 428.62,-295 505.15,-295 505.15,-295 511.15,-295 517.15,-301 517.15,-307 517.15,-307 517.15,-319 517.15,-319 517.15,-325 511.15,-331 505.15,-331"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-309.3" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_fit_fusion</text>
+</g>
+<!-- RID&#45;&gt;FUS -->
+<g id="edge22" class="edge">
+<title>RID&#45;&gt;FUS</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-353.59C466.89,-348.84 466.89,-343.6 466.89,-338.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-338.82 466.89,-332.82 464.79,-338.82 468.99,-338.82"/>
+</g>
+<!-- NET -->
+<g id="node22" class="node">
+<title>NET</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.1" d="M529.9,-272C529.9,-272 403.88,-272 403.88,-272 397.88,-272 391.88,-266 391.88,-260 391.88,-260 391.88,-248 391.88,-248 391.88,-242 397.88,-236 403.88,-236 403.88,-236 529.9,-236 529.9,-236 535.9,-236 541.9,-242 541.9,-248 541.9,-248 541.9,-260 541.9,-260 541.9,-266 535.9,-272 529.9,-272"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-257.05" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_build_network /</text>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-243.55" font-family="Arial" font-size="11.00" fill="#141416">cleo_build_sample_network</text>
+</g>
+<!-- FUS&#45;&gt;NET -->
+<g id="edge23" class="edge">
+<title>FUS&#45;&gt;NET</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-294.59C466.89,-289.84 466.89,-284.6 466.89,-279.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-279.82 466.89,-273.82 464.79,-279.82 468.99,-279.82"/>
+</g>
+<!-- NUL -->
+<g id="node23" class="node">
+<title>NUL</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.1" d="M527.28,-213C527.28,-213 406.5,-213 406.5,-213 400.5,-213 394.5,-207 394.5,-201 394.5,-201 394.5,-189 394.5,-189 394.5,-183 400.5,-177 406.5,-177 406.5,-177 527.28,-177 527.28,-177 533.28,-177 539.28,-183 539.28,-189 539.28,-189 539.28,-201 539.28,-201 539.28,-207 533.28,-213 527.28,-213"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-198.05" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_perm_null_group /</text>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-184.55" font-family="Arial" font-size="11.00" fill="#141416">cleo_perm_null_sample</text>
+</g>
+<!-- NET&#45;&gt;NUL -->
+<g id="edge24" class="edge">
+<title>NET&#45;&gt;NUL</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-235.59C466.89,-230.84 466.89,-225.6 466.89,-220.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-220.82 466.89,-214.82 464.79,-220.82 468.99,-220.82"/>
+</g>
+<!-- CALL -->
+<g id="node24" class="node">
+<title>CALL</title>
+<path fill="#ffad29" stroke="#8a5a00" stroke-width="1.1" d="M513.78,-154C513.78,-154 420,-154 420,-154 414,-154 408,-148 408,-142 408,-142 408,-130 408,-130 408,-124 414,-118 420,-118 420,-118 513.78,-118 513.78,-118 519.78,-118 525.78,-124 525.78,-130 525.78,-130 525.78,-142 525.78,-142 525.78,-148 519.78,-154 513.78,-154"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-139.05" font-family="Arial" font-size="11.00" fill="#141416">05 cleo_call_network</text>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-125.55" font-family="Arial" font-size="11.00" fill="#141416">(+ PageRank, paths)</text>
+</g>
+<!-- NUL&#45;&gt;CALL -->
+<g id="edge25" class="edge">
+<title>NUL&#45;&gt;CALL</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-176.59C466.89,-171.84 466.89,-166.6 466.89,-161.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-161.82 466.89,-155.82 464.79,-161.82 468.99,-161.82"/>
+</g>
+<!-- CMP -->
+<g id="node25" class="node">
+<title>CMP</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M365.28,-95C365.28,-95 190.5,-95 190.5,-95 184.5,-95 178.5,-89 178.5,-83 178.5,-83 178.5,-71 178.5,-71 178.5,-65 184.5,-59 190.5,-59 190.5,-59 365.28,-59 365.28,-59 371.28,-59 377.28,-65 377.28,-71 377.28,-71 377.28,-83 377.28,-83 377.28,-89 371.28,-95 365.28,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="277.89" y="-80.05" font-family="Arial" font-size="11.00" fill="#141416">05 comparisons:</text>
+<text xml:space="preserve" text-anchor="middle" x="277.89" y="-66.55" font-family="Arial" font-size="11.00" fill="#141416">replication, fusion effect, arms, groups</text>
+</g>
+<!-- CALL&#45;&gt;CMP -->
+<g id="edge26" class="edge">
+<title>CALL&#45;&gt;CMP</title>
+<path fill="none" stroke="#8a8a8a" d="M408.9,-117.51C388.04,-111.22 364.37,-104.08 342.94,-97.62"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="343.57,-95.62 337.22,-95.89 342.36,-99.64 343.57,-95.62"/>
+</g>
+<!-- NS -->
+<g id="node26" class="node">
+<title>NS</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M526.15,-95C526.15,-95 407.62,-95 407.62,-95 401.62,-95 395.62,-89 395.62,-83 395.62,-83 395.62,-71 395.62,-71 395.62,-65 401.62,-59 407.62,-59 407.62,-59 526.15,-59 526.15,-59 532.15,-59 538.15,-65 538.15,-71 538.15,-71 538.15,-83 538.15,-83 538.15,-89 532.15,-95 526.15,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-73.3" font-family="Arial" font-size="11.00" fill="#141416">12 ns_* network summary</text>
+</g>
+<!-- CALL&#45;&gt;NS -->
+<g id="edge27" class="edge">
+<title>CALL&#45;&gt;NS</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-117.59C466.89,-112.84 466.89,-107.6 466.89,-102.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-102.82 466.89,-96.82 464.79,-102.82 468.99,-102.82"/>
+</g>
+<!-- FIG -->
+<g id="node27" class="node">
+<title>FIG</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M685.78,-95C685.78,-95 568,-95 568,-95 562,-95 556,-89 556,-83 556,-83 556,-71 556,-71 556,-65 562,-59 568,-59 568,-59 685.78,-59 685.78,-59 691.78,-59 697.78,-65 697.78,-71 697.78,-71 697.78,-83 697.78,-83 697.78,-89 691.78,-95 685.78,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="626.89" y="-80.05" font-family="Arial" font-size="11.00" fill="#141416">13 sfig_* summary figures</text>
+<text xml:space="preserve" text-anchor="middle" x="626.89" y="-66.55" font-family="Arial" font-size="11.00" fill="#141416">(on by default)</text>
+</g>
+<!-- CALL&#45;&gt;FIG -->
+<g id="edge28" class="edge">
+<title>CALL&#45;&gt;FIG</title>
+<path fill="none" stroke="#8a8a8a" d="M515.76,-117.59C533.13,-111.4 552.81,-104.39 570.73,-98.01"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="571.39,-100 576.34,-96.01 569.98,-96.04 571.39,-100"/>
+</g>
+<!-- REP -->
+<g id="node28" class="node">
+<title>REP</title>
+<path fill="#f7f3ea" stroke="#a86f0c" stroke-width="1.1" d="M525.4,-36C525.4,-36 408.38,-36 408.38,-36 402.38,-36 396.38,-30 396.38,-24 396.38,-24 396.38,-12 396.38,-12 396.38,-6 402.38,0 408.38,0 408.38,0 525.4,0 525.4,0 531.4,0 537.4,-6 537.4,-12 537.4,-12 537.4,-24 537.4,-24 537.4,-30 531.4,-36 525.4,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="466.89" y="-14.3" font-family="Arial" font-size="11.00" fill="#141416">10 report_* HTML reports</text>
+</g>
+<!-- CMP&#45;&gt;REP -->
+<g id="edge31" class="edge">
+<title>CMP&#45;&gt;REP</title>
+<path fill="none" stroke="#8a8a8a" d="M335.88,-58.51C356.74,-52.22 380.41,-45.08 401.84,-38.62"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="402.42,-40.64 407.56,-36.89 401.21,-36.62 402.42,-40.64"/>
+</g>
+<!-- NS&#45;&gt;REP -->
+<g id="edge29" class="edge">
+<title>NS&#45;&gt;REP</title>
+<path fill="none" stroke="#8a8a8a" d="M466.89,-58.59C466.89,-53.84 466.89,-48.6 466.89,-43.53"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="468.99,-43.82 466.89,-37.82 464.79,-43.82 468.99,-43.82"/>
+</g>
+<!-- FIG&#45;&gt;REP -->
+<g id="edge30" class="edge">
+<title>FIG&#45;&gt;REP</title>
+<path fill="none" stroke="#8a8a8a" d="M578.02,-58.59C560.65,-52.4 540.97,-45.39 523.05,-39.01"/>
+<polygon fill="#8a8a8a" stroke="#8a8a8a" points="523.8,-37.04 517.44,-37.01 522.39,-41 523.8,-37.04"/>
+</g>
+</g>
+</svg>

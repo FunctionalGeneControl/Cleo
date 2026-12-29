@@ -1,0 +1,35 @@
+# Seurat VST + rhdf5 + GenomicRanges (CPU) for the module 03 rules feat_rank_genes, feat_rank_peaks,
+# feat_combine_genes and feat_combine_peaks (R/Seurat VST in a new, small env).
+# Small on purpose: no Signac (VST and the ENCODE overlap do not need it), no plotting packages (one base-R PNG).
+# PINS: the R / Seurat / Bioconductor versions of the env that ran the Skin ATAC steps on the cluster
+# (archr.yaml = 1:1 lock of the Skin ArchR env 5b1359397af15a8859bac166b0764df0_, Rpackages.txt), so Cleo's R steps share
+# one R 4.3.3 / Seurat 5.3.0 / Bioconductor 3.18 stack:
+#   r-base 4.3.3, r-seurat 5.3.0, r-seuratobject 5.2.0, r-sctransform 0.4.2, r-matrix 1.6_5, r-data.table 1.17.8,
+#   r-yaml 2.3.10, bioconductor-rhdf5 2.46.1 (+ rhdf5filters 1.14.1, rhdf5lib 1.24.0), genomicranges 1.54.1,
+#   iranges 2.36.0, s4vectors 0.40.2, genomeinfodb 1.38.1, biocgenerics 0.48.1.
+# The Seurat version of Skin's own feature env (envs/metacelling/highly_variable.yaml: "r-seurat>=5.0", r-base 4.3) was
+# never exported: UNVERIFIED. The laptop reproduction (Seurat 5.4.0) matches the stored Skin VST statistics to ~3e-13.
+# Dependencies of these pins are left to the solver (not a full lock).
+# Channels conda-forge + bioconda; solves for linux-64 under STRICT and FLEXIBLE channel priority (dry solve with
+# CONDA_SUBDIR=linux-64 CONDA_OVERRIDE_GLIBC=2.28 in a scratch prefix).
+name: seurat
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12   # r-reticulate / yq otherwise pull the newest python (3.15.0); Cleo's R code never calls Python
+  - r-base=4.3.3
+  - r-seurat=5.3.0
+  - r-seuratobject=5.2.0
+  - r-sctransform=0.4.2
+  - r-matrix=1.6_5
+  - r-data.table=1.17.8
+  - r-yaml=2.3.10
+  - bioconductor-rhdf5=2.46.1
+  - bioconductor-rhdf5filters=1.14.1
+  - bioconductor-rhdf5lib=1.24.0
+  - bioconductor-genomicranges=1.54.1
+  - bioconductor-iranges=2.36.0
+  - bioconductor-s4vectors=0.40.2
+  - bioconductor-genomeinfodb=1.38.1
+  - bioconductor-biocgenerics=0.48.1

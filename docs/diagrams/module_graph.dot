@@ -1,0 +1,21 @@
+// The Cleo modules at a glance (docs home). Render: python tools/build_diagrams.py
+digraph modules {
+  graph [rankdir=LR, bgcolor="transparent", nodesep=0.22, ranksep=0.32, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=16, penwidth=1.4, color="#A86F0C",
+        fillcolor="#F7F3EA", fontcolor="#141416", margin="0.14,0.08"];
+  edge [color="#8A8A8A", penwidth=1.4, arrowsize=0.8];
+  IN  [label=<<b>Your data</b><br/><font point-size="13">ARC .h5 + fragments<br/>or QC'd .h5mu<br/>or matrices + prior</font>>, fillcolor="#FFFFFF"];
+  M00 [label=<<b>00</b><br/><font point-size="13">input<br/>checks</font>>];
+  M01 [label=<<b>01</b><br/><font point-size="13">QC,<br/>doublets</font>>];
+  M02 [label=<<b>02</b><br/><font point-size="13">metacells,<br/>peaks</font>>];
+  M03 [label=<<b>03</b><br/><font point-size="13">features</font>>];
+  M04 [label=<<b>04</b><br/><font point-size="13">prior</font>>];
+  M05 [label=<<b>05 cleo</b><br/><font point-size="13">calibration,<br/>fused ridge,<br/>calling</font>>, fillcolor="#FFAD29", color="#8A5A00"];
+  M12 [label=<<b>12</b> <font point-size="13">network summary</font>>];
+  M13 [label=<<b>13</b> <font point-size="13">summary figures</font>>];
+  M10 [label=<<b>10</b><br/><font point-size="13">reports</font>>];
+  IN -> M00 -> M01 -> M02 -> M03 -> M04 -> M05;
+  M03 -> M05;
+  M00 -> M05 [style=dashed, label=<<font point-size="12" color="#8A5A00">matrices</font>>];
+  M05 -> M12 -> M10; M05 -> M13 -> M10;
+}

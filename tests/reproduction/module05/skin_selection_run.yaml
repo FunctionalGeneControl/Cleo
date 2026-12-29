@@ -1,0 +1,17 @@
+# Settings of the Skin (keratinocyte) reproduction of the module 05 feature selection + matrices, merged by
+# run_skin_selection.sh over the config of a Skin module 03 + 04 run (../module04/run_skin_prior.sh). Only this test
+# switches Skin's values back on where Cleo's defaults differ (min_enhancer_score 0 by default).
+features:
+  window_bp: 250000                       # Skin pop_out config.yaml:40-54 (= featureSelection.smk defaults)
+  n_targets: 100
+  min_enhancer_score: 0.8                 # Skin's cut (the default for new runs is 0)
+  max_features: 250
+  min_tss_dist_bp: 2000                   # featureSelection.smk:57 default (the main Skin config did not set it)
+  tf_target_mode: all_first               # featureSelection.smk:53 (overrides tf_as_targets: false)
+  exclude_targets: []
+  force_include: [TP63]                   # Skin hvg_force_include / required_features
+  identity_tfs: {enabled: false, mean_expression_top_fraction: 0.10}   # identity-TF rule OFF: Skin had no identity TFs (245 exact)
+cleo:
+  group_by: Condition                     # Skin keeps the one-column form (one level; old paths and behaviour)
+  arms: {priors: [real], single_sample: true}   # the reproduction keeps the real arm only
+network_summary: {enabled: false}        # module 12 off in the Skin reproductions (their job lists must not change)

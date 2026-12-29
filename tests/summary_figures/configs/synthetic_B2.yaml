@@ -1,0 +1,4 @@
+summary:
+  ego:
+    nodes:
+      - {node: TF1, name: ego_TF1}

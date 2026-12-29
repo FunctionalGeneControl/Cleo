@@ -1,0 +1,21 @@
+check	ours	reference	match
+prior pairs among features	415	415	TRUE
+prior strength a	0.025	0.025	TRUE
+mean paired dNLL vs no prior at a	-0.933	-0.933	TRUE
+ridge lambda_min KerS1	1.0476	1.0476	TRUE
+ridge lambda_min KerS2	3.5112	3.5112	TRUE
+ridge edges P>0.9 KerS1	575	575	TRUE
+ridge edges P>0.5 KerS1	2189	2189	TRUE
+max |pcor - reference|, ridge KerS1	2.8e-15	0	TRUE
+ridge edges P>0.9 KerS2	446	446	TRUE
+ridge edges P>0.5 KerS2	1507	1507	TRUE
+max |pcor - reference|, ridge KerS2	2.14e-15	0	TRUE
+replicated same-sign edges P>0.9	104	104	TRUE
+fusion lambda	9924	9924	TRUE
+fused edges P>0.9 KerS1	561	561	TRUE
+max |pcor - reference|, fused KerS1	7.66e-15	0	TRUE
+fused edges P>0.9 KerS2	544	544	TRUE
+max |pcor - reference|, fused KerS2	7.7e-15	0	TRUE
+fused edges P>0.9 average	523	523	TRUE
+max |pcor - reference|, fused average	7.56e-15	0	TRUE
+fused consensus edges P>0.9	528	528	TRUE

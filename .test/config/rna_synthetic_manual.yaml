@@ -1,0 +1,9 @@
+# Second overlay, for the old-vs-new reproduction check (the old code has a fixed mito cut, so: manual mode, < 30):
+#   snakemake --configfile .test/config/config.yaml .test/config/rna_synthetic.yaml .test/config/rna_synthetic_manual.yaml ... rna_qc1_all
+#   python tests/reproduction/module01_rna_qc/compare_old_rna_qc_part1.py <synthetic.h5> \
+#       --pipeline-dir .test/output/rna_manual/results/01_preprocessing/sample/S1_ctrl/rna
+output_dir: ".test/output/rna_manual"
+preprocessing:
+  rna_qc:
+    mito:
+      mode: manual

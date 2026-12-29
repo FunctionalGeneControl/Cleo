@@ -1,0 +1,31 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  Cleo, PAPER MODE: pancreatic islets of 15 donors (public data): Non-diabetic, Pre-T2D, T2D (5 donors each).
+#  The settings and seeds of the paper run (500 permutations, consensus in a majority of donors), from the paper's
+#  feature matrices, feature table (main features + the T2D variant enhancers and their neighbourhood) and prior
+#  (the demo data record, downloaded into demo_data/ on the first run). Used ON TOP of config/config.yaml:
+#    snakemake --configfile config/demo/paper_t2d.yaml --cores 8 --use-conda --conda-frontend conda
+#  With the figures (module 13) of the paper:
+#    snakemake --configfile config/demo/paper_t2d.yaml config/demo/paper_figures_t2d.yaml --cores 8 --use-conda --conda-frontend conda
+#  Keep the row order of the sample sheet (it sets the order of the permutation shuffles within a group).
+# ══════════════════════════════════════════════════════════════════════════════
+run_name: "paper_t2d"
+output_dir: "paper_output/t2d"
+metadata: "demo_data/t2d/sample_sheet.csv"
+demo_data: {dataset: t2d}        # fetched + md5-checked into demo_data/t2d/ if missing
+entry_point: matrices
+inputs:
+  raw: null
+  matrices:
+    dir: "demo_data/t2d/matrices"
+    values: zscored
+    features: "demo_data/t2d/selected_features.tsv"
+    prior_edges: "demo_data/t2d/prior_edges.tsv"
+
+cleo:
+  group_by: Condition                     # Non-diabetic, Pre-T2D, T2D
+  consensus_min_samples: majority         # the paper: consensus = same sign in >= 3 of 5 donors
+  comparisons: {k_vs_rest: true}
+  calling:
+    n_perm: 500
+    # The seed of every permutation null of the paper run (key -> offset), so the networks are reproduced exactly.
+    seed_table: "config/demo/paper_t2d_seeds.tsv"

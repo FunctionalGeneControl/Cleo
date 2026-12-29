@@ -1,0 +1,17 @@
+# Copy to tests/summary_figures/local_paths.yaml (gitignored) and edit. Locations of the PRIVATE test data
+# (never in the repository). Without this file the preprint cases are SKIPPED; the synthetic cases still run.
+roots:
+  mono: /path/to/monocyte_run/05_cleo         # a finished monocyte run (module 05 layout)
+  t2d: /path/to/t2d_run/network_root          # a finished T2D run (module 05 layout under another root)
+places:                                       # private folders named in tests/summary_figures/configs/*.yaml
+  t2d_atac_h5ad_dir: /path/to/t2d_run/metacell_atac_h5ad    # the T2D run's {sample}.metacell_atac.h5ad files
+  cleo_publish: /path/to/t2d_rna_metacells                  # the T2D run's held-fixed {sample}.metacell_rna.h5ad files
+python: /path/to/env/bin/python               # Python for the figure scripts (pandas, matplotlib, pyyaml, pyarrow); default: the harness python
+python_networkx: /path/to/env/bin/python      # Python with networkx (network wheels); default: python
+python_full: /path/to/env/bin/python          # Python with anndata + pyarrow (feature panels, synthetic metacells); default: python
+snakemake: /path/to/env/bin/snakemake         # for --snakemake; default: snakemake on PATH
+rscript: Rscript                              # R with data.table (noise band, CV trace); default: Rscript on PATH
+private_tests_dir: /path/to/private_tests     # folder holding tests/summary_figures/{cases,configs,data,truth}/ of the private
+                                              #   preprint cases (not in the repository); unset = those cases are skipped
+private:                                      # the private cases' truth tables, one key per <case id>/<produced table>
+                                              #   (the key list is in the private folder's README)

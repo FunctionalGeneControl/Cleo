@@ -1,0 +1,147 @@
+# Documentation site of Cleo (MkDocs + Material for MkDocs).
+#   preview offline (no MkDocs needed):  python tools/build_docs_preview.py   -> site_preview/index.html
+#   build with MkDocs:                    pip install -r docs/requirements-docs.txt && mkdocs build --strict
+# Hosting on GitHub Pages: .github/workflows/docs.yml.
+
+site_name: Cleo
+site_description: Reconstruction of enhancer-based gene regulatory networks from multi-sample single-cell multiomics data augmented by prior knowledge
+site_url: https://functionalgenecontrol.github.io/Cleo/
+repo_url: https://github.com/FunctionalGeneControl/Cleo
+repo_name: FunctionalGeneControl/Cleo
+edit_uri: ""
+copyright: >-
+  Cleo v0.1.0 &middot; MIT licence<br>
+  Developed by <a href="https://www.linkedin.com/in/shvetangiacharya" target="_blank" rel="noopener">Shvetangi Acharya</a> and <a href="https://www.linkedin.com/in/nobuaki-masaki-99155111b/" target="_blank" rel="noopener">Nobuaki Masaki</a> in the <a href="https://www.functionalgenecontrol.group/" target="_blank" rel="noopener">Functional Gene Control group</a> (PI: <a href="https://www.linkedin.com/in/mikhail-spivakov-2225031/" target="_blank" rel="noopener">Mikhail Spivakov</a>), MRC Laboratory of Medical Sciences and Imperial College London.
+
+docs_dir: docs
+site_dir: site
+strict: true
+
+# The two generators and the docs requirements live in docs/ but are not pages.
+exclude_docs: |
+  make_config_md.py
+  make_errors_md.py
+  requirements-docs.txt
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
+
+theme:
+  name: material
+  logo: assets/brand/cleo_docs_header_light.svg       # dark mode: the dark header logo (assets/stylesheets/extra.css)
+  favicon: assets/brand/favicon.ico
+  font: false                                       # no Google Fonts: Inter and Tenor Sans are self-hosted (extra.css)
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+  palette:                                          # the Cleo palette (docs/assets/stylesheets/extra.css); the header
+                                                    # toggle cycles system -> light -> dark (remembered by the browser)
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to the system setting
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - def_list
+  - admonition
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+  # Pages that show a file of the repository root (CHANGELOG.md, CITATION.cff, LICENSE) include it
+  # with  --8<-- "FILE"  so that the file is written once.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+
+hooks:
+  - tools/mkdocs_hooks.py
+
+extra_javascript:
+  - assets/javascripts/downloads.js
+  - assets/javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Get started:
+      - Home: index.md
+      - Pipeline overview: guide/overview.md
+      - Quickstart: QUICKSTART.md
+      - Tutorial (synthetic data): VIGNETTE.md
+  - Manual:
+      - 1 Installation:
+          - Install: INSTALL.md
+          - Running on a cluster (Slurm): guide/cluster.md
+      - 2 Your first run (demo):
+          - Recreate our paper figures: tutorials/recreate_paper_figures.md
+      - 3 Inputs:
+          - Input data and metadata: guide/inputs.md
+          - Start from your own data: manual/own_data.md
+          - Configuration: guide/configuration.md
+      - 4 Preprocessing and metacells:
+          - Preprocessing and metacells: manual/preprocessing.md
+      - 5 Features:
+          - Features: manual/features.md
+      - 6 The prior:
+          - The prior: manual/prior.md
+          - Build your own prior: manual/own_prior.md
+      - 7 Building networks:
+          - Methods: METHODS.md
+      - 8 Reading the reports:
+          - Reports: REPORTS.md
+          - Outputs: guide/outputs.md
+      - 9 Figures:
+          - Summary figures: FIGURES.md
+      - 10 Troubleshooting:
+          - Troubleshooting / FAQ: faq.md
+  - Reference:
+      - Config keys: CONFIG.md
+      - Error and warning codes: ERRORS.md
+      - Output files and columns: OUTPUTS.md
+      - Changelog: changelog.md
+  - Downloads:
+      - PDF manual and offline docs: downloads/manual.md
+      - Use Cleo with an AI assistant: downloads/assistant.md
+  - Citation: citation.md

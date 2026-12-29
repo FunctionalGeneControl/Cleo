@@ -1,0 +1,5 @@
+# md5 of every file shipped in workflow/resources that a rule reads (CLEO-E806).
+# Cleo checks these at start-up and ignores the timestamps of these files (ancient()), so a fresh checkout of the code
+# never reruns finished steps; a changed file stops the run instead. Check by hand: cd workflow/resources && grep -v '^#' MD5SUMS | md5sum -c -
+570b4192fd68ef4d02e04f7292a832cb  ribosomal_genes_KEGG_RIBOSOME.txt
+50e491e8a8e9b0019a6c15c5d9a890ff  hg38_primary.chrom.sizes

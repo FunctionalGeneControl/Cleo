@@ -1,0 +1,61 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#                           ─────────────────────────────
+#                                   C   L   E   O
+#                           ─────────────────────────────
+#
+#  Reconstruction of enhancer-based gene regulatory networks from multi-sample single-cell multiomics data augmented by prior knowledge
+#
+#  Author       : Shvetangi Acharya
+#  Group Leader : Mikhail Spivakov
+#  Group        : Functional Gene Control, MRC Laboratory of Medical Sciences
+#  Repo         : https://github.com/FunctionalGeneControl/Cleo
+#
+#  Release v0.1.0: modules 00-05 (inputs -> networks), 10 (reports, run summary), 12 (network summary)
+#  and 13 (summary figures, on by default).
+#  Dry run:   snakemake -n --configfile .test/config/config.yaml
+#  Docs:      README.md, docs/
+#
+# ══════════════════════════════════════════════════════════════════════════════
+
+from snakemake.utils import min_version
+
+min_version("8.0")   # tested with Snakemake 8.20.5
+
+
+configfile: "config/config.yaml"
+
+
+# ── Common layer (order matters: errors → config → metadata → paths → resources → entry points)
+include: "rules/common/errors.smk"
+include: "rules/common/config.smk"
+include: "rules/common/demo_data.smk"      # demo / paper configs: fetch + check demo_data/<dataset>/ first
+include: "rules/common/metadata.smk"
+include: "rules/common/paths.smk"
+include: "rules/common/resources.smk"
+include: "rules/common/entry.smk"
+
+# ── Pipeline modules (numbers = position in the pipeline = results/<NN_module>/)
+include: "rules/00_inputs.smk"
+include: "rules/01_preprocessing.smk"
+include: "rules/02_metacells.smk"
+include: "rules/03_features.smk"
+include: "rules/04_prior.smk"
+include: "rules/05_cleo.smk"
+include: "rules/04_prior_seed_sensitivity.smk"   # opt-in side target prior_seed_sensitivity_all (not in `all`); it reuses
+                                                 # module 05 scripts, so it is included after 05
+include: "rules/12_network_summary.smk"   # 12 network summary: tables on the called networks of module 05
+include: "rules/13_figures.smk"           # 13 figures: summary figures of the run (on by default)
+include: "rules/10_reports.smk"
+
+
+rule all:
+    """Default target: every enabled module of the run (input checks, networks of every prior arm, module 12 tables,
+    module 13 summary figures and the HTML reports when they are switched on)."""
+    input:
+        final_targets(),
+    default_target: True
+
+
+# ── Run summary: own target `run_summary_all`, not part of `all`; no inputs, so it never plans upstream jobs
+include: "rules/10_run_summary.smk"

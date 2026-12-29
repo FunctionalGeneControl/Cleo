@@ -1,0 +1,55 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  Figure settings of the paper (module 13 summary figures), monocytes: GM-CSF and M-CSF.
+#  FIGURES ONLY: use together with the paper-mode config (order matters: this file last):
+#    snakemake --configfile config/demo/paper_monocytes.yaml config/demo/paper_figures_monocytes.yaml --cores 8 --use-conda --conda-frontend conda
+#  The module table and names are the paper's (demo data record, demo_data/monocytes/modules/); without them the
+#  module figures would use the pipeline's own module 12 communities, which are not the paper's modules.
+#  Every key: docs/FIGURES.md. Tutorial: docs/tutorials/recreate_paper_figures.md.
+# ══════════════════════════════════════════════════════════════════════════════
+figures:
+  enabled: true
+  summary:
+    call: perm0.15
+    arms: {with: real, without: identity}
+    groups:                                   # plotting order, labels and colours of the paper figures
+      - {id: GM-CSF, label: GM-CSF, colour: "#D55E00", text_colour: "#D55E00"}
+      - {id: M-CSF, label: M-CSF, colour: "#0072B2", text_colour: "#0072B2"}
+    sample_colours:
+      GM_16h_B1: "#F0A04B"
+      GM_16h_B2: "#D55E00"
+      GM_65h: "#8A3500"
+      M_16h_B1: "#74B3E3"
+      M_16h_B2: "#0072B2"
+      M_65h: "#073B6E"
+    modules:                                  # the paper's network modules (node -> S1..S8) and their names
+      table: "demo_data/monocytes/modules/paper_modules.tsv"
+      names: "demo_data/monocytes/modules/paper_module_names.tsv"
+    venn:
+      fused: {enabled: true, groups: [GM-CSF, M-CSF]}
+      singles_vs_fused:
+        groups: [GM-CSF, M-CSF]
+        colours:                              # each sample its own colour, the fused network last
+          GM-CSF: ["#E69F00", "#D55E00", "#CC79A7", "#882255"]
+          M-CSF: ["#56B4E9", "#0072B2", "#009E73", "#332288"]
+    module_edges:
+      groups: [GM-CSF, M-CSF]
+      sign_differs_rows: always
+      title: "Within-module edge density in M- and GM-CSF eGRNs"
+      subtitle: "Shared and cytokine-specific links of each module's members"
+      category_colours:                       # dark, light per category
+        Shared: ["#222222", "#B0B0B0"]
+        GM-CSF only: ["#D55E00", "#F2B48F"]
+        M-CSF only: ["#0072B2", "#8FC1E3"]
+    table_s1:
+      group_order: [GM-CSF, M-CSF]
+    pagerank_movers:
+      name: pagerank_gm_vs_m
+      groups: [GM-CSF, M-CSF]
+      style: scatter
+      noise: {sd_eval: rank_grid, neighbour_order: mean_rank}
+      title: "Who leads the network: node importance in GM-CSF vs M-CSF"
+    network_wheels:
+      groups: [GM-CSF, M-CSF]
+    prior_with_without:
+      top_axis: pct
+      group_order: [GM-CSF, M-CSF]

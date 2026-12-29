@@ -1,0 +1,282 @@
+# TEST FIXTURE for tests/h5mu_qc/test_e2e.py: the settings of the keratinocyte run (entry_point h5mu_qc, GRETA's
+# preprocessed skin object, KerS1 / KerS2), trimmed to the v0.1.0 config sections. The test replaces the input path,
+# the output folder and requested_metacells. Lines marked "KERATINOCYTES:" differ from the default settings.
+# ══════════════════════════════════════════════════════════════════════════════
+#                                   C   L   E   O
+#                              Cleo — run configuration
+# ══════════════════════════════════════════════════════════════════════════════
+#  This is the ONLY file you edit to run Cleo. Every field is checked against
+#  workflow/schemas/config.schema.yaml before anything runs; a typo or a missing
+#  field stops the run with a CLEO-Exxx error that says what to fix.
+#  Relative paths are relative to the folder you launch snakemake from.
+# ══════════════════════════════════════════════════════════════════════════════
+# yaml-language-server: $schema=../workflow/schemas/config.schema.yaml
+
+run_name: "keratinocytes"
+output_dir: "output"                      # = <run folder>/output (launch snakemake from the run folder)
+metadata: "config/metadata.csv"           # one row per sample (see metadata.example.csv)
+organism: hg38                            # v0.1.0: hg38 only
+seed: 42                                  # one seed for every script (python random, numpy; torch in SOLO). GPU steps are not bit-for-bit reproducible
+
+# ── WHERE TO START ───────────────────────────────────────────────────────────
+# raw           : Cell Ranger ARC outputs (.h5 matrices + atac_fragments.tsv.gz/.tbi)
+# h5mu_qc       : one QC'd MuData per sample  → Cleo makes the metacells
+entry_point: h5mu_qc                      # KERATINOCYTES: GRETA's preprocessed object (one .h5mu, both donors); its cells are used
+                                          #   as they are (no CellBender / cell QC / SOLO / ArchR / peak calling: every benchmark
+                                          #   method sees the same cells). Gene QC as raw (MT- + ribosomal list). Cleo: own RNA embedding + SEACells, ATAC summed per metacell.
+
+inputs:
+  raw: null                               # KERATINOCYTES: not used (entry_point h5mu_qc)
+  h5mu_qc:                                # KERATINOCYTES: the ONLY input (5,349 cells,
+                                          #   S1 2,732 / S2 2,617; rna 16,384 genes, atac 65,536 peaks, raw counts in layers['counts'])
+    file: /path/to/hg38_dts_skin_all.h5mu   # replaced by the test (tests/h5mu_qc/test_e2e.py)
+    sample_column: batch                  # global obs column: S1 / S2
+    sample_map: {S1: KerS1, S2: KerS2}    # -> metadata Sample_IDs
+    rna_layer: counts
+    atac_layer: counts
+    atac_features: precounted_peaks       # GRETA's per-cell peak counts ARE the ATAC input (peaks named chr-start-end, 500 bp)
+
+# ── 01 PREPROCESSING (entry_point: raw) ──────────────────────────────────────
+preprocessing:
+  ambient_rna_removal: true               # CellBender on the raw matrix; false = Cell Ranger filtered matrix
+  cellbender: {epochs: 150, fpr: 0.01, exclude_feature_types: [Peaks]}   # Peaks = ATAC counts in the ARC .h5; RNA-only ambient model
+  celltype_selection:                     # manual selection of Leiden clusters before metacelling (rows 14/15)
+    enabled: false                        # true = the 1st run stops after ONE cluster PDF + a template (results/01_preprocessing/
+                                          #   global/rna/); fill the template, set clusters_file, rerun with target metacells_all
+    clusters_file: null                   # CSV Sample_ID,Select_Clusters,Clusters_Fingerprint (see celltypes.example.csv)
+    marker_genes: []                      # genes painted on the cluster UMAPs, e.g. [INS, GCG]; missing genes: warning W209
+  rna_qc:
+    min_genes: 100
+    min_cells: 3
+    max_genes: 8000                       # 8000 (4000 cut into the 65 h samples); doublets left to SOLO + ArchR
+    mito:                                 # mitochondrial % filter (RNA QC part 1)
+      # auto (median mito 10.8-13.3 % in every sample; the auto cut lands at 25-31 %, removes 1-9 %)
+      mode: auto                          # auto = per sample, keep pct <= median + n_mads x MAD | manual = keep pct < manual_max_percent
+      n_mads: 3                           # auto: the cut | manual: used only to REPORT what auto would give (qc_metrics.tsv mito_auto_cut, log, blue dotted plot line)
+      manual_max_percent: 20              # manual only (old pipelines: 30, hard-coded)
+    ribosomal_genes_file: builtin         # RNA QC part 2: builtin = KEGG_RIBOSOME (MSigDB) + RPS14 (89 genes, exact names) | a path
+  rna_embedding:                          # prep_embed_rna (+ _selected): HVGs -> PCA -> elbow -> neighbours -> UMAP -> Leiden
+    n_hvg: 2000                           # highly variable genes for the PCA
+    hvg_flavor: seurat                    # on the log1p data
+    n_pcs_computed: 50                    # PCs computed before the elbow
+    n_pcs: 40                             # fixed 40 (every sample hit the elbow clamp) | auto = per-sample kneedle elbow
+    n_pcs_min: 10                         # clamp. The elbow PCs are used for the neighbour graph AND the SEACells kernel
+    n_pcs_max: 50
+    kneedle_sensitivity: 1.0              # kneed S
+    n_neighbors: 10                       # single-cell kNN graph for UMAP / Leiden (old runs 10)
+    leiden_resolution: 1.0                # single-cell Leiden clusters (igraph); higher = more, smaller clusters to select from
+  rna_doublets:                           # SOLO (scvi-tools), rule prep_remove_rna_doublets
+    require_gpu: true                     # true = stop (CLEO-E804) if no CUDA GPU, as the old runs | false = GPU if visible, else CPU (slow)
+    threads: 8                            # CPU threads for SOLO (old: 8)
+    save_models: true                     # keep the trained scVI + SOLO models (reusable in other scvi-tools steps)
+  atac_qc:                                # ArchR createArrowFiles, rule prep_build_atac_arrow
+    min_tss_enrichment: 4                 # ArchR minTSS (old runs: 1.2)
+    min_fragments: 1000                   # ArchR minFrags
+    max_fragments: 100000                 # ArchR maxFrags; the old runs used this ArchR default without saying so
+  atac_doublets:                          # ArchR addDoubletScores + filterDoublets (old GenerateArrows.R:71-76, :100 = ArchR defaults)
+    k: 10
+    knn_method: UMAP                      # UMAP | LSI
+    lsi_method: 1
+    filter_ratio: 1                       # removes up to filter_ratio x n^2 / 100,000 cells per sample (n = cells in the Arrow)
+    cut_enrich: 1                         # only cells with DoubletEnrichment >= this can be removed
+                                          # ArchR may not score doublets for a sample (force = FALSE kept, as the old runs):
+                                          #   when its UMAP re-projection correlation r < 0.9 ArchR says
+                                          #   "Correlation of UMAP Projection is below 0.9 (normally this is ~0.99). This means there
+                                          #   is little heterogeneity in your sample and thus doubletCalling is inaccurate."
+                                          #   Then warning W223, scores NA, archr_doublets_scored FALSE: SOLO-only doublets there.
+  # Other ArchR 1.0.3 settings Cleo leaves at the ArchR default (= the old runs; not config keys):
+  #   createArrowFiles: minFragSize 10, maxFragSize 2000, excludeChr chrM + chrY (tile / gene-score matrices only;
+  #     chrM is never read: ArchR's hg38 chromosome list is chr1-22, X, Y; Cleo reports the chrM fraction itself)
+  #   addDoubletScores: nTrials 5, dimsToUse 1:30, UMAP n_neighbors 40 / min_dist 0.4; ArchR seeds it itself (seed 1)
+  #   filterDoublets: cutScore -Inf
+  #   addGroupCoverages: maxFragments 25e6 per pseudo-replicate
+  #   addReproduciblePeakSet: MACS2 --shift -75 --extsize 150 --nomodel --nolambda, q-value method, excludeChr chrM + chrY
+  #   addPeakMatrix: binarize FALSE
+
+archr:
+  threads: 4                              # ArchR steps prep_build_atac_arrow + mc_call_peaks (old GenerateArrows.R:50: 4)
+
+peaks:
+  source: call                            # call (from your data) | user
+  user_bed: null                          # source user: BED, 0-based, hg38 UCSC names (chr1, ...)
+  user_bed_remove_blacklisted: false      # source user only: false = use the BED as given, report how many peaks
+                                          #   overlap the ArchR hg38 blacklist | true = remove them. Called peaks always
+                                          #   lose every peak overlapping the blacklist by >= 1 bp (a peak only
+                                          #   adjacent to it, sharing no base, is kept).
+  count_ceiling: 4                        # addPeakMatrix ceiling: max insertions per cell per peak (ArchR default)
+  calling:                                # ArchR addGroupCoverages + addReproduciblePeakSet (MACS2), rule mc_call_peaks
+    extend_summits: 250                   # summit +/- 250 bp -> 501 bp fixed-width peaks (rows 19/20)
+    reproducibility: "2"                  # a peak must be found in >= 2 pseudo-replicates of its group
+    q_cutoff: 0.1                         # MACS2 q-value cut-off
+    peaks_per_cell: 500                   # cap on peaks per group = peaks_per_cell x cells in the group
+    max_peaks: 150000                     # cap on peaks per group
+    min_cells: 25                         # groups (sample x metacell cluster) with fewer cells give no peaks (W321)
+    coverage_min_cells: 40                # addGroupCoverages minCells
+    coverage_max_cells: 500               # addGroupCoverages maxCells (cells sampled per pseudo-replicate)
+    min_replicates: 2
+    max_replicates: 5
+    sample_ratio: 0.8
+
+# ── 02 METACELLS ─────────────────────────────────────────────────────────────
+metacells:
+  requested_metacells: 150               # SEACells metacells per sample (150; old T2D / monocytes 100, Skin 150)
+  n_waypoint_eigs: 10
+  kernel_n_neighbors: 15                  # SEACells n_neighbors (default 15, = old runs); also the diffusion components for its start
+  convergence_epsilon: 1.0e-5             # SEACells fit (old values): converged when the RSS change < epsilon x start RSS
+  min_iter: 10
+  max_iter: 100                           # not converged by then = stop (CLEO-E302)
+  extra_steps: 5                          # extra update steps after the fit (old: 5)
+  embedding:                              # metacell PCA / UMAP / Leiden -> seacells_leiden (peak-calling groups), old values
+    n_pcs: 40                             # fixed cap, all genes (no elbow at metacell level)
+    n_neighbors: 10
+    leiden_resolution: 1.0
+  rna_cells: all                          # which cells the RNA metacells use:
+                                          #   all (default, = old runs): every good RNA cell; ArchR doublets leave the ATAC side only
+                                          #   drop_atac_doublets: ArchR doublets also leave the RNA side
+                                          #   paired_only: only cells that count on both sides (smaller metacells)
+                                          #   Non-default values make the RNA metacells wait for ArchR and depend on the
+                                          #   ATAC settings (TSS / fragment cuts, ArchR doublet calls).
+  atac:                                   # minimum ATAC coverage per metacell: min 3 ATAC cells
+    min_atac_cells: 3                     # drop metacells whose ATAC profile has < 3 cells; null = report only (0 ATAC cells / 0 counts always dropped, as old)
+    min_atac_fraction: null               # null = report only; e.g. 0.5 = drop metacells where < half the members have ATAC
+
+# ── 03 FEATURES + 05 feature selection ──────────────────────────────────────
+features:
+  n_hvg: 1000                             # FINAL number of variable genes, ranked across samples (+ force_include);
+                                          #   the Skin reproduction uses 1700 (Skin's hvg_pool_n)
+  hvp_top_percent: 10                     # % of the peaks detected in EVERY sample kept before the ENCODE
+                                          #   enhancer-like (pELS/dELS) filter
+  rank_method: min                        # combine the per-sample percentiles by min (variable in every sample) | mean
+  min_detected_fraction: 0.10             # a gene/peak must be detected (count > 0) in >= this fraction of a
+                                          #   sample's metacells to be ranked there (Skin: 10 %)
+  window_bp: 250000                       # module 05: enhancer midpoint within this of a target gene's TSS
+  n_targets: 100                          # module 05: at most this many NON-TF target genes (TFs are always features)
+  min_enhancer_score: 0                   # lowest combined score of a candidate enhancer; 0 = every variable
+                                          #   ELS peak (Skin's 0.8 was set for 2 donors; the Skin reproduction pins 0.8)
+  max_features: 250                       # module 05 budget: TFs + target genes + enhancers
+  min_tss_dist_bp: 2000                   # distal = enhancer midpoint > this from ANY knownGene TSS (Skin 2000)
+  tf_target_mode: all_first               # TFs as target genes: all_first (Skin) | ranked | none
+  exclude_targets: []                     # genes never used as targets
+  force_include: []                       # genes always kept, used by module 03 AND 05 (Skin reproduction: [TP63]);
+                                          #   each must be detected in every sample (else CLEO-E403)
+  identity_tfs:                           # identity TFs = Lambert TF + JASPAR CORE motif + top fraction of MEAN
+    enabled: false                        #   expression in EVERY sample + still variable in every sample (no dummies, E501);
+    mean_expression_top_fraction: 0.10    #   added to the variable genes (not counted in n_hvg), TFs in 04, always features in 05.
+                                          #   OFF by default (the rule picks broad / long genes); the Skin
+                                          #   reproduction configs also set enabled: false (245 features exact)
+
+# ── 04 PRIOR ─────────────────────────────────────────────────────────────────
+prior:
+  source: zenodo                          # zenodo (prebuilt per tissue) | user
+  tissue_preset: skin                     # KERATINOCYTES: skin -> resource general_prior_skin = General_Skin_PN_Sept2026.parquet
+                                          #   (the Sept 2026 file, NOT the Apr 2026 one); md5
+                                          #   c20a7371f25490af3218a368440001ec in resources/manifest.yaml, CHECKED by prior_build_network
+                                          #   (stops with CLEO-E415 on a mismatch); also verify by hand when copying it into resources/cache.
+  user_parquet: null
+  extra_tfs: []                           # TFs added to the Lambert x JASPAR CORE rule (each must be a Lambert TF and a
+                                          #   variable gene, else CLEO-W402); the Skin reproduction uses [GRHL3]
+  drop_methods: [Genehancer]              # KERATINOCYTES: GeneHancer OUT. general-prior layers to leave out (GeneHancer licence: LifeMap's terms
+                                          #   forbid use in a pipeline / learning tool without written consent)
+  tss_layer:
+    enabled: true                         # build the TSS±25kb layer in the pipeline (rule prior_tss_links,
+                                          #   pinned RefSeq 2022-10-28); the general prior's own TSS±25kb rows are then dropped
+  motifs:                                 # JASPAR 2024 scan of the variable ELS peaks (Skin's values, fixed in advance)
+    p_cutoff: 1.0e-05                     # motifmatchr p-value cut-off (write it as a float: PyYAML reads 1e-05 as text)
+    centre_window_bp: 150                 # hit centre within +/- this of the peak centre (0 = off)
+    max_peak_fraction: 0.10               # promiscuity cap: motifs on more than this fraction of the peaks keep their best ones (0 = off)
+    cap_ties: summit_then_accessibility   # ties at the cut -> distance to the peak summit, then mean accessibility,
+                                          #   then random (seed) | random | keep_all | legacy_order (Skin reproduction only)
+    unvalidated: {use: true, species: ["Homo sapiens", "Mus musculus"], keep_dimers: false, only_genes_without_core: true}
+  seed_sensitivity:                       # OPT-IN side target `snakemake prior_seed_sensitivity_all` (not in `all`):
+    enabled: true                         #   re-runs ONLY the motif scan (the cap's last, random tie-break uses the seed) per extra seed into
+    seeds: [1, 2, 3]                      #   results/04_prior/seed_sensitivity/, compares each prior with the main (seed 42) one and, if a seed
+                                          #   changes it, refits + compares the real-arm single-sample networks. Never writes a main output.
+
+# ── 05 CLEO ──────────────────────────────────────────────────────────────────
+cleo:
+  group_by:                               # samples of a group are fused into one network. Named LEVELS:
+    condition: [Condition]                #   level -> metadata columns; groups = unique combinations; a group with the
+    replicate: [Condition, Timepoint]     #   same samples as an earlier one is reused; comparisons within a level only.
+                                          #   Old form (one level): group_by: Condition
+  consensus_min_samples: all              # consensus network: edge passes with the SAME sign in >= k samples of a group;
+                                          #   "all" (default) = every sample; "majority" (> half); or a whole number k (<= the smallest group)
+  k_fold: 10
+  calibration:
+    a_grid: [0, 0.0025, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.05, 0.1, 0.15, 0.2, 0.3]
+    lfdr_cut: 0.5                         # lowest P(non-null): safety cut in safety_mode lfdr; global_fdr calling candidates
+    safety_margin: 0.9                    # built-in prior pcor must stay below margin × the edge cut (safety_mode)
+    choice_rule: best                     # fixed in advance: best-predicting SAFE value
+    safety_mode: perm                     # edge cut of the safety rule: perm = the CALLING rule (no-prior
+                                          #   permutation null at each a's best lambda, FDR <= calling.network_fdr, calling.n_perm
+                                          #   shuffles) | lfdr = the old rule (P(non-null) > lfdr_cut; Skin reproductions)
+    safety_n_perm: null                   # TESTS ONLY: null = calling.n_perm (same null size as calling)
+  ridge:
+    lambda_grid: {min: 0.001, max: 1.0e+10, n: 100}
+  fusion:
+    lambda_range: {min: 0.01, max: 1.0e+4}
+    maxit: 1000
+    threads: 10                           # CV folds fitted in parallel (identical results; one BLAS thread per worker)
+  network:
+    p_cuts: [0.5, 0.9]
+  calling:                                # which pairs are IN each network (a separate step, nothing refitted)
+    mode: perm_noprior                    #   perm_noprior = permutation FDR vs the no-prior null <= network_fdr | global_fdr = fdrtool mean lfdr | local_p = old P > p_cuts
+    network_fdr: 0.15                     #   per network, one FDR over all pairs
+    n_perm: 500                           #   perm_noprior: shuffles of the no-prior null per network (seed = seed + a fixed per-network offset)
+    block_null:                           #   perm_noprior: the direct-regulatory call against the BLOCK null (enhancers shuffled together)
+      enabled: true                       #     tables for every network: block_edges.tsv.gz, block_null.tsv (+ block_null_summary.tsv per group)
+      n_perm: 500                         #     shuffles of the block null
+      downstream: false                   #     true: also a call of its own (block<network_fdr>) with comparisons, module 12, PageRank
+    max_paths: 100000                     #   perm_noprior: cap of the TF -> enhancer -> TF / gene paths table per network (W513 when hit)
+    pagerank_damping: 0.85                #   PageRank on every called network (perm_noprior: the whole network, enhancers too; undirected, |pcor|)
+  comparisons:                            # between-group comparisons within a level, on the CALLED networks
+    pairs: rule                           #   rule = the Timepoint-0 reference vs every group + pairs sharing Condition OR Timepoint
+                                          #   (one-column level: every pair) | all = every pair
+    k_vs_rest:                            #   edges called (same sign) in exactly a subset of groups and in none of the rest, every
+      condition: true                     #   subset size 1..n-1, + sign-flip patterns; true / false per level (or one value)
+      replicate: true
+  arms:                                   # 2 x 2 design per group, standard outputs
+    priors: [real, identity]              #   prior arms: real = your prior | identity = data-only (target I, a = 0) | daie
+    single_sample: true                   #   fit arms: a single-sample ridge network for EVERY sample next to the fused ones
+
+# ── 12 NETWORK SUMMARY (replaces module 11, removed) ────────────
+# Tables only, on the CALLED networks (nothing refitted): TF labels, expression / accessibility of the network features
+# per sample and group (dot plots), value of the prior (real vs data-only) and of fusion (fused vs single-sample, per
+# donor). See docs/OUTPUTS.md; every column: results/12_network_summary/README_columns.tsv.
+network_summary:
+  enabled: true
+  tf_annotation: true                     # join the TF annotation resource (Lambert 2018 + UniProt; resources/manifest.yaml tf_annotation)
+  prior_effect_sample:                    # paired bootstrap per sample: real vs identity single-sample fit on the SAME metacell
+    enabled: true                         #   resamples (seed = global seed + sorted sample index); delta pcor + 95 % CI per pair
+    n_boot: 2000                          #   resamples per sample (each = one ridge refit per arm); > 10 % failed -> CLEO-E559
+  communities:                            # network modules of every called network:
+    enabled: true                         #   Leiden (RBConfiguration, weights |pcor|, per connected piece, seed = seed)
+    resolution: 1.0                       #   Leiden resolution of the reported modules
+    min_module_size: 6                    #   pieces below it: no module; smaller communities merge into their best-linked one
+    stability: {n_seeds: 50, resolutions: [0.8, 1.0, 1.2]}   # re-runs (seeds seed+1..seed+n_seeds x resolutions): node / module stability, ARI
+    name_min_stability: 0.7               #   module name = top-PageRank TF / gene with node_stability >= this (else the top one, flagged)
+
+reports:
+  enabled: true
+
+# Run summary (target run_summary_all -> results/10_reports/run_summary/run_summary.html): thresholds of its plain-language flags.
+# Same keys and defaults for every dataset; a flag is a prompt to look, not a verdict (missing keys get these defaults).
+run_summary:
+  flags:
+    small_sample_cells: 1000              # fewer cells going into SEACells
+    min_median_cells_per_metacell: 10     # median RNA cells per metacell below this
+    max_found_to_expected: 1.3            # CellBender found cells / Expected_Cells above this
+    max_solo_doublet_percent: 30          # SOLO doublets, % of the QC part 1 cells
+    min_atac_pass_percent: 50             # % of the barcodes in the fragments file that pass ATAC QC
+    max_metacells_dropped_percent: 10     # % of metacells dropped for too little ATAC
+    min_peak_detection_percent: 25        # % of the peak set detected (module 03 detection rule)
+    min_median_frip: 0.2                  # median FRiP (ArchR)
+
+resources:
+  cache_dir: "resources/cache"            # Zenodo downloads, reused across runs
+
+metacell_fragments:                       # KERATINOCYTES: NOT used (no fragments with entry_point h5mu_qc; target metacell_fragments_all stops with CLEO-E013). Kept = monocytes
+  chrom_names: input                      # monocyte fragments already use chr1..chrY
+  bigwig: true
+  bigwig_coverage: insertions
+  bigwig_normalisation: cpm
+  bigwig_bin_bp: 100

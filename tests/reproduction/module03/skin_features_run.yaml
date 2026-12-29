@@ -1,0 +1,18 @@
+# Settings of the Skin (keratinocyte) reproduction run of module 03 (the run config's home).
+# Merged over .test/config/config.yaml by run_skin_features.sh; paths are filled in there.
+# the PAPER default is n_hvg 1000; this test pins Skin's
+# numbers so it can reproduce the 245-feature run.
+entry_point: raw                          # ignored: Skin's own metacells come through CLEO_TEST_METACELL_DIR (tests/README.md) (KerS1, KerS2), unfiltered 16,384 genes / 65,536 peaks
+peaks:
+  source: user                            # GRETA peak set, BED with start = the number in GRETA's name
+features:
+  n_hvg: 1700                             # Skin hvg_pool_n (SKIN config.yaml:59)
+  hvp_top_percent: 10                     # Skin
+  rank_method: min                        # Skin hvg_rank_method default
+  min_detected_fraction: 0.10             # Skin calcHVGs.R:46 / calcHVPs.R:48
+  force_include: [TP63]                   # Skin hvg_force_include (SKIN config.yaml:61)
+  identity_tfs: {enabled: false, mean_expression_top_fraction: 0.10}   # identity-TF rule OFF: Skin had no identity TFs (245 exact)
+
+network_summary: {enabled: false}        # module 12 off in the Skin reproductions (their job lists must not change)
+prior:
+  seed_sensitivity: {enabled: false, seeds: [1, 2, 3]}   # the seed-sensitivity side target is off in the Skin reproductions

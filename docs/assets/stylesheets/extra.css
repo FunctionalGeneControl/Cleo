@@ -1,0 +1,196 @@
+/* Cleo documentation theme on top of Material for MkDocs.
+   Palette (docs/assets/brand, palette.json): yellow #FFAD29 (accents only), ink #141416 (text), ivory #F7F3EA
+   (backgrounds), deep gold #8A5A00 (links on light backgrounds), antique gold #A86F0C (emblem on light).
+   Fonts are self-hosted (docs/assets/fonts, SIL OFL 1.1; licences in fonts/LICENSES): Inter for text, Tenor Sans for
+   the page and section titles. No web font service, no external script. */
+
+@font-face { font-family: "Inter"; src: url("../fonts/Inter.ttf") format("truetype"); font-weight: 100 900;
+             font-style: normal; font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url("../fonts/TenorSans.ttf") format("truetype"); font-weight: 400;
+             font-style: normal; font-display: swap; }
+
+:root {
+  --cleo-yellow: #FFAD29;
+  --cleo-yellow-tint: #FFD67F;
+  --cleo-ink: #141416;
+  --cleo-ivory: #F7F3EA;
+  --cleo-gold: #A86F0C;
+  --cleo-deep-gold: #8A5A00;
+  --md-text-font: "Inter", Arial, Helvetica, sans-serif;
+  --md-code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* light */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #FDFBF7;
+  --md-default-fg-color: var(--cleo-ink);
+  --md-default-fg-color--light: #4A4A4F;
+  --md-primary-fg-color: var(--cleo-ivory);
+  --md-primary-fg-color--light: #FBF8F1;
+  --md-primary-fg-color--dark: #EDE6D6;
+  --md-primary-bg-color: var(--cleo-ink);
+  --md-primary-bg-color--light: #4A4A4F;
+  --md-accent-fg-color: var(--cleo-deep-gold);
+  --md-accent-fg-color--transparent: rgba(255, 173, 41, .14);
+  --md-typeset-a-color: var(--cleo-deep-gold);
+  --md-code-bg-color: #F4EFE3;
+  --md-footer-bg-color: var(--cleo-ink);
+  --md-footer-fg-color: var(--cleo-ivory);
+}
+
+/* dark */
+[data-md-color-scheme="slate"] {
+  --md-hue: 240;
+  --md-default-bg-color: #141416;
+  --md-default-fg-color: var(--cleo-ivory);
+  --md-default-fg-color--light: #CFC9BC;
+  --md-primary-fg-color: #1C1C1F;
+  --md-primary-fg-color--light: #26262A;
+  --md-primary-fg-color--dark: #0E0E10;
+  --md-primary-bg-color: var(--cleo-ivory);
+  --md-primary-bg-color--light: #CFC9BC;
+  --md-accent-fg-color: var(--cleo-yellow);
+  --md-accent-fg-color--transparent: rgba(255, 173, 41, .16);
+  --md-typeset-a-color: var(--cleo-yellow);
+  --md-code-bg-color: #1E1E22;
+  --md-footer-bg-color: #0E0E10;
+}
+
+/* header: the horizontal logo (wider than Material's square logo slot); dark mode swaps in the dark logo */
+.md-header { box-shadow: 0 1px 0 rgba(20, 20, 22, .08); }
+.md-header__button.md-logo { padding: .2rem .4rem; }
+.md-header__button.md-logo img { height: 1.7rem; width: auto; }
+[data-md-color-scheme="slate"] .md-header__button.md-logo img { content: url("../brand/cleo_docs_header_dark.svg"); }
+.md-header__topic:first-child { display: none; }          /* the logo already reads CLEO */
+.md-tabs { background-color: var(--md-primary-fg-color); border-bottom: 1px solid rgba(20, 20, 22, .06); }
+.md-tabs__link--active, .md-tabs__link:hover { color: var(--md-accent-fg-color); }
+[data-md-color-scheme="default"] .md-tabs__link--active { box-shadow: inset 0 -3px 0 var(--cleo-yellow); }
+
+/* type */
+.md-typeset h1, .md-typeset h2 { font-family: "Tenor Sans", "Inter", Arial, sans-serif; font-weight: 400;
+                                   letter-spacing: .02em; color: var(--md-default-fg-color); }
+.md-typeset h1 { font-size: 2.1em; }
+.md-typeset h2 { border-bottom: 1px solid rgba(168, 111, 12, .22); padding-bottom: .25em; }
+.md-typeset a:hover { color: var(--md-default-fg-color); text-decoration: underline; text-decoration-color: var(--cleo-yellow); }
+.md-typeset table:not([class]) th { background: var(--md-code-bg-color); }
+.md-nav__link--active { color: var(--md-accent-fg-color) !important; font-weight: 600; }
+
+/* buttons */
+.md-typeset .md-button { border: .1rem solid var(--cleo-ink); border-radius: 2rem; display: inline-block; color: var(--cleo-ink); font-weight: 600;
+                         padding: .55em 1.5em; margin: .25em .3em; }
+.md-typeset .md-button:hover { background: var(--cleo-ivory); border-color: var(--cleo-deep-gold); color: var(--cleo-ink); }
+.md-typeset .md-button--primary { background: var(--cleo-yellow); border-color: var(--cleo-yellow); color: var(--cleo-ink); }
+.md-typeset .md-button--primary:hover { background: var(--cleo-yellow-tint); border-color: var(--cleo-yellow-tint); color: var(--cleo-ink); }
+[data-md-color-scheme="slate"] .md-typeset .md-button { border-color: var(--cleo-ivory); color: var(--cleo-ivory); }
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover { background: #26262A; color: var(--cleo-ivory); }
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary { color: var(--cleo-ink); border-color: var(--cleo-yellow); }
+
+/* home: hero */
+.cleo-hero { position: relative; text-align: center; padding: 2.4rem 1rem 2.2rem; margin: 0 0 1.6rem;
+             border-radius: 1rem; background: var(--cleo-ivory); overflow: hidden; }
+[data-md-color-scheme="slate"] .cleo-hero { background: #1C1C1F; }
+.cleo-hero::before { content: ""; position: absolute; inset: -20%; pointer-events: none; opacity: .05;
+                     background: url("../brand/cleo_emblem_gold.svg") 0 0 / 220px auto repeat; transform: rotate(-8deg); }
+[data-md-color-scheme="slate"] .cleo-hero::before { opacity: .08; }
+.cleo-hero > * { position: relative; }
+.cleo-hero img.cleo-hero-logo { width: 220px; max-width: 60%; margin: 0 auto .6rem; display: block; }
+.cleo-hero .cleo-tagline { font-family: "Tenor Sans", "Inter", sans-serif; font-size: 1.45rem; letter-spacing: .02em;
+                           color: var(--md-default-fg-color); margin: .3rem 0 .4rem; }
+.cleo-hero .cleo-subtitle { font-size: .95rem; color: var(--md-default-fg-color--light); max-width: 46rem;
+                            margin: 0 auto 1.2rem; }
+.cleo-only-light { display: block; }
+.cleo-only-dark { display: none !important; }
+[data-md-color-scheme="slate"] .cleo-only-light { display: none !important; }
+[data-md-color-scheme="slate"] .cleo-only-dark { display: block !important; }
+
+/* home: feature cards */
+.cleo-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem; margin: 1rem 0 1.8rem; }
+.cleo-card { border: 1px solid rgba(168, 111, 12, .25); border-radius: .8rem; padding: .9rem 1rem;
+             background: var(--md-default-bg-color); }
+.cleo-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.cleo-card:hover { border-color: var(--cleo-yellow); box-shadow: 0 6px 18px rgba(20, 20, 22, .10); transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .cleo-card, .cleo-card:hover { transition: none; transform: none; } }
+.md-typeset .cleo-card-title { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset .cleo-card-title::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%;
+                        background: var(--cleo-yellow); margin-right: .45rem; vertical-align: middle; }
+.cleo-card p:not(.cleo-card-title) { margin: 0; font-size: .8rem; color: var(--md-default-fg-color--light); }
+
+/* figures and diagrams */
+.md-typeset img.cleo-diagram, .md-typeset .cleo-figure img { display: block; margin: .8rem auto; max-width: 100%; }
+[data-md-color-scheme="slate"] .md-typeset img.cleo-figure-light { background: #F7F3EA; border-radius: .5rem; padding: .4rem; }
+.md-typeset .cleo-caption { text-align: center; font-size: .78rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cleo-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+                            clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  .cleo-hero { padding: 1.6rem .8rem 1.4rem; }
+  .cleo-hero .cleo-tagline { font-size: 1.15rem; }
+  .cleo-hero .cleo-subtitle { font-size: .85rem; }
+  .cleo-cards { grid-template-columns: 1fr; }
+}
+.md-typeset .cleo-credit { text-align: center; font-size: .78rem; color: var(--md-default-fg-color--light); margin: -.8rem 0 1.4rem; }
+.md-typeset .cleo-credit a { color: inherit; text-decoration: underline; text-decoration-color: rgba(168, 111, 12, .45); }
+
+/* tables: headers never split mid-word; first column wide enough for module numbers and keys */
+.md-typeset table:not([class]) th { white-space: nowrap; word-break: keep-all; hyphens: none; }
+.md-typeset table:not([class]) td:first-child, .md-typeset table:not([class]) th:first-child { min-width: 6.5em; }
+.md-typeset table:not([class]) td { word-break: normal; overflow-wrap: break-word; hyphens: none; }
+
+/* inline code: a subtle chip, mono, clearly apart from the text (contrast >= 4.5:1 in both schemes) */
+.md-typeset code { border-radius: .3em; }
+.md-typeset :not(pre) > code { padding: .1em .38em; border: 1px solid rgba(168, 111, 12, .22);
+                               background: var(--cleo-inline-bg, #F4ECD9); color: var(--cleo-inline-fg, #6B4500); }
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code { --cleo-inline-bg: #2A2720; --cleo-inline-fg: #FFD67F;
+                                                              border-color: rgba(255, 173, 41, .25); }
+.md-typeset a > code { color: inherit; }
+
+/* code blocks in dark mode: a warm, high-contrast syntax theme on near-black */
+[data-md-color-scheme="slate"] {
+  --md-code-hl-color: rgba(255, 173, 41, .18);
+  --md-code-hl-number-color: #F2B66D;
+  --md-code-hl-special-color: #F28B82;
+  --md-code-hl-function-color: #8AB4F8;
+  --md-code-hl-constant-color: #C5A3FF;
+  --md-code-hl-keyword-color: #FFAD29;
+  --md-code-hl-string-color: #A8D08D;
+  --md-code-hl-name-color: #E9E4D8;
+  --md-code-hl-operator-color: #CFC9BC;
+  --md-code-hl-punctuation-color: #CFC9BC;
+  --md-code-hl-comment-color: #9A9488;
+  --md-code-hl-generic-color: #CFC9BC;
+  --md-code-hl-variable-color: #E9E4D8;
+}
+
+/* admonitions: readable body text in both schemes */
+.md-typeset .admonition, .md-typeset details { color: var(--md-default-fg-color); background: var(--md-default-bg-color); }
+[data-md-color-scheme="slate"] .md-typeset .admonition, [data-md-color-scheme="slate"] .md-typeset details {
+  background: #1C1C1F; }
+
+/* home: the featured preprint panel (above the cards) */
+.md-typeset .cleo-preprint { position: relative; margin: .4rem 0 1.4rem; padding: 1.1rem 1.4rem 1.2rem 1.6rem;
+  border-radius: .9rem; border: 1px solid rgba(168, 111, 12, .35);
+  background: linear-gradient(120deg, rgba(255, 173, 41, .14), rgba(247, 243, 234, .0) 60%), var(--md-default-bg-color); }
+.md-typeset .cleo-preprint::before { content: ""; position: absolute; left: 0; top: .8rem; bottom: .8rem; width: 4px;
+  border-radius: 4px; background: var(--cleo-yellow); }
+[data-md-color-scheme="slate"] .md-typeset .cleo-preprint {
+  background: linear-gradient(120deg, rgba(255, 173, 41, .16), rgba(28, 28, 31, 0) 60%), #1C1C1F; border-color: rgba(255, 173, 41, .3); }
+.md-typeset .cleo-eyebrow { margin: 0 0 .2rem; font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--md-accent-fg-color); }
+.md-typeset .cleo-preprint-title { margin: 0 0 .35rem; font-family: "Tenor Sans", "Inter", sans-serif; font-size: 1.2rem;
+  line-height: 1.35; color: var(--md-default-fg-color); }
+.md-typeset .cleo-preprint-authors { margin: 0 0 .7rem; font-size: .8rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cleo-preprint .md-button { margin: 0; }
+@media (max-width: 600px) { .md-typeset .cleo-preprint-title { font-size: 1.02rem; } }
+.md-typeset .cleo-credit { font-size: .9rem; }
+
+/* sidebar: every Manual chapter is a section header (number + title), its pages indented below it */
+.md-nav--primary .md-nav__item--section > .md-nav__link { font-weight: 700; color: var(--md-default-fg-color); }
+.md-nav--primary .md-nav__item--section .md-nav__item--section > .md-nav__link { font-size: .72rem; letter-spacing: .02em; margin-top: .9em; }
+.md-nav--primary .md-nav__item--section .md-nav__item--section > .md-nav > .md-nav__list { padding-left: .6rem;
+  border-left: 1px solid rgba(168, 111, 12, .25); margin-left: .1rem; }
+
+/* header: Download PDF (assets/javascripts/downloads.js) */
+.cleo-pdf { display: inline-flex; align-items: center; gap: .3rem; margin: 0 .6rem; padding: .25rem .7rem;
+  border: 1px solid rgba(168, 111, 12, .45); border-radius: 1rem; font-size: .7rem; font-weight: 600;
+  color: var(--md-primary-bg-color, #141416) !important; text-decoration: none; white-space: nowrap; align-self: center; }
+.cleo-pdf:hover { background: var(--cleo-yellow); border-color: var(--cleo-yellow); color: #141416 !important; }
+@media (max-width: 760px) { .cleo-pdf span { display: none; } .cleo-pdf { padding: .3rem; margin: 0 .3rem; } }

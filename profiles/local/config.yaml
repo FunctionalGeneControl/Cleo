@@ -1,0 +1,13 @@
+# Single-allocation mode: run inside ONE Slurm job (or a laptop/workstation).
+# e.g. inside sbatch with --cpus-per-task=16:
+#   snakemake --profile profiles/local --cores $SLURM_CPUS_PER_TASK
+software-deployment-method: conda
+conda-frontend: conda          # always conda, never mamba (mamba 2.x breaks Snakemake 8.20.5 env creation)
+cores: all
+keep-going: true
+rerun-incomplete: true
+rerun-triggers: mtime          # avoid reruns caused only by env/code edits
+printshellcmds: true
+latency-wait: 60
+resources:
+  - gpu=1                      # set to the GPUs in your allocation (0 = no GPU rules can run)

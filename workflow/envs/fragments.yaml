@@ -1,0 +1,23 @@
+# Metacell fragment files + bigWig tracks (rules mc_metacell_fragments, mc_metacell_bigwigs).
+# New env, small on purpose (no R, no scanpy): the two rules only stream text, so they need
+#   htslib  -> bgzip + tabix (write and index the metacell fragments; tabix -l / tabix <region> to read them back)
+#   gawk    -> the filter / barcode rewrite of the fragments stream (pinned so laptop and cluster run the same awk;
+#              the system awk differs: BSD awk on macOS, mawk or gawk on Linux)
+#   pybigwig -> writes the bigWig files (libBigWig, the writer deepTools uses). Chosen over UCSC bedGraphToBigWig:
+#              no per-metacell bedGraph temp files (one bigWig per metacell is written straight from numpy arrays,
+#              chromosome by chromosome), and the tests read the files back with the same library.
+#   numpy / pandas / pyyaml -> coverage arithmetic, tables, Cleo's error registry (cleo_errors.py).
+# Exact versions, conda-forge + bioconda only (no defaults). Solved with `conda env create --dry-run` for linux-64 and
+# osx-arm64 under strict AND flexible channel priority (conda 26.7.2); built and tested on osx-arm64.
+name: fragments
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12.12
+  - numpy=2.2.6
+  - pandas=2.3.3
+  - pyyaml=6.0.3
+  - pybigwig=0.3.26
+  - htslib=1.22.1
+  - gawk=5.3.1

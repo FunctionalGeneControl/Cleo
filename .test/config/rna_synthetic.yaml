@@ -1,0 +1,16 @@
+# Overlay for the RNA QC tests on SYNTHETIC data (use together with config.yaml; later --configfile wins, merged key by key):
+#   python .test/make_synthetic_rna_h5.py .test/data/rna_synthetic/S1_ctrl_filtered_feature_bc_matrix.h5
+#   printf 'chr1\t100\t200\tAAAC-1\t1\n' | gzip > .test/data/rna_synthetic/S1_ctrl_atac_fragments.tsv.gz
+#   echo placeholder > .test/data/rna_synthetic/S1_ctrl_atac_fragments.tsv.gz.tbi
+#   snakemake --configfile .test/config/config.yaml .test/config/rna_synthetic.yaml ... rna_qc1_all   (or rna_qc_all)
+# CellBender cannot run on a laptop, so ambient removal is switched off here and the synthetic file (which mimics a
+# CellBender filtered output, Peaks included) is read through the 'Cell Ranger filtered matrix' path instead.
+# One sample only (S1_ctrl), so the stage targets rna_qc1_all / rna_qc_all can run. The fragments file is a dummy: it
+# only has to pass the input check, which conversion now waits for; ATAC is not run here.
+metadata: ".test/config/metadata_rna_synthetic.csv"
+inputs:
+  raw:
+    matrix_h5_dir: ".test/data/rna_synthetic"
+    fragments_dir: ".test/data/rna_synthetic"
+preprocessing:
+  ambient_rna_removal: false

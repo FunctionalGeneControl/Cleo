@@ -1,0 +1,5 @@
+Sample_ID,Condition,Donor,Batch,Timepoint,Expected_Cells
+donorA_ctrl,Control,A,1,0,8000
+donorB_ctrl,Control,B,1,0,7500
+donorA_stim,Stimulated,A,2,16,NA
+donorB_stim,Stimulated,B,2,16,6800

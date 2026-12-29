@@ -1,0 +1,33 @@
+# Slurm executor mode: Snakemake submits one Slurm job per rule.
+# Requires: pip install snakemake-executor-plugin-slurm
+#   snakemake --profile profiles/slurm
+executor: slurm
+jobs: 100
+software-deployment-method: conda
+conda-frontend: conda          # always conda, never mamba (mamba 2.x breaks Snakemake 8.20.5 env creation)
+keep-going: true
+rerun-incomplete: true
+rerun-triggers: mtime
+latency-wait: 120
+default-resources:
+  slurm_partition: "cpu"       # TODO(DECISION): your cluster's default partition
+  runtime: 240                 # minutes
+  mem_mb: 16000
+  cpus_per_task: 1
+set-resources:
+  prep_remove_ambient_rna: {slurm_partition: "gpu", slurm_extra: "'--gres=gpu:1'", runtime: 600}
+  # SOLO (old scRNA.smk:153-158): 1 GPU, 32 GB, 120 min, CPUs = the rule's threads (rna_doublets.threads,
+  # default 8; set explicitly because default-resources cpus_per_task: 1 above would otherwise apply). Memory doubles
+  # on the automatic retry (the rule has retries: 1): attempt 1 = 32000 MB, attempt 2 = 64000 MB.
+  prep_remove_rna_doublets:
+    slurm_partition: "gpu"
+    slurm_extra: "'--gres=gpu:1'"
+    mem_mb: "32000 * 2 ** (attempt - 1)"
+    cpus_per_task: "threads"
+    runtime: 120
+  # SEACells: CPU only, no GPU; 8 CPUs (the rule's threads), 64 GB and 600 min come from the rule.
+  mc_assign_metacells: {cpus_per_task: "threads"}
+  # Fusion: CPUs = the rule's threads (cleo.fusion.threads, default 10: the CV folds in parallel); time 48 h
+  # and 8 GB come from the rule (05_cleo.smk). Laptop estimate single-threaded: ~3 h (3 samples) to ~18 h (8 samples) per
+  # fusion job (UNVERIFIED); measure one group of your data, then lower the runtime.
+  cleo_fit_fusion: {cpus_per_task: "threads"}

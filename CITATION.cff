@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: "If you use Cleo, please cite it as below."
+title: "Cleo"
+abstract: "Reconstruction of enhancer-based gene regulatory networks from multi-sample single-cell multiomics data augmented by prior knowledge."
+authors:
+  - family-names: Acharya
+    given-names: Shvetangi
+    affiliation: "MRC Laboratory of Medical Sciences; Imperial College London"
+    orcid: "https://orcid.org/0009-0000-4215-0929"
+  - family-names: Masaki
+    given-names: Nobuaki
+    affiliation: "MRC Laboratory of Medical Sciences; Imperial College London"
+  - family-names: Koturan
+    given-names: Surya
+    affiliation: "MRC Laboratory of Medical Sciences; Imperial College London"
+  - family-names: Skene
+    given-names: Nathan
+    affiliation: "UK Dementia Research Institute; Imperial College London"
+  - family-names: Malysheva
+    given-names: Valeriya
+    affiliation: "MRC Laboratory of Medical Sciences; Imperial College London"
+  - family-names: Spivakov
+    given-names: Mikhail
+    affiliation: "MRC Laboratory of Medical Sciences; Imperial College London"
+# TODO(DECISION): co-author ORCIDs (orcid: https://orcid.org/...) and preferred-citation (paper).
+# TODO(release): software DOI (Zenodo GitHub release of v0.1.0): add it here as doi: "10.5281/zenodo.<id>".
+version: "0.1.0"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/FunctionalGeneControl/Cleo"
+references:
+  - type: data
+    title: "Cleo resources v0.1.0: reference files of the Cleo pipeline"
+    authors:
+      - family-names: Acharya
+        given-names: Shvetangi
+      - family-names: Masaki
+        given-names: Nobuaki
+      - family-names: Koturan
+        given-names: Surya
+      - family-names: Skene
+        given-names: Nathan
+      - family-names: Malysheva
+        given-names: Valeriya
+      - family-names: Spivakov
+        given-names: Mikhail
+    doi: "10.5281/zenodo.25751620"
+    url: "https://doi.org/10.5281/zenodo.25751620"
+    version: "0.1.0"
+  - type: data
+    title: "Cleo demo data: feature matrices, feature tables and priors of the monocyte and pancreatic islet (T2D) analyses"
+    authors:
+      - family-names: Acharya
+        given-names: Shvetangi
+      - family-names: Masaki
+        given-names: Nobuaki
+      - family-names: Koturan
+        given-names: Surya
+      - family-names: Skene
+        given-names: Nathan
+      - family-names: Malysheva
+        given-names: Valeriya
+      - family-names: Spivakov
+        given-names: Mikhail
+    doi: "10.5281/zenodo.25754011"
+    url: "https://doi.org/10.5281/zenodo.25754011"
+    license: CC-BY-4.0

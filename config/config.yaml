@@ -1,0 +1,411 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#                                   C   L   E   O
+#                              Cleo — run configuration
+# ══════════════════════════════════════════════════════════════════════════════
+#  The file you edit to run Cleo. Every key is checked against
+#  workflow/schemas/config.schema.yaml before anything runs; a typo or a missing
+#  key stops the run with a CLEO-Exxx error that says what to fix.
+#  Relative paths are relative to the folder you launch snakemake from.
+#  Every key is described in docs/CONFIG.md.
+# ══════════════════════════════════════════════════════════════════════════════
+# yaml-language-server: $schema=../workflow/schemas/config.schema.yaml
+
+run_name: "my_cleo_run"                   # short name of the analysis (letters, digits, . _ -)
+output_dir: "output"                      # results/, logs/ and benchmarks/ are written here
+metadata: "config/metadata.csv"           # sample sheet, one row per sample (see config/metadata.example.csv)
+demo_data: null                           # demo / paper configs only (config/demo/): {dataset: monocytes | t2d}
+organism: hg38                            # genome build; v0.1.0 supports hg38 only
+seed: 42                                  # the one random seed of every script (GPU steps are not bit-for-bit reproducible)
+
+# ── WHERE TO START ───────────────────────────────────────────────────────────
+# raw           : Cell Ranger ARC outputs per sample (.h5 matrices + atac_fragments.tsv.gz/.tbi): the full pipeline
+# h5mu_qc       : ONE multi-sample MuData of QC'd cells (inputs.h5mu_qc): Cleo makes the embedding + metacells
+# matrices      : ready feature matrices + feature table + prior edges (inputs.matrices): starts at module 05 (the demo data)
+# Recreate our paper figures: download the demo data and use config/demo/ (docs/tutorials/recreate_paper_figures.md)
+entry_point: raw
+
+inputs:
+  raw:
+    matrix_h5_dir: "data/rna"             # folder with {Sample_ID}_raw_feature_bc_matrix.h5 and _filtered_feature_bc_matrix.h5
+    fragments_dir: "data/atac"            # folder with {Sample_ID}_atac_fragments.tsv.gz (+ .tbi)
+  matrices: null                          # entry_point matrices only. Example (the demo data, config/demo/):
+                                          #   matrices:
+                                          #     dir: demo_data/monocytes/matrices   # {Sample_ID}.feature_matrix.parquet
+                                          #     values: zscored                     # zscored (a Cleo run's own matrices) | log1p (Cleo scales them)
+                                          #     features: demo_data/monocytes/selected_features.tsv
+                                          #     prior_edges: demo_data/monocytes/prior_edges.tsv   # null = no prior (arms: [identity])
+  h5mu_qc: null                           # entry_point h5mu_qc only. Example:
+                                          #   h5mu_qc:
+                                          #     file: /path/to/object.h5mu
+                                          #     sample_column: batch              # obs column naming each cell's sample
+                                          #     sample_map: {S1: donor1, S2: donor2}   # value -> metadata Sample_ID (null = values are the IDs)
+                                          #     rna_layer: counts                 # layer with raw RNA counts
+                                          #     atac_layer: counts                # layer with raw per-cell peak counts
+                                          #     atac_features: precounted_peaks   # the only option: the peak counts ARE the ATAC input
+
+# ── 01 PREPROCESSING (entry_point: raw) ──────────────────────────────────────
+preprocessing:
+  ambient_rna_removal: true               # true = CellBender on the raw matrix | false = use Cell Ranger's filtered matrix
+  cellbender: {epochs: 150, fpr: 0.01, exclude_feature_types: [Peaks]}   # CellBender settings; Peaks = the ATAC counts in the ARC .h5 (RNA-only model)
+  celltype_selection:                     # optional manual selection of Leiden clusters before metacelling
+    enabled: false                        # true = the first run stops after a cluster PDF + a template; fill it, set clusters_file, rerun
+    clusters_file: null                   # CSV Sample_ID,Select_Clusters,Clusters_Fingerprint (copy the template; see celltypes.example.csv)
+    marker_genes: []                      # genes painted on the cluster UMAPs, e.g. [INS, GCG]; missing genes give warning W209
+  rna_qc:
+    min_genes: 100                        # cells with fewer detected genes are removed
+    min_cells: 3                          # genes detected in fewer cells are removed
+    max_genes: 4000                       # cells with more detected genes are removed
+    mito:                                 # mitochondrial % filter (RNA QC part 1)
+      mode: auto                          # auto = per sample, keep pct <= median + n_mads x MAD | manual = keep pct < manual_max_percent
+      n_mads: 3                           # auto: MADs above the median (MAD scaled x1.4826) | manual: reported only
+      manual_max_percent: 30              # manual mode only
+    ribosomal_genes_file: builtin         # RNA QC part 2: builtin = KEGG_RIBOSOME + RPS14 (89 genes, exact names) | a file path
+  rna_embedding:                          # rule prep_embed_rna: HVGs -> PCA -> elbow -> neighbours -> UMAP -> Leiden
+    n_hvg: 2000                           # highly variable genes for the PCA
+    hvg_flavor: seurat                    # scanpy HVG flavour, on the log1p data
+    n_pcs_computed: 50                    # PCs computed before the elbow
+    n_pcs: auto                           # auto = per-sample kneedle elbow, clamped to [n_pcs_min, n_pcs_max] | a whole number
+    n_pcs_min: 10                         # lower clamp; the PCs are used for the neighbour graph AND the SEACells kernel
+    n_pcs_max: 50                         # upper clamp
+    kneedle_sensitivity: 1.0              # kneed S parameter
+    n_neighbors: 10                       # single-cell kNN graph for UMAP / Leiden
+    leiden_resolution: 1.0                # single-cell Leiden clusters; higher = more, smaller clusters
+  rna_doublets:                           # SOLO (scvi-tools), rule prep_remove_rna_doublets
+    require_gpu: true                     # true = stop (CLEO-E804) without a CUDA GPU | false = GPU if visible, else CPU (slow)
+    threads: 8                            # CPU threads for SOLO
+    save_models: true                     # keep the trained scVI + SOLO models
+  atac_qc:                                # ArchR createArrowFiles, rule prep_build_atac_arrow
+    min_tss_enrichment: 4                 # minimum TSS enrichment per cell
+    min_fragments: 1000                   # minimum fragments per cell
+    max_fragments: 100000                 # maximum fragments per cell (ArchR maxFrags)
+  atac_doublets:                          # ArchR addDoubletScores + filterDoublets (ArchR defaults)
+    k: 10                                 # neighbours for the doublet score
+    knn_method: UMAP                      # UMAP | LSI
+    lsi_method: 1                         # ArchR LSI method
+    filter_ratio: 1                       # removes up to filter_ratio x n^2 / 100,000 cells per sample
+    cut_enrich: 1                         # only cells with DoubletEnrichment >= this can be removed
+                                          # If ArchR declines to score a sample (UMAP projection r < 0.9): warning W223, SOLO-only doublets there.
+
+archr:
+  threads: 4                              # threads of the ArchR steps (prep_build_atac_arrow, mc_call_peaks)
+
+peaks:
+  source: call                            # call = call peaks from your data | user = your own BED (user_bed)
+  user_bed: null                          # source user: BED, 0-based, hg38 UCSC names (chr1, ...)
+  user_bed_remove_blacklisted: false      # source user only: false = use the BED as given (blacklist overlap reported) | true = remove them
+                                          #   (called peaks always lose every peak overlapping the ArchR hg38 blacklist by >= 1 bp)
+  count_ceiling: 4                        # ArchR addPeakMatrix ceiling: max insertions per cell per peak
+  calling:                                # ArchR addGroupCoverages + addReproduciblePeakSet (MACS2), rule mc_call_peaks
+    extend_summits: 250                   # summit +/- 250 bp -> 501 bp fixed-width peaks
+    reproducibility: "2"                  # a peak must be found in >= 2 pseudo-replicates of its group
+    q_cutoff: 0.1                         # MACS2 q-value cut-off
+    peaks_per_cell: 500                   # cap on peaks per group = peaks_per_cell x cells in the group
+    max_peaks: 150000                     # cap on peaks per group
+    min_cells: 25                         # groups (sample x metacell cluster) with fewer cells give no peaks (W321)
+    coverage_min_cells: 40                # addGroupCoverages minCells
+    coverage_max_cells: 500               # addGroupCoverages maxCells
+    min_replicates: 2                     # addGroupCoverages minReplicates
+    max_replicates: 5                     # addGroupCoverages maxReplicates
+    sample_ratio: 0.8                     # addGroupCoverages sampleRatio
+
+# ── 02 METACELLS ─────────────────────────────────────────────────────────────
+metacells:
+  requested_metacells: 150                # SEACells metacells per sample
+  n_waypoint_eigs: 10                     # SEACells waypoint eigenvectors
+  kernel_n_neighbors: 15                  # SEACells kernel neighbours
+  convergence_epsilon: 1.0e-5             # converged when the RSS change < epsilon x start RSS
+  min_iter: 10                            # minimum SEACells iterations
+  max_iter: 100                           # not converged by then = stop (CLEO-E302)
+  extra_steps: 5                          # extra update steps after convergence
+  embedding:                              # metacell PCA / UMAP / Leiden -> seacells_leiden (the peak-calling groups)
+    n_pcs: 40                             # PCs (all genes; no elbow at metacell level)
+    n_neighbors: 10                       # metacell kNN graph
+    leiden_resolution: 1.0                # metacell Leiden resolution
+  rna_cells: all                          # which cells the RNA metacells use: all (every good RNA cell) | drop_atac_doublets | paired_only
+  atac:                                   # minimum ATAC coverage per metacell
+    min_atac_cells: 3                     # drop metacells whose ATAC profile has < 3 cells; null = report only
+    min_atac_fraction: null               # null = report only; e.g. 0.5 = drop metacells where < half the members have ATAC
+
+# Metacell fragment files + bigWig tracks: own stage target (snakemake metacell_fragments_all), not in `all`.
+metacell_fragments:
+  chrom_names: input                      # input = as in the Cell Ranger file | ucsc = rename to chr1..chrY, chrM
+  bigwig: true                            # one bigWig per kept metacell (chr1-22, X, Y)
+  bigwig_coverage: insertions             # insertions = Tn5 cut sites, 2 per fragment | fragments
+  bigwig_normalisation: cpm               # cpm = x 1e6 / the metacell's insertions (or fragments) | none
+  bigwig_bin_bp: 1                        # 1 = per-base values; e.g. 20 = one value per 20 bp (smaller files)
+
+# ── 03 FEATURES + 05 feature selection ──────────────────────────────────────
+features:
+  n_hvg: 1000                             # number of variable genes, ranked across samples (+ force_include)
+  hvp_top_percent: 10                     # % of the peaks detected in EVERY sample kept before the ENCODE enhancer-like (pELS/dELS) filter
+  rank_method: min                        # combine per-sample percentiles by min (variable in every sample) | mean
+  min_detected_fraction: 0.10             # a gene/peak must be detected (count > 0) in >= this fraction of a sample's metacells
+  window_bp: 250000                       # module 05: enhancer midpoint within this of a target gene's TSS
+  n_targets: 100                          # module 05: at most this many non-TF target genes (TFs are always features)
+  min_enhancer_score: 0                   # module 05: lowest combined score of a candidate enhancer; 0 = every variable ELS peak
+  max_features: 250                       # module 05 budget: TFs + target genes + enhancers
+  min_tss_dist_bp: 2000                   # module 05: distal = enhancer midpoint > this from ANY knownGene TSS; 0 = off
+  tf_target_mode: all_first               # TFs as target genes: all_first | ranked | none
+  exclude_targets: []                     # genes never used as targets
+  force_include: []                       # genes always kept (modules 03 and 05); each must be detected in every sample (else CLEO-E403)
+  identity_tfs:                           # optional extra TFs: Lambert TF + JASPAR CORE motif + top expressed in every sample
+    enabled: false                        # off by default
+    mean_expression_top_fraction: 0.10    # top fraction of MEAN expression, in every sample
+
+# ── 04 PRIOR ─────────────────────────────────────────────────────────────────
+prior:
+  source: zenodo                          # zenodo = the prebuilt general prior of tissue_preset (resources/manifest.yaml) | user
+  tissue_preset: null                     # REQUIRED with source zenodo: monocyte | islet (downloaded) | skin (your licensed copy);
+                                          #   other tissues: source user (docs: Build your own prior). Not set: CLEO-E416
+  user_parquet: null                      # source user: parquet with node_1, node_2, method (region chr-start-end -> gene/TF)
+  extra_tfs: []                           # TFs added to the Lambert x JASPAR CORE rule (each must be a Lambert TF and a variable gene, else W402)
+  drop_methods: []                        # general-prior layers to leave out, e.g. [Genehancer] (check the GeneHancer licence for your use)
+  tss_layer:
+    enabled: true                         # build the TSS±25kb layer in the pipeline (rule prior_tss_links, RefSeq 2022-10-28)
+  motifs:                                 # JASPAR 2024 scan of the variable ELS peaks
+    p_cutoff: 1.0e-05                     # motifmatchr p-value cut-off (write it as a float)
+    centre_window_bp: 150                 # hit centre within +/- this of the peak centre (0 = off)
+    max_peak_fraction: 0.10               # promiscuity cap: motifs on more than this fraction of peaks keep their best ones (0 = off)
+    cap_ties: summit_then_accessibility   # ties at the cap: summit distance, then accessibility, then random (seed) | random | keep_all | legacy_order
+    unvalidated: {use: true, species: ["Homo sapiens", "Mus musculus"], keep_dimers: false, only_genes_without_core: true}   # JASPAR UNVALIDATED PWMs
+  seed_sensitivity:                       # OPT-IN side target `snakemake prior_seed_sensitivity_all` (never part of `all`)
+    enabled: true                         #   true = the side target may be run; it re-runs the motif scan per extra seed into
+    seeds: [1, 2, 3]                      #   results/04_prior/seed_sensitivity/ and compares; it never writes a main output
+
+# ── 05 CLEO ──────────────────────────────────────────────────────────────────
+cleo:
+  group_by:                               # samples of a group are fused into one network. Named levels: level -> metadata columns;
+    condition: [Condition]                #   groups = unique value combinations; a group with the same samples as an earlier one is reused;
+    replicate: [Condition, Timepoint]     #   comparisons are made within a level only. One-level form: group_by: Condition
+  consensus_min_samples: all              # consensus network: an edge called with the SAME sign in >= k samples: all | majority | a whole number k
+  k_fold: 10                              # cross-validation folds (ridge lambda, calibration, fusion)
+  calibration:                            # prior strength a, per group
+    a_grid: [0, 0.0025, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.05, 0.1, 0.15, 0.2, 0.3]   # candidate values of a
+    lfdr_cut: 0.5                         # lowest P(non-null): the safety cut in safety_mode lfdr; global_fdr calling candidates
+    safety_margin: 0.9                    # the prior alone must stay below margin x the edge cut
+    choice_rule: best                     # the best-predicting SAFE value of a
+    safety_mode: perm                     # edge cut of the safety rule: perm = the calling rule (no-prior permutation null) | lfdr
+    safety_n_perm: null                   # tests only: null = calling.n_perm
+  ridge:
+    lambda_grid: {min: 0.001, max: 1.0e+10, n: 100}   # ridge penalty grid (log-spaced), chosen by CV
+  fusion:
+    lambda_range: {min: 0.01, max: 1.0e+4}            # fusion penalty search range, chosen by CV
+    maxit: 1000                           # maximum iterations of the fused ridge fit
+    threads: 10                           # CV folds fitted in parallel (identical results)
+  network:
+    p_cuts: [0.5, 0.9]                    # P(non-null) cuts, used by calling.mode local_p only
+  calling:                                # which pairs are IN each network (a separate step, nothing refitted)
+    mode: perm_noprior                    # perm_noprior = permutation FDR vs the no-prior null | global_fdr (fdrtool) | local_p (P > p_cuts)
+    network_fdr: 0.15                     # FDR per network, over all pairs
+    n_perm: 500                           # perm_noprior: shuffles of the no-prior null per network
+    block_null:                           # perm_noprior: an extra direct-regulatory call against the BLOCK null (enhancers shuffled together)
+      enabled: true                       #   tables block_edges.tsv.gz / block_null.tsv for every network
+      n_perm: 500                         #   shuffles of the block null
+      downstream: false                   #   true = also a call of its own (block<network_fdr>) with comparisons, module 12 and PageRank
+    max_paths: 100000                     # perm_noprior: cap of the TF -> enhancer -> TF/gene paths table per network (W513 when hit)
+    seed_key_root: "05_cleo"              # advanced: root of the permutation-null seed keys; keep 05_cleo
+    pagerank_damping: 0.85                # PageRank on every called network (undirected, weights |pcor|)
+  comparisons:                            # between-group comparisons within a level, on the called networks
+    pairs: rule                           # rule = the Timepoint-0 reference vs every group + pairs sharing Condition OR Timepoint | all
+    k_vs_rest:                            # edges called (same sign) in exactly a subset of groups and in none of the rest
+      condition: true                     #   per level: true / false
+      replicate: true
+  arms:                                   # the 2 x 2 design per group
+    priors: [real, identity]              # prior arms: real = your prior | identity = data-only (target I, a = 0) | daie
+    single_sample: true                   # also a single-sample ridge network for EVERY sample, next to the fused ones
+
+# ── 12 NETWORK SUMMARY ───────────────────────────────────────────────────────
+# Tables on the CALLED networks: TF labels, expression / accessibility of the network features, value of the prior
+# (real vs data-only), value of fusion (fused vs single-sample, per donor), network modules. Columns:
+# results/12_network_summary/README_columns.tsv. See docs/OUTPUTS.md.
+network_summary:
+  enabled: true                           # part of `all` when true
+  tf_annotation: true                     # join the TF annotation resource (Lambert 2018 + UniProt)
+  prior_effect_sample:                    # paired bootstrap per sample: real vs identity single-sample fit on the same resamples
+    enabled: true
+    n_boot: 2000                          # resamples per sample; > 10 % failed fits -> CLEO-E559
+  communities:                            # network modules (Leiden, weights |pcor|, per connected piece)
+    enabled: true
+    resolution: 1.0                       # Leiden resolution
+    min_module_size: 6                    # smaller pieces get no module; smaller communities merge into their best-linked one
+    stability: {n_seeds: 50, resolutions: [0.8, 1.0, 1.2]}   # stability re-runs: seeds seed+1..seed+n_seeds x resolutions
+    name_min_stability: 0.7               # module name = top-PageRank TF / gene with node_stability >= this
+
+# ── 13 FIGURES (summary figures of the run; ON by default) ───────────────────
+# Figures only, from the saved module 05 tables under figures.summary.network_root (nothing refitted). Stage target
+# summary_figures_all; part of `all` when figures.enabled. Every key: docs/FIGURES.md.
+figures:
+  enabled: true                           # module 13 on / off (the one switch)
+  summary:
+    network_root: null                    # folder with group/<group>/<arm>/ and global/; null = results/05_cleo
+    call: null                            # the called-network folder (called/<call>/); null = this run's call (perm0.15 by default)
+    arms: {with: real, without: identity} # prior arm ('with prior') and data-only arm ('without prior')
+    groups: []                            # PLOTTING ORDER + look, one entry per group folder; empty = every group, metadata
+                                          # order, label = id. Entry: {id: <group folder>, label: <shown name>,
+                                          #   colour: "#hex" (marks), text_colour: "#hex" (text; default = colour),
+                                          #   samples: [..] (optional: sample order; must equal the run's samples),
+                                          #   tag: <short name for TSV column names> (optional; default = label without non-alphanumerics),
+                                          #   shade_range: [lo, hi] (optional: per-sample shades of colour, -1..1)}
+    sample_labels: {}                     # sample id -> shown label (e.g. donorA_ctrl: A ctrl); wins over the pattern
+    sample_label_pattern: null            # regex with ONE capture group applied to sample ids (e.g. "^[^_]+_([^_]+)_")
+    sample_colours: {}                    # sample id -> "#hex"; empty = samples take shades of their group colour
+    style:
+      font: Arial                         # Arial or Helvetica; if not installed: CLEO-W594 and a fallback font
+      font_size: 16                       # titles, labels, legends (pt at native size)
+      tick_size: 14                       # tick labels, in-panel notes
+      formats: [pdf, svg, png]
+      dpi: 300                            # png
+    tuning:                               # sfig_tuning_alpha / _lambda_ridge / _lambda_fusion
+      enabled: true
+      sample_word: sample                 # word used in labels: sample | donor
+      alpha_zoom_max: 0.03                # panels c/d of the alpha figure: alpha <= this
+      lambda_ridge_xlim: [1, 1000]        # x range of the lambda_R curves (every lambda_min must be inside: E595)
+      lambda_fusion_xlim: [1, 2000]       # x range of the lambda_F values tried (every value must be inside: E595)
+      lambda_fusion_zoom: 0.2             # zoom row: +- this fraction around the chosen lambda_F
+      plot_one_sample_groups: false       # 1-sample groups (no fusion) are written to TSV, not plotted
+    prior_with_without:                   # sfig_prior_with_without
+      enabled: true
+      top_axis: count                     # count (n, right axis = % of the prior) | pct (% of the prior, labels = n)
+      group_order: null                   # null = groups order; e.g. put a 1-sample reference group first
+      width_mm: null                      # null = from the number of networks (bar labels must not overlap: E595)
+      pct_tick_step: 5                    # right-axis tick step (%)
+      bar_label_size: 12
+    modules:                              # default: the module 12 communities of one group; or a table of your own
+      table: ""                           # TSV node <TAB> module (node = feature name as in selected_features.tsv;
+                                          #   module 'unassigned' or a node missing from the table = no module)
+      names: ""                           # optional TSV module <TAB> name [<TAB> colour <TAB> text_colour]; row order =
+                                          #   module order in the figures; labels "S1: Core"
+      colours: {}                         # optional module -> "#hex" (overrides the names file)
+      label_wrap: 24                      # wrap module names after this many characters
+    venn:                                 # sfig_venn
+      enabled: true
+      title: "Fused eGRNs"
+      fused:
+        enabled: true                     # Venn of the fused AVERAGE networks of 2 or 3 groups
+        groups: []                        # group ids; [] = every group with > 1 sample (must then be 2 or 3)
+      singles_vs_fused:
+        groups: []                        # groups (2 or 3 samples each) drawn as their single-sample networks + fused
+                                          #   average (3 or 4 sets); [] = not drawn
+        colours: {}                       # optional group -> list of colours (one per sample, then the fused average);
+                                          #   default = sample_colours / the group colour
+    module_edges:                         # sfig_module_edges (+ sfig_module_pair_edges): needs modules.table
+      enabled: true
+      groups: []                          # group ids (fused averages); [] = every group with > 1 sample (>= 2 needed)
+      sign_differs_rows: if_any           # if_any: a 'sign_differs' row for the Shared bars only when a shared edge
+                                          #   changes sign; always: always write that row (0 when none)
+      title: "Shared and group-specific links of each module's members"
+      subtitle: ""                        # optional second title line
+      category_colours: {}                # optional category -> [dark, light] ("Shared", "<label> only"); default:
+                                          #   Shared black/grey, a group's bars its colour + a 35 % tint
+    module_pair_edges:                    # sfig_module_pair_edges: 3+ groups of module_edges.groups; partial patterns drawn
+      enabled: true
+      category_colours: {}                # optional category -> [dark, light, outline] ("Any two", "A + B", ...)
+    table_s1:                             # sfig_table_s1
+      enabled: true
+      group_order: null                   # null = groups order (e.g. put a 1-sample reference group first)
+      condition_labels: {}                # group id -> text of the Condition column / banner (default: the group label)
+      font_size: 8                        # the table is drawn at A4 width; 8 pt at native size (as the approved table)
+    pagerank_movers:
+      enabled: true                      # drawn when figures.enabled
+      name: pagerank_movers              # output folder / file stem (13_figures/summary/pagerank_movers/<name>/)
+      network: average                   # called network whose pagerank.tsv is ranked (average | consensus | ...)
+      groups: []                         # groups compared for movers (2+; every pair); default: every multi-sample group
+      show_groups: []                    # groups drawn (subset of groups, in order); default = groups
+      style: slope                       # slope (2+ columns, log rank) | scatter (exactly 2 groups, sqrt rank, band drawn)
+      highlight: []                      # nodes coloured instead of all movers (e.g. a selected subset); others grey
+      middle_labels: []                  # slope, 3+ columns: nodes also labelled on the segments next to the middle column
+      size: full                         # full (11 x 13.5 in, 16-22 pt) | quarter_a4 (105 x 148 mm page, 7-8.5 pt; slope)
+      node_labels: ""                    # optional TSV node <TAB> label (e.g. variant loci); default: name / "enhancer (chrN)"
+      title: null                        # figure title (default: generated)
+      note: ""                           # short run note added to the subtitle, e.g. "fused average networks"
+      noise:
+        k: 41                            # nearest-mean-rank nodes for the local robust SD (1.4826 x MAD)
+        band: 2                          # mover = |rank difference| > band x local SD
+        span: 0.5                        # loess span of the SD smoothing
+        sd_eval: at_nodes                # at_nodes (default) | rank_grid (SD on a rank grid 1..n + interpolation)
+        neighbour_order: node            # tie order of the k-NN: node (default) | mean_rank
+      scatter:
+        label_hubs_top: 5                # scatter: label hubs inside the band ranked <= this in either group
+        label_enhancers_top: 100         # scatter: label enhancers ranked <= this in both groups
+    network_wheels:
+      enabled: true                      # drawn when a module table is set or made from module 12
+      name: network_wheels               # output folder / file stem (13_figures/summary/network_wheels/<name>/)
+      groups: []                         # wheels drawn, in panel order (default: every group); a 1-sample group draws
+                                         # its ridge-only network ridge_<sample>
+      network: average                   # called network of a multi-sample group (average | consensus)
+      shared: true                       # + the shared network (pairs called in every drawn network, same sign)
+      variant_seeds: false               # mark selected_features set_role == variant_seed as V1.. (column not written by v0.1.0 core)
+      panel_inches: 16                   # width of one wheel panel
+      fill_alpha: {}                     # optional module -> tint alpha (default 0.20)
+      unassigned: unassigned             # module name in modules.table for nodes outside every module (drawn apart)
+    link_strength:                        # sfig_link_strength: planned only when pairs is non-empty
+      enabled: true
+      pairs: []                           # node pairs to show, e.g. [{node_1: NFKB1, node_2: WWC1}]; node names exactly as
+                                          #   in selected_features.tsv; optional label_1 / label_2 (shown names, e.g. a
+                                          #   variant tag for an enhancer peak) and name (output file prefix; default
+                                          #   <label_1>_<label_2>). node_1 = x of the raw co-variation tables.
+      groups: []                          # group ids in plotting order; [] = every group with > 1 sample
+      unit_word: sample                   # word in the title / legend / caption: sample | donor
+      ylim: null                          # [lo, hi] shared by every pair (e.g. to compare panels); null = from the data
+      ytick_step: null                    # y tick step (e.g. 0.01); null = automatic
+      width_mm: 110                       # designed at final print size (approved panel: 110 x 90 mm)
+      height_mm: 90
+      legend_loc: lower right             # in-panel legend; moved to the next free corner (outside if none) when it
+                                          #   would cover a dot or tick
+      font_pt: {tick: 9, group: 10, ytitle: 10, title: 11, k: 9, legend: 8}   # pt at print size (approved panel)
+    ego:
+      enabled: true                      # drawn when nodes is non-empty
+      network: average                   # called network of a multi-sample group (a 1-sample group: its ridge network)
+      groups: []                         # panels, in order (default: every group of figures.summary.groups)
+      node_labels: ""                    # optional TSV node <TAB> label [<TAB> marker]: labels / markers of ring nodes
+                                         # (marker: circle | diamond | square | triangle), e.g. variant enhancers as V#
+      panel_inches: 11                   # width of one panel (height 14.5 in)
+      arc_label_radius: 1.85             # module arc labels (pushed outward up to 2.10 if they touch a node label)
+      nodes: []                          # one figure per entry, e.g.
+                                         # - {node: GENE1}                          (gene / TF / enhancer, as selected_features)
+                                         # - {node: chr1_100_600, name: ego_V1, label: V1, key: "V1 = rs123 (GENE locus)",
+                                         #    marker: diamond, title: "...", note_partner: GENE2}
+                                         # name = file stem (default ego_<node>); label = short text inside the centre
+                                         # marker; key = legend entry; note_partner = a partner whose pair (pcor, q,
+                                         # called) is noted per group from pairs_q.tsv.gz
+    feature_panel:                        # sfig_feature_panel: planned only when features is non-empty
+      enabled: true
+      features: []                        # one panel per entry: {feature: <peak chr_start_end or gene symbol>,
+                                          #   assay: atac | rna (default: atac for a peak name, else rna),
+                                          #   name: <file stem> (default: the feature), title: <panel title>}
+      groups: []                          # groups shown, in order; [] = every group
+      atac_h5ad: null                     # module 02 metacell ATAC files, pattern with {sample};
+                                          #   null = results/02_metacells/sample/{sample}/{sample}.metacell_atac.h5ad
+      rna_h5ad: null                      # module 02 metacell RNA files, pattern with {sample};
+                                          #   null = results/02_metacells/sample/{sample}/{sample}.metacell_rna.h5ad
+      size_mm: [110, 90]                  # final print size of one panel
+      font_sizes: {tick: 9, label: 10, title: 11}
+      dot_alpha: {}                       # optional group id -> alpha of the metacell dots (default 0.35)
+      seed: 42                            # jitter of the metacell dots
+
+# ── 10 REPORTS ───────────────────────────────────────────────────────────────
+reports:                                  # HTML reports (docs/REPORTS.md): results/10_reports/index.html + one per group / sample
+  enabled: true                           # true = the default target builds them last; read-only (no new numbers)
+  results_root: null                      # null = this run's results/ | a FINISHED run's results/ folder to report on
+                                          #   (only the report jobs are planned: snakemake reports_all ...)
+  top_pagerank: 10                        # nodes per network in the PageRank tables
+  max_embed_mb: 2                         # figure PNGs up to this size are embedded; larger ones are linked
+  sample_labels: {}                       # sample ID -> display name on every page (figures.summary.sample_labels win)
+                                          # the run summary page is its own target: `snakemake run_summary_all`
+
+# Run summary (target run_summary_all -> results/10_reports/run_summary/run_summary.html): thresholds of its flags.
+# A flag is a prompt to look, not a verdict (missing keys get these defaults).
+run_summary:
+  flags:
+    small_sample_cells: 1000              # fewer cells going into SEACells
+    min_median_cells_per_metacell: 10     # median RNA cells per metacell below this
+    max_found_to_expected: 1.3            # CellBender found cells / Expected_Cells above this
+    max_solo_doublet_percent: 30          # SOLO doublets, % of the QC part 1 cells
+    min_atac_pass_percent: 50             # % of the barcodes in the fragments file that pass ATAC QC
+    max_metacells_dropped_percent: 10     # % of metacells dropped for too little ATAC
+    min_peak_detection_percent: 25        # % of the peak set detected (module 03 detection rule)
+    min_median_frip: 0.2                  # median FRiP (ArchR)
+
+resources:
+  cache_dir: "resources/cache"            # where the external resource files live (see docs/INSTALL.md)
+  base_url: null                          # null = the Zenodo record of resources/manifest.yaml | a mirror URL or file:///folder

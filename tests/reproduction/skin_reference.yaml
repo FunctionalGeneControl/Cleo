@@ -1,0 +1,28 @@
+# Reproduction record: the pipeline on the keratinocyte data (KerS1, KerS2;
+# group = Healthy) must reproduce these values from the reference Skin analysis.
+dataset: keratinocytes (KerS1, KerS2)
+expected:
+  n_selected_features: 245          # 71 TF, 43 HVG, 131 enhancers
+  prior_unique_pairs: 415
+  prior_strength_a: 0.025
+  replicated_edges_p0.9: 104
+notes: >
+  Uses peaks.source=user with the GRETA peak set (as in the paper run) and the
+  skin general prior of Sept 2026 (General_Skin_PN_Sept2026.parquet, Skin config :34; the Apr 2026 file was the old
+  prior with the TSS / PCHi-C / GeneHancer bugs) until the rebuilt Zenodo prior exists.
+module03_expected:                  # module 03 port; settings in tests/reproduction/module03/skin_features_run.yaml
+  feature_universe: {genes: 16384, peaks: 65536}   # Skin's fixed inputs
+  variable_genes_from_ranking: 1700                # + TP63 via force_include = 1701
+  lowest_combined_gene_percentile: 0.798
+  top10pct_peaks: 6229                             # = ceiling(62,282 peaks detected in both donors x 10 / 100)
+  els_peaks: 4899
+  els_peaks_scoring_at_least_0.8: 2717
+  enhancers_of_245_in_els: 131
+  genes_of_245_in_pool: 113                        # TP63 only via force_include
+module04_expected:                  # module 04 port; settings in tests/reproduction/module04/skin_prior_run.yaml
+  pwms: {core: 872, unvalidated: 303, unvalidated_after_filters: 208}
+  core_scan: {raw_hits: 280626, centre_kept: 178667, capped: 70, genes: 748, edges: 111811, tfs: 745}
+  unvalidated_scan: {raw_hits: 58150, centre_kept: 36711, capped: 11, genes_removed_core: 6, genes: 195, edges: 23930}
+  experiment_level_rows: {JASPAR2024_CORE: 7467, JASPAR2024_UNVALIDATED: 434, PCHi-C_high_confidence: 841, "TSS±25kb": 542, Genehancer: 400, ChIP-Atlas: 4878}
+  rows_245: {JASPAR2024_CORE: 224, ChIP-Atlas: 122, PCHi-C_high_confidence: 44, "TSS±25kb": 30, Genehancer: 19}
+  tfs: 71                                          # 70 by motif + GRHL3 (extra_tfs)

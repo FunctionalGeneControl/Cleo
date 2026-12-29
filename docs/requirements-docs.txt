@@ -1,0 +1,4 @@
+# Packages to build the documentation site (mkdocs.yml). Pinned; used by .github/workflows/docs.yml.
+mkdocs==1.6.1
+mkdocs-material==9.5.49
+pymdown-extensions==10.12

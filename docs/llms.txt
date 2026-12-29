@@ -1,0 +1,51 @@
+# Cleo
+
+> Reconstruction of enhancer-based gene regulatory networks from multi-sample single-cell multiomics data augmented by prior knowledge
+
+Cleo 0.1.0 is a Snakemake pipeline: single-cell multiome data (RNA + ATAC) of many samples -> QC and metacells -> feature selection -> a prior-informed, fused graphical ridge per group -> per-sample, fused, average and consensus enhancer gene regulatory networks called at a fixed FDR against a no-prior permutation null. Human (hg38). The full text of every page is in llms-full.txt.
+
+## Get started
+
+- [Home](https://functionalgenecontrol.github.io/Cleo/): index.md
+- [Pipeline overview](https://functionalgenecontrol.github.io/Cleo/guide/overview/): guide/overview.md
+- [Quickstart](https://functionalgenecontrol.github.io/Cleo/QUICKSTART/): QUICKSTART.md
+- [Tutorial (synthetic data)](https://functionalgenecontrol.github.io/Cleo/VIGNETTE/): VIGNETTE.md
+
+## Manual
+
+- [Install](https://functionalgenecontrol.github.io/Cleo/INSTALL/): INSTALL.md
+- [Running on a cluster (Slurm)](https://functionalgenecontrol.github.io/Cleo/guide/cluster/): guide/cluster.md
+- [Recreate our paper figures](https://functionalgenecontrol.github.io/Cleo/tutorials/recreate_paper_figures/): tutorials/recreate_paper_figures.md
+- [Input data and metadata](https://functionalgenecontrol.github.io/Cleo/guide/inputs/): guide/inputs.md
+- [Start from your own data](https://functionalgenecontrol.github.io/Cleo/manual/own_data/): manual/own_data.md
+- [Configuration](https://functionalgenecontrol.github.io/Cleo/guide/configuration/): guide/configuration.md
+- [Preprocessing and metacells](https://functionalgenecontrol.github.io/Cleo/manual/preprocessing/): manual/preprocessing.md
+- [Features](https://functionalgenecontrol.github.io/Cleo/manual/features/): manual/features.md
+- [The prior](https://functionalgenecontrol.github.io/Cleo/manual/prior/): manual/prior.md
+- [Build your own prior](https://functionalgenecontrol.github.io/Cleo/manual/own_prior/): manual/own_prior.md
+- [Methods](https://functionalgenecontrol.github.io/Cleo/METHODS/): METHODS.md
+- [Reports](https://functionalgenecontrol.github.io/Cleo/REPORTS/): REPORTS.md
+- [Outputs](https://functionalgenecontrol.github.io/Cleo/guide/outputs/): guide/outputs.md
+- [Summary figures](https://functionalgenecontrol.github.io/Cleo/FIGURES/): FIGURES.md
+- [Troubleshooting / FAQ](https://functionalgenecontrol.github.io/Cleo/faq/): faq.md
+
+## Reference
+
+- [Config keys](https://functionalgenecontrol.github.io/Cleo/CONFIG/): CONFIG.md
+- [Error and warning codes](https://functionalgenecontrol.github.io/Cleo/ERRORS/): ERRORS.md
+- [Output files and columns](https://functionalgenecontrol.github.io/Cleo/OUTPUTS/): OUTPUTS.md
+- [Changelog](https://functionalgenecontrol.github.io/Cleo/changelog/): changelog.md
+
+## Downloads
+
+- [PDF manual and offline docs](https://functionalgenecontrol.github.io/Cleo/downloads/manual/): downloads/manual.md
+- [Use Cleo with an AI assistant](https://functionalgenecontrol.github.io/Cleo/downloads/assistant/): downloads/assistant.md
+
+## Docs
+
+- [Citation](https://functionalgenecontrol.github.io/Cleo/citation/): citation.md
+
+## Optional
+
+- [llms-full.txt](https://functionalgenecontrol.github.io/Cleo/llms-full.txt): every page as one text file
+- [Assistant pack](https://functionalgenecontrol.github.io/Cleo/downloads/assistant/): the assistant manual and instructions

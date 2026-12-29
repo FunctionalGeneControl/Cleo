@@ -1,0 +1,53 @@
+# scanpy (CPU) for the RNA rules prep_convert_rna_to_h5ad and prep_rna_qc1_cells (later: prep_rna_qc2_genes).
+# Two envs: this one for the CPU steps, envs/solo.yaml (GPU) for SOLO.
+# VERSION-LOCKED: 27 packages pinned to the exact versions of the env
+# that ran the Skin RNA steps on the cluster (Skin = the reference):
+#   the Skin run's Snakemake conda env e9a15c5f8ce1cda438ccb67963363d1d_   (built 21 Jul 2026)
+#   exported with `conda env export -p <env> --no-builds` (rna_preprocessing_Skin_e9a15c5f_nobuilds.yaml).
+# That env was ONE env for all RNA steps (old envs/preprocessing/scRNA/RNA_preprocessing.yaml, identical in Skin, T2D,
+# monocytes V2; it pinned only python=3.10, numpy<2, scvi-tools, pytorch). The old yaml left scanpy, anndata, h5py,
+# pandas, matplotlib unpinned; here they are pinned to what actually ran in Skin.
+# What is pinned and why: the CPU QC packages only. (1) every package the two scripts import, and (2) every other
+# direct dependency of scanpy 1.11.5 and anndata 0.11.4 (+ llvmlite, numba's compiler), so the numbers and plots come from the same code as in Skin.
+# Versions only, no build strings. NOT pinned: compiled system libraries (BLAS, hdf5, libgcc, ...): their builds are
+# platform-specific, and this env is also meant to build on a laptop / CPU node (the reason for two envs).
+# NOT included (not used by these rules): scvi-tools, pytorch, CUDA (-> solo.yaml); python-igraph, leidenalg (clustering,
+# later rules). no tzdata pin (the old yaml listed it only to force a rebuild). pyyaml pinned (6.0.3).
+# channels = the old yaml's list in the old order. TODO(v1.x): try dropping 'defaults'.
+name: scanpy
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # used directly by the scripts (convert_rna_to_h5ad.py, qc_rna_cells.py, Cleo's common helpers)
+  - python=3.10.20
+  - scanpy=1.11.5
+  - anndata=0.11.4
+  - numpy=1.26.4
+  - pandas=2.3.3
+  - h5py=3.16.0
+  - matplotlib=3.10.9
+  - pyyaml=6.0.3
+  # the other direct dependencies of scanpy 1.11.5 / anndata 0.11.4 (numerics, plotting, I/O)
+  - scipy=1.15.2
+  - seaborn=0.13.2
+  - scikit-learn=1.7.2
+  - statsmodels=0.14.6
+  - patsy=1.0.2
+  - numba=0.66.0
+  - llvmlite=0.48.0                    # numba's compiler, pinned together with numba
+  - networkx=3.4.2
+  - natsort=8.4.0
+  - joblib=1.5.3
+  - umap-learn=0.5.12
+  - pynndescent=0.5.13
+  - tqdm=4.69.0
+  - packaging=26.2
+  - session-info2=0.4.1
+  - legacy-api-wrap=1.5
+  - array-api-compat=1.15.0
+  - exceptiongroup=1.3.1
+  - typing-extensions=4.16.0

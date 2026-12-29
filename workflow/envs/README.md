@@ -1,0 +1,21 @@
+# workflow/envs/
+
+One conda environment per tool family, **pinned** (exact versions, conda-forge + bioconda, no `defaults`).
+Names are lower_snake_case and match the rule's `conda:` line exactly.
+
+| env file | used by | port from |
+|---|---|---|
+| `cellbender.yaml` | prep_remove_ambient_rna | ambient_RNA.yaml |
+| `scanpy.yaml` | prep_convert_rna_to_h5ad, prep_rna_qc1_cells, prep_rna_qc2_genes, prep_summarise_rna_clusters, prep_select_celltypes, prep_combine_doublet_calls, mc_aggregate_rna, mc_aggregate_atac | RNA_preprocessing.yaml (CPU part; 27 packages pinned to the Skin env, old channels kept for now) |
+| `scanpy_embed.yaml` | prep_embed_rna, prep_embed_rna_selected, mc_embed_metacells_rna, mc_build_multiome, feat_subset_metacells, input_check_h5mu_qc, prep_split_h5mu_qc, ns_summarise_*_features, ns_communities, ns_match_modules, ns_collect_communities | scanpy.yaml's 27 pins + python-igraph / igraph / leidenalg / libleidenalg / texttable / mudata at the Skin RNA env versions + kneed 0.8.6 (new; = the tested version, 0.8.5 differs in knee detection). Separate only because scanpy.yaml must stay byte-identical during the paper runs; conda-forge + bioconda; solves under strict and flexible |
+| `solo.yaml` | prep_remove_rna_doublets (Linux + CUDA GPU) | RNA_preprocessing.yaml: 1:1 lock of the Skin env (358 packages + pytorch CUDA build string), minus tzdata |
+| `archr.yaml` | prep_build_atac_arrow, mc_call_peaks (incl. macs2 2.2.9.1), mc_count_peaks (Linux only) | ATAC_preprocessing.yaml: lock of the Skin env (582 packages); 3 Jupyter messaging libs changed so it solves under strict channel priority (header) |
+| `seacells.yaml` | mc_assign_metacells | SEACells.yaml (jupyterlab dropped, pyyaml added, SEACells 0.3.3 + palantir 1.4.5 pinned; conda part NOT locked yet: needs the export of the cluster's SEACells env; solves under strict and flexible) |
+| `seurat.yaml` | feat_rank_genes, feat_rank_peaks, feat_combine_genes, feat_combine_peaks | highly_variable.yaml: R 4.3.3 / Seurat 5.3.0 / rhdf5 2.46.1 / GenomicRanges 1.54.1 = the versions of the Skin ArchR env; no Signac. Solves for linux-64 under strict and flexible priority (267 packages) |
+| `fragments.yaml` | mc_make_metacell_fragments, mc_make_metacell_bigwigs | new: python 3.12.12, numpy 2.2.6, pandas 2.3.3, pyyaml 6.0.3, pybigwig 0.3.26, htslib 1.22.1, gawk 5.3.1 (old Skin htslib.yaml had htslib 1.20 + tabix + coreutils, unpinned). Solves for linux-64 and osx-arm64 under strict and flexible priority; built on osx-arm64 |
+| `prior.yaml` | prior_scan_motifs, prior_tss_links, prior_build_network, prior_identify_tfs, prior_restrict_to_data + builders/ | prior_construction envs: R 4.3.3 / Bioconductor 3.18 pins of the Skin ArchR env (motifmatchr 1.24.0, TFBSTools 1.40.0, BSgenome hg38 1.4.5, GenomicRanges 1.54.1, rtracklayer 1.62.0, rhdf5 2.46.1) + r-arrow 21.0.0; no Seurat/Signac/valr; no runtime install. Solves for linux-64 under strict and flexible priority |
+| `figures_summary.yaml` | every Python sfig_* rule (module 13 summary figures) | the scanpy_embed.yaml pins + pyarrow 20.0.0 (module 05's feature matrices); a separate file so the scanpy_embed rules keep their env hash. Not yet dry-solved for linux-64 |
+| `cleo.yaml` (+ `cleo.post-deploy.sh`) | cleo_*, most ns_*, sfig_fusion_cv_trace, sfig_pagerank_noise (fdrtool, data.table, arrow, igraph + the conda deps of rags2ridges / gRbase). rags2ridges **2.2.9** and gRbase **2.0.3** are not on conda: `cleo.post-deploy.sh` installs them from CRAN after env creation (Snakemake runs it automatically; needs internet; fails the build if rags2ridges 2.2.9 does not load). solves for linux-64 (strict + flexible) and osx-arm64 (strict); built + post-deploy run on osx-64 and natively on osx-arm64 (Apple silicon: r-fdrtool 1.2.18 has an osx-arm64 build on conda-forge, so no Rosetta / CONDA_SUBDIR=osx-64 is needed. The header of cleo.yaml still says otherwise: that comment is left as it is because any edit of the file changes Snakemake's env hash and rebuilds the env everywhere) | R2R_prep.yaml |
+| `scanpy.yaml` (reused) | report_run_summary | the run summary needs only the Python standard library, so it reuses scanpy.yaml (pinned, already built for the RNA QC steps on the cluster): no new env to solve or build |
+
+Containers are not provided in v0.1.0 (planned: one Apptainer image per env).

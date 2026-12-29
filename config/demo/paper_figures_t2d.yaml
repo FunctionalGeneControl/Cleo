@@ -1,0 +1,57 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  Figure settings of the paper (module 13 summary figures), pancreatic islets: Non-diabetic, Pre-T2D, T2D.
+#  FIGURES ONLY: use together with the paper-mode config (order matters: this file last):
+#    snakemake --configfile config/demo/paper_t2d.yaml config/demo/paper_figures_t2d.yaml --cores 8 --use-conda --conda-frontend conda
+#  The module table and names are the paper's 7 modules (S7 = BCL6), and the variant enhancers are labelled V1-V16
+#  (demo data record: demo_data/t2d/modules/, variant_labels.tsv; the key with the variants: variant_key_V1_V16.tsv).
+#  Every key: docs/FIGURES.md. Tutorial: docs/tutorials/recreate_paper_figures.md.
+# ══════════════════════════════════════════════════════════════════════════════
+figures:
+  enabled: true
+  summary:
+    call: perm0.15
+    arms: {with: real, without: identity}
+    groups:                                   # plotting order, labels and colours of the paper figures
+      - {id: Non-diabetic, label: ND, colour: "#5C8A3A", text_colour: "#5C8A3A", shade_range: [-0.35, 0.55]}
+      - {id: Pre-T2D, label: Pre-T2D, colour: "#E3A1C2", text_colour: "#C9729C", shade_range: [0.0, 0.62]}
+      - {id: T2D, label: T2D, colour: "#7A1A50", text_colour: "#7A1A50", shade_range: [-0.55, 0.45]}
+    sample_label_pattern: "^[^_]+_([^_]+)_"   # <condition>_<donor>_<sex> -> <donor> (the donor ID)
+    modules:                                  # the paper's 7 network modules (node -> S1..S7) and their names
+      table: "demo_data/t2d/modules/paper_modules.tsv"
+      names: "demo_data/t2d/modules/paper_module_names.tsv"
+    tuning:
+      sample_word: donor
+    venn:
+      fused: {enabled: true, groups: [Non-diabetic, Pre-T2D, T2D]}
+      title: "Fused eGRNs"
+    module_edges:
+      groups: [Non-diabetic, Pre-T2D, T2D]
+      sign_differs_rows: if_any
+      title: "Shared and condition-specific links of each module's members"
+    table_s1: {}
+    link_strength:                            # the NFKB1-WWC1 link across groups and donors
+      unit_word: donor
+      ylim: [-0.0305, 0.030]
+      ytick_step: 0.01
+      pairs:
+        - {node_1: NFKB1, node_2: WWC1, name: NFKB1_WWC1}
+    pagerank_movers:                          # one PageRank figure per run: the 7 highlighted nodes
+      name: pagerank_7nodes
+      groups: [Non-diabetic, Pre-T2D, T2D]
+      highlight: [WWC1, RBM47, GRIA4, RBPMS, INS, THRB, KLF6]
+    ego:                                      # ego networks of the variant enhancers V1 and V9 (V16: uncomment); the
+                                              #   variant of each V: demo_data/t2d/variant_key_V1_V16.tsv (add it to key: if wanted)
+      node_labels: "demo_data/t2d/variant_labels.tsv"
+      nodes:
+        - {node: chr1_15723757_15724257, name: ego_V1, label: V1, key: "V1 (PLEKHM2 locus)", marker: diamond}
+        - {node: chr11_2175622_2176122, name: ego_V9, label: V9, key: "V9 (INS locus)", marker: diamond, note_partner: INS}
+        # - {node: chr20_51536629_51537129, name: ego_V16, label: V16, key: "V16 (NFATC2 locus)", marker: diamond, note_partner: NFATC2}
+    # Accessibility of V1 / V9 (feature panels) needs the module 02 metacell objects (counts over all peaks), which are
+    # not part of the demo data record. With a full run (entry_point raw) or your own metacell .h5ad files:
+    # feature_panel:
+    #   atac_h5ad: "<folder>/{sample}.metacell_atac.h5ad"
+    #   rna_h5ad: "<folder>/{sample}.metacell_rna.h5ad"
+    #   dot_alpha: {Pre-T2D: 0.5}
+    #   features:
+    #     - {feature: chr1_15723757_15724257, name: V1, title: "V1 (PLEKHM2 locus) enhancer accessibility"}
+    #     - {feature: chr11_2175622_2176122, name: V9, title: "V9 (INS locus) enhancer accessibility"}

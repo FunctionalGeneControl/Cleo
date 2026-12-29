@@ -1,0 +1,26 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Cleo sample metadata (one row)
+description: >
+  One row per sample. Header names are exact (no extra spaces; checked before
+  this schema with coded errors E002/E003). Extra columns are allowed (e.g. a
+  custom grouping column named in config cleo.group_by).
+type: object
+additionalProperties: true
+
+properties:
+  Sample_ID: {type: string, pattern: "^[A-Za-z0-9._+-]+$", description: "Unique sample name; must match the input file prefixes."}
+  Condition: {type: string, minLength: 1, description: "Biological condition (default grouping for fusion)."}
+  Donor: {type: string, minLength: 1}
+  Batch: {type: string, pattern: "^[A-Za-z0-9._-]+$"}
+  Timepoint: {type: string, pattern: "^-?[0-9]+(\\.[0-9]+)?$", description: "Numeric (e.g. hours); use 0 if not a time course."}
+  Expected_Cells:
+    type: string
+    pattern: "^([0-9]+|NA)$"
+    description: "Expected number of cells for CellBender, or NA to let CellBender estimate it (a warning is printed)."
+  # Optional per-sample input paths (entry_point raw). Use them when files are not all in one folder with
+  # Sample_ID-based names (e.g. Cell Ranger ARC 'outs/' folders). A filled column wins over inputs.raw.*_dir.
+  RNA_raw_h5: {type: string, description: "Path to this sample's Cell Ranger raw_feature_bc_matrix.h5 (used when ambient_rna_removal is true)."}
+  RNA_filtered_h5: {type: string, description: "Path to this sample's Cell Ranger filtered_feature_bc_matrix.h5 (used when ambient_rna_removal is false)."}
+  ATAC_fragments: {type: string, description: "Path to this sample's atac_fragments.tsv.gz (the .tbi index must sit next to it)."}
+
+required: [Sample_ID, Condition, Donor, Batch, Timepoint, Expected_Cells]

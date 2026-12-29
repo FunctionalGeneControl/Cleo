@@ -1,0 +1,38 @@
+# Cleo fit environment (module 05 and most of module 12).
+# Versions = the ones the port was tested with locally (R 4.4, rags2ridges 2.2.9).
+#
+# rags2ridges and gRbase are NOT installed by conda: rags2ridges is on neither conda-forge nor bioconda, and gRbase
+# has no conda-forge package. Both come from CRAN through cleo.post-deploy.sh, which Snakemake runs automatically
+# right after it creates this env (--use-conda). That script pins gRbase 2.0.3 and rags2ridges 2.2.9 and fails the
+# env build if rags2ridges 2.2.9 does not load. Creating this env therefore needs internet access to CRAN.
+# Everything rags2ridges / gRbase need (Imports + LinkingTo) is listed below, so the CRAN step builds only those two.
+# No extra compiler packages: conda-forge r-base already depends on the C / C++ / Fortran toolchain its Makeconf
+# uses (gcc_linux-64 / gxx_linux-64 on Linux, clang_osx-64 / clangxx_osx-64 on Intel macOS).
+# r-fdrtool has no osx-arm64 build: on Apple-silicon Macs create this env with CONDA_SUBDIR=osx-64 (Rosetta).
+# TODO(v1.x): export the cluster env (`conda env export --from-history`) and pin exact builds.
+name: cleo
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4
+  - r-fdrtool=1.2.18
+  - r-data.table=1.17
+  - r-arrow=20
+  - r-yaml=2.3
+  - r-igraph=2.1
+  # --- needed by the CRAN installs in cleo.post-deploy.sh (gRbase 2.0.3, rags2ridges 2.2.9) ---
+  - r-remotes=2.5.0
+  - r-rcpp=1.1.0
+  - r-rcpparmadillo=14.6.0
+  - r-rcppeigen=0.3.4.0.2      # gRbase LinkingTo
+  - r-matrix=1.7_3             # gRbase Imports
+  - r-expm=1.0_0
+  - r-reshape=0.8.10
+  - r-ggplot2=4.0.2
+  - r-hmisc=5.2_3
+  - r-snowfall=1.84_6.3
+  - r-sfsmisc=1.1_23
+  - r-rspectra=0.16_2
+  - bioconductor-graph=1.84.0
+  - bioconductor-rbgl=1.82.0

@@ -1,0 +1,53 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  External resource files, fetched into resources.cache_dir by rule resources_download (md5-checked, CLEO-E801).
+#  Every entry: file name in resources/cache, optional own url, md5, version.
+# ═══════════════════════════════════════════════════════════════════════════
+# The Zenodo record that resources_download fetches from (<base_url with {record}>/<file>); config resources.base_url
+# overrides it (a mirror, or file:///folder). Record: "Cleo resources v0.1.0: reference files of the Cleo pipeline",
+# DOI 10.5281/zenodo.25751620.
+zenodo:
+  record: "25751620"
+  base_url: "https://zenodo.org/records/{record}/files"
+# The demo data record (Cleo demo data; config/demo/*: demo_data.dataset). One zip per dataset, unpacked into
+# demo_data/<dataset>/ (workflow/rules/common/demo_data.smk; the unpacked files are checked with their MD5SUMS.txt).
+# DOI 10.5281/zenodo.25754011; config demo_data.base_url overrides it (a mirror, or file:///folder).
+demo_record:
+  record: "25754011"
+  base_url: "https://zenodo.org/records/{record}/files"
+  files:
+    monocytes: {file: "cleo_demo_monocytes.zip", md5: "8c16a27141fb21e62e2471099a931bb1", size: 1325360}
+    t2d:       {file: "cleo_demo_t2d.zip",       md5: "6934e89a48a55b510b8ed35be257567c", size: 3405321}
+resources:
+  # ENCODE cCRE registry (reproduces the 4,899 ELS peaks of the skin analysis; md5_unzipped = the content).
+  # gz made with `gzip -n -9` (staged copy + .provenance.yaml); md5 = the gz bytes.
+  encode_ccres_grch38:          {file: "GRCh38-cCREs.bed.gz",                url: "TODO", md5: "e2f9ca390b17fd58587fd7eb54a93d61", md5_unzipped: "220dfa7f897a080ecb5bf7235c67cf89", version: "ENCODE cCRE registry GRCh38, V3-style class names (1,063,878 cCREs; file dated 7 Apr 2025)"}
+  # Module 04: both PWM files built by workflow/scripts/04_prior/builders/build_jaspar_pwms.R from the official
+  # JASPAR2024.sqlite (md5 9b1bf9fd405e8b7b3d5c2d010fe21109). md5 = the build with R 4.4.2, TFBSTools 1.44.0 (an .rds md5
+  # depends on the R that wrote it: re-record after building in envs/prior.yaml). fingerprint = content check done by the
+  # rules (E406), independent of R.
+  jaspar2024_core_pwm:          {file: "JASPAR2024_CORE_pwm.rds",            url: "TODO", md5: "da1a6393f4c03633bb68a0d02ad1ff7d", fingerprint: "872 MA0002.3 MA2341.1 -2343971.153570", version: "JASPAR 2024 CORE, human (720) + mouse (153), latest versions, 872 PWMs (toPWM defaults)"}
+  jaspar2024_unvalidated_pwm:   {file: "JASPAR2024_UNVALIDATED_pwm.rds",     url: "TODO", md5: "d1583571046d90f48c853c9a2ae517bd", fingerprint: "303 UN0110.2 UN0820.1 -1197723.160946", version: "JASPAR 2024 UNVALIDATED, human, latest versions, 303 PWMs (toPWM defaults)"}
+  # Lambert et al. 2018 (Cell) human TF table v_1.01 = humantfs.ccbr.utoronto.ca DatabaseExtract_v_1.01.csv (2,107,299 B).
+  lambert2018_tfs:              {file: "DatabaseExtract_v_1.01.csv",         url: "TODO", md5: "5fa3ea81fe1cd8fa5deb36b5bb5b43ff", version: "Lambert 2018 human TFs v_1.01"}
+  # Rule prior_tss_links + builder: UCSC hg38.ncbiRefSeq.gtf.gz, first line = release tag ncbiRefSeq.2022-10-28 (41,887,094 B;
+  # md5 of the published file).
+  refseq_gtf_hg38:              {file: "hg38.ncbiRefSeq.gtf.gz",             url: "TODO", md5: "6a585655a3e67150264b792b758372a2", version: "UCSC hg38 ncbiRefSeq, release tag 2022-10-28"}
+  # module 05's frozen TSS table, built by workflow/scripts/05_cleo/builders/build_tss_annotation.R from the
+  # Bioconductor 3.22 tarballs TxDb.Hsapiens.UCSC.hg38.knownGene 3.22.0 + org.Hs.eg.db 3.22.0 (reproduces the 245 features).
+  # md5 = the published build (gzip -n -9 on macOS; another gzip may give other bytes); md5_unzipped = the content, checked by
+  # cleo_select_features (E413).
+  tss_annotation_hg38:          {file: "tss_knownGene_hg38.tsv.gz",          url: "TODO", md5: "6fcf1a96afc70122a8c5c789894c5eec", md5_unzipped: "9b407367e4d56c81585643729dc35af1", version: "UCSC knownGene via TxDb.Hsapiens.UCSC.hg38.knownGene 3.22.0 + org.Hs.eg.db 3.22.0 (Bioconductor 3.22); 326,307 transcript TSSs"}
+  # The skin general prior (ChIP-Atlas 2,412,133 | GeneHancer 66,046 | PCHi-C high 246,688 | PCHi-C intermediate 7,759 |
+  # TSS±25kb 86,308 rows). It contains GeneHancer, which may not be redistributed: redistributable: false, so
+  # resources_download never fetches it (CLEO-E808); supply your own licensed copy in resources.cache_dir.
+  # prior_build_network (build_network.R) compares the file's md5 with this value (CLEO-E415 on a mismatch).
+  general_prior_skin:           {file: "General_Skin_PN_Sept2026.parquet",   url: "", redistributable: false, md5: "c20a7371f25490af3218a368440001ec", version: "Skin general prior, Sept 2026 (keratinocyte PCHi-C, GeneHancer v5.24 all genes, true TSS±25kb)"}
+  # Module 12: TF annotation table (workflow/scripts/12_network_summary/build_tf_annotation.py; Lambert 2018 v1.01 +
+  # UniProt REST release 2026_03; 2,798,204 B). md5 = the staged copy (+ .provenance.yaml).
+  tf_annotation:                {file: "cleo_tf_annotation_uniprot2026_03.tsv", url: "TODO", md5: "9ea69525ac9877448b921c3ed9d9dd8c", version: "Lambert 2018 v1.01 + UniProt 2026_03 (built 2026-10-07)"}
+  # The general priors of the paper runs (11,125,114 rows: ChIP-Atlas 10,485,989, PCHi-C high 430,187, PCHi-C intermediate
+  # 208,938; monocyte + macrophage PCHi-C of Javierre 2016, Mon + Mac0 + Mac1 + Mac2) and (686,328 rows: ChIP-Atlas 477,348,
+  # PCHi-C high 208,980; islet PCHi-C of Miguel-Escalada 2019). No GeneHancer layer in either.
+  general_prior_monocyte:       {file: "general_prior_monocyte.parquet",     url: "", md5: "69ea8abf2259c68a845edbdde2779546", size: 65922897, version: "Cleo prior v1.0 (monocyte + macrophage PCHi-C, ChIP-Atlas)"}
+  general_prior_islet:          {file: "general_prior_islet.parquet",        url: "", md5: "70a7e4fa758b264be3fd4e34f5f60356", size: 4266901, version: "Cleo prior v1.0 (islet PCHi-C, ChIP-Atlas)"}
+  # Planned (next release, ROADMAP.md): general_prior_generic, a tissue-agnostic prior from ChIP-Atlas across all cell types.

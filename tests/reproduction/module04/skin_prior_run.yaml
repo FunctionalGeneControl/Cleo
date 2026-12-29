@@ -1,0 +1,20 @@
+# Settings of the Skin (keratinocyte) reproduction run of module 04 (merged over .test/config/config.yaml by
+# run_skin_prior.sh, on top of the module 03 Skin settings in ../module03/skin_features_run.yaml).
+# the defaults for new runs are cap_ties keep_all
+# and the correct BED reading; ONLY this test switches both Skin behaviours back on.
+prior:
+  source: user                            # the general prior rebuilt by build_general_prior.R from the laptop inputs
+                                          #   (GeneHancer + PCHi-C high + TSS±25kb; ChIP-Atlas / PCHi-C intermediate are
+                                          #   cluster-only, so they are NOT REPRODUCED)
+  extra_tfs: [GRHL3]                      # Skin config :57
+  tss_layer: {enabled: true}              # the in-pipeline TSS layer; the parquet's TSS rows are dropped
+  motifs:
+    p_cutoff: 1.0e-05                     # Skin config :48-53
+    centre_window_bp: 150
+    max_peak_fraction: 0.10
+    cap_ties: legacy_order                # Skin's genomic-order tie-break (reproduction only)
+    legacy_coordinates: true              # Skin's GRanges(start = BED start0) reading, 501 bp (reproduction only)
+    unvalidated: {use: true, species: ["Homo sapiens", "Mus musculus"], keep_dimers: false, only_genes_without_core: true}
+  seed_sensitivity: {enabled: false, seeds: [1, 2, 3]}   # the side target is off in the Skin reproduction
+
+network_summary: {enabled: false}        # module 12 off in the Skin reproductions (their job lists must not change)

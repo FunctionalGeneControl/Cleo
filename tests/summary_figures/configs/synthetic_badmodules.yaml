@@ -1,0 +1,2 @@
+summary:
+  modules: {table: "{tests}/out/synthetic/bad_modules.tsv", names: ""}

@@ -1,0 +1,6 @@
+# Synthetic overlay (link strength): one prior TF-enhancer pair and one gene-gene pair; automatic y range.
+summary:
+  link_strength:
+    pairs:
+      - {node_1: TF1, node_2: chr1_1000_1500}
+      - {node_1: GENE1, node_2: GENE2}
