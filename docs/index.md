@@ -12,7 +12,8 @@
 [GitHub](https://github.com/FunctionalGeneControl/Cleo){ .md-button }
 </div>
 
-<p class="cleo-credit">Developed by <a href="https://www.linkedin.com/in/shvetangiacharya" target="_blank" rel="noopener">Shvetangi Acharya</a> and <a href="https://www.linkedin.com/in/nobuaki-masaki-99155111b/" target="_blank" rel="noopener">Nobuaki Masaki</a>, supervised by <a href="https://www.linkedin.com/in/mikhail-spivakov-2225031/" target="_blank" rel="noopener">Mikhail Spivakov</a>, in the <a href="https://www.functionalgenecontrol.group/" target="_blank" rel="noopener">Functional Gene Control group</a>, MRC Laboratory of Medical Sciences and Imperial College London.</p>
+<p class="cleo-credit">Developed by <a href="https://www.linkedin.com/in/shvetangiacharya" target="_blank" rel="noopener">Shvetangi Acharya</a> and <a href="https://www.linkedin.com/in/nobuaki-masaki-99155111b/" target="_blank" rel="noopener">Nobuaki Masaki</a>, under the supervision of <a href="https://www.linkedin.com/in/mikhail-spivakov-2225031/" target="_blank" rel="noopener">Mikhail Spivakov</a>, in the <a href="https://www.functionalgenecontrol.group/" target="_blank" rel="noopener">Functional Gene Control group</a>, MRC Laboratory of Medical Sciences and Imperial College London.</p>
+<p class="cleo-credit cleo-credit-input">With input from <a href="https://www.linkedin.com/in/skoturan/" target="_blank" rel="noopener">Surya Koturan</a>, <a href="https://www.linkedin.com/in/valeriya-malysheva-5ba62b54/" target="_blank" rel="noopener">Valeriya Malysheva</a> and <a href="https://www.linkedin.com/in/nathan-skene-506a311b/" target="_blank" rel="noopener">Nathan Skene</a>.</p>
 
 <div class="cleo-preprint" markdown>
 <p class="cleo-eyebrow">Preprint</p>

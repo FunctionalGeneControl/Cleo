@@ -129,6 +129,7 @@
 }
 .md-typeset .cleo-credit { text-align: center; font-size: .78rem; color: var(--md-default-fg-color--light); margin: -.8rem 0 1.4rem; }
 .md-typeset .cleo-credit a { color: inherit; text-decoration: underline; text-decoration-color: rgba(168, 111, 12, .45); }
+.md-typeset .cleo-credit.cleo-credit-input { font-size: .7rem; margin-top: -1.15rem; opacity: .85; }
 
 /* tables: headers never split mid-word; first column wide enough for module numbers and keys */
 .md-typeset table:not([class]) th { white-space: nowrap; word-break: keep-all; hyphens: none; }
@@ -181,6 +182,7 @@
 .md-typeset .cleo-preprint .md-button { margin: 0; }
 @media (max-width: 600px) { .md-typeset .cleo-preprint-title { font-size: 1.02rem; } }
 .md-typeset .cleo-credit { font-size: .9rem; }
+.md-typeset .cleo-credit.cleo-credit-input { font-size: .78rem; }
 
 /* sidebar: every Manual chapter is a section header (number + title), its pages indented below it */
 .md-nav--primary .md-nav__item--section > .md-nav__link { font-weight: 700; color: var(--md-default-fg-color); }

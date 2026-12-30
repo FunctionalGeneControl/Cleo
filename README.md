@@ -162,4 +162,6 @@ The data on Zenodo:
 
 Licence: MIT ([LICENSE](LICENSE)).
 
-Developed by [Shvetangi Acharya](https://www.linkedin.com/in/shvetangiacharya) and [Nobuaki Masaki](https://www.linkedin.com/in/nobuaki-masaki-99155111b/), supervised by [Mikhail Spivakov](https://www.linkedin.com/in/mikhail-spivakov-2225031/), in the [Functional Gene Control group](https://www.functionalgenecontrol.group/), MRC Laboratory of Medical Sciences and Imperial College London.
+Developed by [Shvetangi Acharya](https://www.linkedin.com/in/shvetangiacharya) and [Nobuaki Masaki](https://www.linkedin.com/in/nobuaki-masaki-99155111b/), under the supervision of [Mikhail Spivakov](https://www.linkedin.com/in/mikhail-spivakov-2225031/), in the [Functional Gene Control group](https://www.functionalgenecontrol.group/), MRC Laboratory of Medical Sciences and Imperial College London.
+
+<sub>With input from [Surya Koturan](https://www.linkedin.com/in/skoturan/), [Valeriya Malysheva](https://www.linkedin.com/in/valeriya-malysheva-5ba62b54/) and [Nathan Skene](https://www.linkedin.com/in/nathan-skene-506a311b/).</sub>
