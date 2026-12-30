@@ -11,7 +11,7 @@ repo_name: FunctionalGeneControl/Cleo
 edit_uri: ""
 copyright: >-
   Cleo v0.1.0 &middot; MIT licence<br>
-  Developed by <a href="https://www.linkedin.com/in/shvetangiacharya" target="_blank" rel="noopener">Shvetangi Acharya</a> and <a href="https://www.linkedin.com/in/nobuaki-masaki-99155111b/" target="_blank" rel="noopener">Nobuaki Masaki</a> in the <a href="https://www.functionalgenecontrol.group/" target="_blank" rel="noopener">Functional Gene Control group</a> (PI: <a href="https://www.linkedin.com/in/mikhail-spivakov-2225031/" target="_blank" rel="noopener">Mikhail Spivakov</a>), MRC Laboratory of Medical Sciences and Imperial College London.
+  Developed by <a href="https://www.linkedin.com/in/shvetangiacharya" target="_blank" rel="noopener">Shvetangi Acharya</a> and <a href="https://www.linkedin.com/in/nobuaki-masaki-99155111b/" target="_blank" rel="noopener">Nobuaki Masaki</a>, supervised by <a href="https://www.linkedin.com/in/mikhail-spivakov-2225031/" target="_blank" rel="noopener">Mikhail Spivakov</a>, in the <a href="https://www.functionalgenecontrol.group/" target="_blank" rel="noopener">Functional Gene Control group</a>, MRC Laboratory of Medical Sciences and Imperial College London.
 
 docs_dir: docs
 site_dir: site
