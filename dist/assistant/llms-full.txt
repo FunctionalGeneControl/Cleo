@@ -10,7 +10,7 @@ PAGE: Get started / Home  (docs/index.md)
 <div class="cleo-hero" markdown>
 <img class="cleo-hero-logo cleo-only-light" src="assets/brand/cleo_stacked_transparent_dark.svg" alt="Cleo">
 <img class="cleo-hero-logo cleo-only-dark" src="assets/brand/cleo_stacked_transparent_white.svg" alt="Cleo">
-<p class="cleo-tagline">From multiome to mechanism, one enhancer at a time.</p>
+<p class="cleo-tagline">From Multiome to Mechanism</p>
 <p class="cleo-subtitle">Reconstruction of enhancer-based gene regulatory networks from multi-sample single-cell multiomics data augmented by prior knowledge</p>
 
 [Get started](QUICKSTART.md){ .md-button .md-button--primary }
